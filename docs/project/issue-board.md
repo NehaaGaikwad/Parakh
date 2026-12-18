@@ -10,12 +10,7 @@ This file is the initial local issue board. Move items to a hosted tracker when 
 | FL-002 | Define domain model | Entities, provenance, state vocabulary, and invariants documented and tested |
 | FL-003 | Create database foundation | PostgreSQL schema, constraints, migration baseline, and seed strategy created and verified offline |
 | FL-004 | Build API skeleton | FastAPI app, liveness/readiness checks, structured errors, request IDs, and test coverage |
-
-## Ready next
-
-| ID | Item | Acceptance evidence |
-| --- | --- | --- |
-| FL-005 | Build web foundation | React app, responsive routes, and typed API client |
+| FL-005 | Build web foundation | React, TypeScript, Vite, Tailwind, responsive routes, dashboard shell, and typed API client |
 
 ## Blocked / decisions needed later
 

@@ -14,9 +14,13 @@ venv/
 
 # JavaScript
 node_modules/
+.npm-cache/
 dist/
 coverage/
 .vite/
+*.tsbuildinfo
+vite.config.js
+vite.config.d.ts
 playwright-report/
 test-results/
 

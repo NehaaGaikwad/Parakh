@@ -4,7 +4,7 @@ Parakh helps people understand the labels on Indian packaged foods. It preserves
 
 ## Current milestone
 
-**Days 1–4 — foundation** are complete: scope, domain contracts, PostgreSQL persistence, and the FastAPI skeleton. Day 5 will introduce the web application foundation.
+**Days 1–5 — foundation** are complete: scope, domain contracts, PostgreSQL persistence, FastAPI, and the responsive React web shell. Day 6 introduces product discovery.
 
 ## Core safety rules
 
@@ -41,6 +41,8 @@ tests/              Test suites and fixtures
 ## Setup
 
 Copy `.env.example` to `.env` for local configuration; do not commit `.env` or secrets.
+
+Start the API with `python -m uvicorn parakh_api.main:app --app-dir apps/api --reload`, then start the website with `npm.cmd run dev --workspace @parakh/web`.
 
 ## Roadmap
 
