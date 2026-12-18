@@ -115,3 +115,10 @@ class ApiSkeletonTests(unittest.TestCase):
         self.assertTrue(matches)
         self.assertTrue(any(match.brand and "maggi" in match.brand.casefold() for match in matches))
         self.assertTrue(all(match.catalogue_tier == "bundled_india" for match in matches))
+
+    def test_bundled_india_catalogue_preserves_unreviewed_label_fields(self) -> None:
+        product = run(load_bundled_catalogue().find_by_barcode("8901058017687"))
+        self.assertIsNotNone(product)
+        assert product is not None
+        self.assertTrue(product.ingredients)
+        self.assertEqual(product.nutrition["energyKcal100g"], 384.0)

@@ -48,6 +48,8 @@ def load_bundled_catalogue() -> BundledCatalogue:
             source_title=source["title"],
             retrieved_at=retrieved_at,
             catalogue_tier="bundled_india",
+            ingredients=tuple(item for item in row.get("ingredients", []) if isinstance(item, str) and item.strip()),
+            nutrition={key: float(value) for key, value in row.get("nutrition", {}).items() if isinstance(value, (int, float))} or None,
         )
         for row in payload["products"]
         if row.get("name") and row.get("barcode")

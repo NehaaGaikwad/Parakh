@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import asyncio
 import json
 import os
 import subprocess
@@ -46,9 +47,14 @@ async def run_ocr(upload: UploadFile, *, mode: str = "nutrition") -> dict[str, o
         image_path = Path(directory) / f"upload-{uuid4()}{ALLOWED_TYPES[upload.content_type]}"
         image_path.write_bytes(content)
         try:
-            completed = subprocess.run(
-                [worker_python(), str(WORKER_SCRIPT)], input=json.dumps({"image_path": str(image_path), "mode": mode}), text=True,
-                capture_output=True, timeout=45, check=True,
+            completed = await asyncio.to_thread(
+                subprocess.run,
+                [worker_python(), str(WORKER_SCRIPT)],
+                input=json.dumps({"image_path": str(image_path), "mode": mode}),
+                text=True,
+                capture_output=True,
+                timeout=45,
+                check=True,
             )
             result = json.loads(completed.stdout)
         except (subprocess.SubprocessError, json.JSONDecodeError) as exc:

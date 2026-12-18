@@ -31,6 +31,8 @@ class DiscoveryProduct:
     retrieved_at: datetime
     source_title: str = "Open Food Facts catalogue record"
     catalogue_tier: str = "live_fallback"
+    ingredients: tuple[str, ...] = ()
+    nutrition: dict[str, float] | None = None
 
 
 class CatalogueProvider(Protocol):
@@ -90,7 +92,29 @@ class OpenFoodFactsProvider:
             provider_product_id=product_id,
             source_locator=f"{self.base_url}/product/{quote(product_id)}",
             retrieved_at=retrieved_at,
+            ingredients=tuple(filter(None, (self._text(raw.get("ingredients_text")),))),
+            nutrition=self._nutrition(raw.get("nutriments")),
         )
+
+    @staticmethod
+    def _nutrition(value: object) -> dict[str, float] | None:
+        if not isinstance(value, dict):
+            return None
+        keys = {
+            "energy_kcal_100g": ("energy-kcal_100g", "energy-kcal"),
+            "sugars_100g": ("sugars_100g",),
+            "salt_100g": ("salt_100g",),
+            "saturated_fat_100g": ("saturated-fat_100g",),
+            "fiber_100g": ("fiber_100g",),
+            "proteins_100g": ("proteins_100g",),
+        }
+        normalized = {
+            target: float(value[source])
+            for target, sources in keys.items()
+            for source in sources
+            if isinstance(value.get(source), (int, float))
+        }
+        return normalized or None
 
     @staticmethod
     def _text(value: object) -> str | None:

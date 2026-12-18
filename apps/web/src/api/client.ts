@@ -6,6 +6,8 @@ export type DiscoveryProduct = {
   source_category: string | null;
   review_state: "not_evaluated";
   catalogue_tier: "bundled_india" | "live_fallback";
+  ingredients: string[];
+  nutrition: Record<string, number> | null;
   source: { kind: "catalogue_provider"; provider: "open_food_facts"; provider_product_id: string; locator: string; title: string; retrieved_at: string };
 };
 export type ProductSearchResponse = { query: string; results: DiscoveryProduct[] };

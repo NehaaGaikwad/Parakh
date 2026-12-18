@@ -62,6 +62,8 @@ def discovery_payload(product: DiscoveryProduct) -> dict[str, object]:
         "source_category": product.source_category,
         "review_state": "not_evaluated",
         "catalogue_tier": product.catalogue_tier,
+        "ingredients": list(product.ingredients),
+        "nutrition": product.nutrition,
         "source": {
             "kind": "catalogue_provider",
             "provider": "open_food_facts",
