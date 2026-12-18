@@ -1,55 +1,32 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { NavLink, Route, Routes, useNavigate } from "react-router-dom";
 import { api } from "./api/client";
 
-type Scan = { name: string; kind: string; tone: string; emoji: string };
+type IconName = "home" | "scan" | "compare" | "saved" | "history" | "insights" | "search" | "bell" | "chevron" | "arrow" | "document";
+type Scan = { name: string; type: "chips" | "noodles" | "biscuits" | "cereal" | "cola" };
+const navItems: { icon: IconName; label: string; path: string }[] = [{ icon: "home", label: "Home", path: "/" }, { icon: "scan", label: "Scan", path: "/scan" }, { icon: "compare", label: "Compare", path: "/compare" }, { icon: "saved", label: "Saved", path: "/saved" }, { icon: "history", label: "History", path: "/history" }, { icon: "insights", label: "Insights", path: "/insights" }];
+const recentScans: Scan[] = [{ name: "Potato Chips", type: "chips" }, { name: "Instant Noodles", type: "noodles" }, { name: "Biscuits", type: "biscuits" }, { name: "Breakfast Cereal", type: "cereal" }, { name: "Cola Drink", type: "cola" }];
 
-const recentScans: Scan[] = [
-  { name: "Potato chips", kind: "Ingredients · Nutrition · Additives", tone: "orange", emoji: "🥔" },
-  { name: "Instant noodles", kind: "Ingredients · Nutrition · Additives", tone: "yellow", emoji: "🍜" },
-  { name: "Biscuits", kind: "Ingredients · Nutrition · Additives", tone: "cream", emoji: "🍪" },
-  { name: "Breakfast cereal", kind: "Ingredients · Nutrition · Additives", tone: "red", emoji: "🥣" },
-  { name: "Cola drink", kind: "Ingredients · Nutrition · Additives", tone: "dark", emoji: "🥤" },
-];
-
-const navItems = [["⌂", "Home", "/"], ["⌁", "Scan", "/scan"], ["⇄", "Compare", "/compare"], ["♡", "Saved", "/saved"], ["◷", "History", "/history"], ["◌", "Insights", "/insights"]] as const;
-
-function PagePlaceholder({ title }: { title: string }) {
-  return <section className="placeholder-page"><span className="eyebrow">Parakh workspace</span><h1>{title}</h1><p>This area is ready for its scheduled roadmap feature. The dashboard shell and navigation are live today.</p></section>;
+function Icon({ name, size = 18 }: { name: IconName; size?: number }) {
+  const paths: Record<IconName, ReactNode> = {
+    home: <><path d="m3 10 9-7 9 7v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z" /><path d="M9 21v-6h6v6" /></>, scan: <><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3" /><path d="M7 12h10M8 9v6m3-6v6m3-6v6m3-6v6" /></>, compare: <><path d="M7 4v16M17 4v16M3 8h8M13 16h8" /><path d="m9 6 2 2-2 2m6 4-2 2 2 2" /></>, saved: <path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1Z" />, history: <><path d="M3 12a9 9 0 1 0 3-6.7" /><path d="M3 4v5h5M12 7v5l3 2" /></>, insights: <><path d="M9 18h6M10 22h4M8.3 15.2A7 7 0 1 1 16 15c-1.1.7-1.7 1.8-1.8 3H10c0-1.2-.6-2.3-1.7-2.8Z" /></>, search: <><circle cx="10.5" cy="10.5" r="6.5" /><path d="m16 16 4 4" /></>, bell: <><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 22h4" /></>, chevron: <path d="m9 18 6-6-6-6" />, arrow: <><path d="M5 12h14" /><path d="m13 6 6 6-6 6" /></>, document: <><path d="M6 3h8l4 4v14H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z" /><path d="M14 3v5h5M8 13h8M8 17h5" /></>,
+  };
+  return <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{paths[name]}</svg>;
 }
-
-function SectionTitle({ title, action }: { title: string; action: string }) {
-  return <div className="section-title"><h2>{title}</h2><button>{action} →</button></div>;
-}
+function SectionTitle({ title, action }: { title: string; action: () => void }) { return <div className="section-title"><h2>{title}</h2><button onClick={action}>See all <Icon name="arrow" size={13} /></button></div>; }
+function ProductArtwork({ type }: { type: Scan["type"] }) { return <div className={`product-art ${type}`} aria-hidden="true"><div className="package"><i /><b>{type === "cola" ? "COLA" : type.toUpperCase()}</b><span /></div></div>; }
 
 function Dashboard() {
-  const navigate = useNavigate();
-  const [query, setQuery] = useState("");
-  const [apiState, setApiState] = useState<"checking" | "connected" | "offline">("checking");
+  const navigate = useNavigate(); const [query, setQuery] = useState(""); const [notices, setNotices] = useState(false); const [profile, setProfile] = useState(false); const [apiState, setApiState] = useState<"checking" | "connected" | "offline">("checking");
   useEffect(() => { void api.health().then(() => setApiState("connected")).catch(() => setApiState("offline")); }, []);
+  const actions: { icon: IconName; title: string; copy: string; path: string }[] = [{ icon: "scan", title: "Barcode Scan", copy: "Scan any product label", path: "/scan" }, { icon: "compare", title: "Compare Products", copy: "See key differences", path: "/compare" }, { icon: "saved", title: "Saved Products", copy: "Your bookmarked items", path: "/saved" }, { icon: "history", title: "Scan History", copy: "Past scans and results", path: "/history" }];
   return <>
-    <header className="topbar">
-      <label className="search-box"><span>⌕</span><input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search products, brands or ingredients" /></label>
-      <div className="header-actions"><span className={`connection ${apiState}`} title={`API ${apiState}`} /><button className="icon-button" aria-label="Notifications">♧<i /></button><button className="profile" aria-label="Open profile">N<span>⌄</span></button></div>
-    </header>
-    <section className="hero-panel">
-      <div className="hero-copy"><span className="eyebrow">Food labels, made clearer</span><h1>Know what’s inside<br />your food</h1><p>Ingredients, nutrition, additives and evidence — all in one place.</p><button className="primary-button" onClick={() => navigate("/scan")}><span>⌗</span> Scan a label <b>→</b></button><div className="hero-trust"><span>✓ Keeps uncertainty visible</span><span>⌁ Sources stay linked</span></div></div>
-      <div className="food-still-life" aria-label="Illustration of packaged foods"><div className="sun" /><div className="drink">●</div><div className="bowl"><span>🥗</span></div><div className="chips">◒ ◒ ◒</div><div className="cookies">● ● ●</div><div className="table" /></div>
-    </section>
-    <section className="quick-actions" aria-label="Quick actions">
-      <button onClick={() => navigate("/scan")}><span>▥</span><b>Barcode scan</b><small>Scan any product</small></button>
-      <button onClick={() => navigate("/compare")}><span>⚖</span><b>Compare products</b><small>See key differences</small></button>
-      <button onClick={() => navigate("/saved")}><span>▱</span><b>Saved products</b><small>Your bookmarked items</small></button>
-      <button onClick={() => navigate("/history")}><span>◷</span><b>Scan history</b><small>Past scans and results</small></button>
-    </section>
-    <section className="how-it-works" aria-labelledby="how-it-works-title"><div><span className="eyebrow">A clearer label, in three steps</span><h2 id="how-it-works-title">See the label. Understand the details.</h2><p>Parakh separates what the pack says from what was calculated and what still needs review.</p></div><ol><li><span>1</span><b>Scan or search</b><small>Find a product or capture its label.</small></li><li><span>2</span><b>Review what was found</b><small>See ingredients, nutrition and declared allergens.</small></li><li><span>3</span><b>Follow the evidence</b><small>Understand each result with its source and status.</small></li></ol></section>
-    <SectionTitle title="Today’s insight" action="See all" />
-    <article className="insight-card"><div className="document-mark">▧</div><div><h2>Ultra-processed ingredients: what to know</h2><p>Many packaged foods use multiple additives, refined ingredients and processing steps. Parakh shows what’s on the label, why it’s used and what the evidence says.</p></div><div className="jar" aria-hidden="true">●<span>●</span><span>●</span><span>●</span></div></article>
-    <SectionTitle title="Recent scans" action="See all" />
-    <section className="scan-grid">{recentScans.map((scan) => <button key={scan.name} className="scan-card" onClick={() => navigate("/history")}><div className={`product-picture ${scan.tone}`}>{scan.emoji}</div><b>{scan.name}</b><small>{scan.kind} <span>›</span></small></button>)}</section>
+    <header className="topbar"><label className="search-box"><Icon name="search" size={16} /><input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search products, brands or ingredients..." aria-label="Search products" /></label><div className="header-actions"><span className={`connection ${apiState}`} title={`API ${apiState}`} /><div className="header-popover"><button className="icon-button" onClick={() => setNotices(!notices)} aria-label="Notifications" aria-expanded={notices}><Icon name="bell" size={19} /><i /></button>{notices && <div className="popover">No new notifications</div>}</div><div className="header-popover"><button className="profile" onClick={() => setProfile(!profile)} aria-label="Open profile" aria-expanded={profile}><span>N</span><Icon name="chevron" size={12} /></button>{profile && <div className="popover">Signed in as Neha</div>}</div></div></header>
+    <section className="hero-panel"><div className="hero-copy"><span className="eyebrow">Know what&apos;s inside</span><h1>Know what&apos;s inside<br />your food</h1><p>Ingredients, nutrition, additives and evidence — all in one place.</p><button className="primary-button" onClick={() => navigate("/scan")}><Icon name="scan" size={17} /> Scan a Label <Icon name="arrow" size={17} /></button></div><div className="food-still-life" aria-label="Unbranded packaged foods"><div className="hero-plate" /><div className="hero-chips"><i /><i /><i /><i /></div><div className="hero-cookies"><i /><i /><i /></div><div className="hero-noodles"><span>NOODLES</span></div><div className="hero-drink"><span>COLA</span></div></div></section>
+    <section className="quick-actions" aria-label="Quick actions">{actions.map((action) => <button key={action.path} onClick={() => navigate(action.path)}><span className="quick-icon"><Icon name={action.icon} size={18} /></span><span className="quick-copy"><b>{action.title}</b><small>{action.copy}</small></span><Icon name="chevron" size={15} /></button>)}</section>
+    <SectionTitle title="Today’s Insight" action={() => navigate("/insights")} /><article className="insight-card"><span className="insight-icon"><Icon name="document" size={18} /></span><div><span className="eyebrow">Ingredient focus</span><h3>Ultra-processed ingredients: what to know</h3><p>Many packaged foods use multiple additives, refined ingredients and processing steps. We explain what’s in the label, why it’s used and what the evidence says.</p></div><div className="jar-art" aria-hidden="true"><i /><b /><span /><span /></div></article>
+    <SectionTitle title="Recent Scans" action={() => navigate("/history")} /><section className="scan-grid" aria-label="Demonstration product records">{recentScans.map((scan) => <button key={scan.name} className="scan-card" onClick={() => navigate("/history")}><ProductArtwork type={scan.type} /><b>{scan.name}</b><small>Ingredients · Nutrition · Additives <Icon name="chevron" size={12} /></small></button>)}</section>
   </>;
 }
-
-export default function App() {
-  return <main className="app-shell"><aside className="sidebar"><NavLink className="brand" to="/"><img className="brand-mark" src="/assets/parakh-plate-logo.webp" alt="Parakh plate logo" /><span><strong>PARAKH<span>•</span></strong><small>Know Your Food</small></span></NavLink><nav>{navItems.map(([icon, label, path]) => <NavLink key={path} to={path} end={path === "/"}><span>{icon}</span>{label}</NavLink>)}</nav><div className="sidebar-note"><div className="leaf">⌁</div><b>Evidence-led</b><p>label insights for packaged foods.</p></div></aside><section className="content"><Routes><Route path="/" element={<Dashboard />} /><Route path="/scan" element={<PagePlaceholder title="Scan a label" />} /><Route path="/compare" element={<PagePlaceholder title="Compare products" />} /><Route path="/saved" element={<PagePlaceholder title="Saved products" />} /><Route path="/history" element={<PagePlaceholder title="Scan history" />} /><Route path="/insights" element={<PagePlaceholder title="Insights" />} /></Routes></section></main>;
-}
+function PagePlaceholder({ title }: { title: string }) { return <section className="placeholder-page"><span className="eyebrow">Parakh workspace</span><h1>{title}</h1><p>This feature is ready for the next stage of the product roadmap.</p></section>; }
+export default function App() { return <main className="app-shell"><aside className="sidebar"><NavLink className="brand" to="/"><img className="brand-mark" src="/assets/parakh-plate-logo.webp" alt="Parakh" /><span><strong>PARAKH<em>•</em></strong><small>Know Your Food</small></span></NavLink><nav aria-label="Main navigation">{navItems.map((item) => <NavLink key={item.path} to={item.path} end={item.path === "/"}><Icon name={item.icon} size={18} /><span>{item.label}</span></NavLink>)}</nav><div className="sidebar-note"><div className="botanical" aria-hidden="true"><i /><i /><i /></div><b>Evidence-led</b><p>label insights for packaged foods.</p></div></aside><section className="content"><Routes><Route path="/" element={<Dashboard />} /><Route path="/scan" element={<PagePlaceholder title="Scan a label" />} /><Route path="/compare" element={<PagePlaceholder title="Compare products" />} /><Route path="/saved" element={<PagePlaceholder title="Saved products" />} /><Route path="/history" element={<PagePlaceholder title="Scan history" />} /><Route path="/insights" element={<PagePlaceholder title="Insights" />} /></Routes></section></main>; }
