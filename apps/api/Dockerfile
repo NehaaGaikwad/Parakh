@@ -1,0 +1,38 @@
+# Production image for Render. The API and OCR worker intentionally share one
+# Python runtime so deployed extraction behaves the same as local extraction.
+FROM python:3.12-slim
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    PYTHONPATH=/app/apps/api \
+    PORT=8000
+
+WORKDIR /app
+
+RUN apt-get update \
+    && apt-get install --no-install-recommends -y git libglib2.0-0 libgl1 \
+    && rm -rf /var/lib/apt/lists/*
+
+COPY pyproject.toml /app/pyproject.toml
+RUN pip install --no-cache-dir \
+    "SQLAlchemy>=2.0,<2.1" \
+    "alembic>=1.15,<2" \
+    "psycopg[binary]>=3.2,<4" \
+    "fastapi>=0.115,<1" \
+    "uvicorn[standard]>=0.34,<1" \
+    "python-multipart>=0.0.20,<1" \
+    && git clone https://github.com/karemdm/nutrilabel-ocr.git /tmp/nutrilabel \
+    && git -C /tmp/nutrilabel checkout 4c978ac6805b106cd4b845964b1ca002e90a766b \
+    && pip install --no-cache-dir "/tmp/nutrilabel[rapidocr]" \
+    && rm -rf /tmp/nutrilabel
+
+COPY alembic.ini /app/alembic.ini
+COPY apps/api /app/apps/api
+COPY scripts /app/scripts
+COPY data/seeds /app/data/seeds
+
+EXPOSE 8000
+
+# Database migration is intentionally a Render pre-deploy command, not a web
+# process side effect, so only one release performs it.
+CMD ["sh", "-c", "uvicorn parakh_api.main:app --host 0.0.0.0 --port ${PORT}"]

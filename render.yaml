@@ -1,0 +1,39 @@
+# Render Blueprint. Service names can be changed in the Render dashboard before first deploy.
+databases:
+  - name: parakh-db
+    plan: free
+    databaseName: parakh
+    user: parakh
+
+services:
+  - type: web
+    name: parakh-api
+    runtime: docker
+    dockerfilePath: ./apps/api/Dockerfile
+    dockerContext: .
+    healthCheckPath: /health
+    preDeployCommand: alembic upgrade head
+    envVars:
+      - key: PARAKH_ENV
+        value: production
+      - key: PARAKH_DATABASE_URL
+        fromDatabase:
+          name: parakh-db
+          property: connectionString
+      # Set this after the static site's first deploy, e.g. https://parakh-web.onrender.com
+      - key: PARAKH_WEB_ORIGINS
+        sync: false
+
+  - type: web
+    runtime: static
+    name: parakh-web
+    buildCommand: npm ci && npm run build --workspace @parakh/web
+    staticPublishPath: apps/web/dist
+    envVars:
+      # Set to the API's public URL before deploying the static site, e.g. https://parakh-api.onrender.com
+      - key: VITE_API_URL
+        sync: false
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html

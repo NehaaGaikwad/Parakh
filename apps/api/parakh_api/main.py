@@ -7,15 +7,19 @@ import time
 from contextlib import asynccontextmanager
 from uuid import uuid4
 
-from fastapi import FastAPI, Query, Request
+from fastapi import FastAPI, File, Path, Query, Request, UploadFile
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
+from fastapi.middleware.cors import CORSMiddleware
 from sqlalchemy import create_engine, text
 from sqlalchemy.exc import SQLAlchemyError
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
 from .config import Settings
+from .bundled_catalogue import load_bundled_catalogue
+from .catalogue import CatalogueProvider, CatalogueUnavailableError, DiscoveryProduct, IndiaFirstCatalogueProvider, OpenFoodFactsProvider
 from .errors import ApiError, ErrorResponse, error_response
+from .nutrition_ocr import NutritionOcrError, extract_ingredient_text, extract_nutrition_candidates
 
 logger = logging.getLogger("parakh.api")
 API_VERSION = "0.1.0"
@@ -34,6 +38,39 @@ app = FastAPI(
     description="Evidence-backed food-label intelligence API for Indian packaged foods.",
     lifespan=lifespan,
 )
+settings = Settings.from_environment()
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=list(settings.web_origins),
+    allow_credentials=False,
+    allow_methods=["GET", "POST"],
+    allow_headers=["Accept", "Content-Type", "X-Request-ID"],
+)
+app.state.catalogue_provider = IndiaFirstCatalogueProvider(load_bundled_catalogue(), OpenFoodFactsProvider())
+
+
+def catalogue_provider(request: Request) -> CatalogueProvider:
+    return request.app.state.catalogue_provider
+
+
+def discovery_payload(product: DiscoveryProduct) -> dict[str, object]:
+    """Keep provider provenance attached to every discovery result."""
+    return {
+        "name": product.name,
+        "barcode": product.barcode,
+        "brand": product.brand,
+        "source_category": product.source_category,
+        "review_state": "not_evaluated",
+        "catalogue_tier": product.catalogue_tier,
+        "source": {
+            "kind": "catalogue_provider",
+            "provider": "open_food_facts",
+            "provider_product_id": product.provider_product_id,
+            "locator": product.source_locator,
+            "title": product.source_title,
+            "retrieved_at": product.retrieved_at.isoformat(),
+        },
+    }
 
 
 @app.middleware("http")
@@ -129,3 +166,50 @@ async def readiness() -> dict[str, object]:
             message="The service is not ready because its database is unavailable.",
         ) from None
     return {"status": "ready", "service": "parakh-api", "checks": {"database": "ok"}}
+
+
+@app.get("/products/search", tags=["products"])
+async def search_products(
+    request: Request,
+    q: str = Query(min_length=2, max_length=120, description="Product name or brand query."),
+    limit: int = Query(default=8, ge=1, le=20),
+) -> dict[str, object]:
+    """Discover catalogue records; results are not verified food-label facts."""
+    try:
+        products = await catalogue_provider(request).search(q.strip(), limit=limit)
+    except CatalogueUnavailableError as exc:
+        raise ApiError(status_code=503, code="catalogue_unavailable", message=str(exc)) from exc
+    return {"query": q.strip(), "results": [discovery_payload(product) for product in products]}
+
+
+@app.get("/products/barcode/{barcode}", tags=["products"])
+async def find_product_by_barcode(
+    request: Request,
+    barcode: str = Path(min_length=3, max_length=64, pattern=r"^[0-9A-Za-z-]+$"),
+) -> dict[str, object]:
+    """Find a provider record by barcode without claiming label verification."""
+    try:
+        product = await catalogue_provider(request).find_by_barcode(barcode)
+    except CatalogueUnavailableError as exc:
+        raise ApiError(status_code=503, code="catalogue_unavailable", message=str(exc)) from exc
+    if product is None:
+        raise ApiError(status_code=404, code="product_not_found", message="No catalogue product was found for this barcode.")
+    return discovery_payload(product)
+
+
+@app.post("/extractions/nutrition", tags=["extractions"])
+async def extract_nutrition(image: UploadFile = File(...)) -> dict[str, object]:
+    """Return OCR candidates only; clients must present them for review."""
+    try:
+        return await extract_nutrition_candidates(image)
+    except NutritionOcrError as exc:
+        raise ApiError(status_code=422, code="nutrition_extraction_failed", message=str(exc)) from exc
+
+
+@app.post("/extractions/ingredients", tags=["extractions"])
+async def extract_ingredients(image: UploadFile = File(...)) -> dict[str, object]:
+    """Return unreviewed OCR text/tokens from a label image."""
+    try:
+        return await extract_ingredient_text(image)
+    except NutritionOcrError as exc:
+        raise ApiError(status_code=422, code="ingredient_extraction_failed", message=str(exc)) from exc

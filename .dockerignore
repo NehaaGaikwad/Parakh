@@ -1,0 +1,13 @@
+.git
+.venv
+.venv-ocr
+node_modules
+.npm-cache
+**/__pycache__
+*.py[cod]
+.env
+storage
+uploads
+data/raw
+data/processed
+data/annotations

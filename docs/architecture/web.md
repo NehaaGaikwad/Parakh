@@ -17,7 +17,7 @@ The Parakh web app is a React + TypeScript + Vite application with Tailwind conf
 
 ## API boundary
 
-`src/api/client.ts` is the typed client boundary. It reads `VITE_API_URL`, defaulting to `http://127.0.0.1:8000`, and currently calls the API liveness endpoint. Product discovery and all other API calls are added behind this client on their scheduled days.
+`src/api/client.ts` is the typed client boundary. It reads `VITE_API_URL`, defaulting to `http://127.0.0.1:8000`. Day 6 adds catalogue discovery search behind this boundary. Search results link to their catalogue source and are explicitly shown as unreviewed records, never label facts.
 
 ## Local commands
 

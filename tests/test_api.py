@@ -3,6 +3,7 @@ from __future__ import annotations
 import sys
 import unittest
 from asyncio import run
+from datetime import UTC, datetime
 from pathlib import Path
 
 from httpx import ASGITransport, AsyncClient
@@ -10,14 +11,47 @@ from httpx import ASGITransport, AsyncClient
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "apps" / "api"))
 
 from parakh_api.main import app  # noqa: E402
+from parakh_api.catalogue import DiscoveryProduct  # noqa: E402
+from parakh_api.bundled_catalogue import load_bundled_catalogue  # noqa: E402
+
+
+class FakeCatalogueProvider:
+    async def search(self, query: str, *, limit: int = 8) -> list[DiscoveryProduct]:
+        return [
+            DiscoveryProduct(
+                name=f"{query} noodles",
+                barcode="890100000001",
+                brand="Example Foods",
+                source_category="Instant noodles",
+                provider_product_id="890100000001",
+                source_locator="https://example.test/product/890100000001",
+                retrieved_at=datetime(2026, 12, 18, tzinfo=UTC),
+            )
+        ][:limit]
+
+    async def find_by_barcode(self, barcode: str) -> DiscoveryProduct | None:
+        if barcode == "000":
+            return None
+        return (await self.search("Example"))[0]
 
 
 class ApiSkeletonTests(unittest.TestCase):
+    def setUp(self) -> None:
+        app.state.catalogue_provider = FakeCatalogueProvider()
+
     def get(self, path: str, **kwargs):
         async def send_request():
             transport = ASGITransport(app=app)
             async with AsyncClient(transport=transport, base_url="http://testserver") as client:
                 return await client.get(path, **kwargs)
+
+        return run(send_request())
+
+    def options(self, path: str, **kwargs):
+        async def send_request():
+            transport = ASGITransport(app=app)
+            async with AsyncClient(transport=transport, base_url="http://testserver") as client:
+                return await client.options(path, **kwargs)
 
         return run(send_request())
 
@@ -43,3 +77,41 @@ class ApiSkeletonTests(unittest.TestCase):
         response = self.get("/health/ready")
         self.assertEqual(response.status_code, 503)
         self.assertEqual(response.json()["error"]["code"], "database_not_configured")
+
+    def test_product_search_keeps_catalogue_provenance(self) -> None:
+        response = self.get("/products/search?q=noodles")
+        self.assertEqual(response.status_code, 200)
+        result = response.json()["results"][0]
+        self.assertEqual(result["name"], "noodles noodles")
+        self.assertEqual(result["review_state"], "not_evaluated")
+        self.assertEqual(result["source"]["kind"], "catalogue_provider")
+        self.assertEqual(result["source"]["retrieved_at"], "2026-12-18T00:00:00+00:00")
+
+    def test_product_search_allows_local_web_origin(self) -> None:
+        response = self.get("/products/search?q=noodles", headers={"Origin": "http://localhost:5173"})
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.headers["access-control-allow-origin"], "http://localhost:5173")
+
+    def test_ocr_upload_preflight_allows_local_web_origin(self) -> None:
+        response = self.options(
+            "/extractions/nutrition",
+            headers={
+                "Origin": "http://localhost:5173",
+                "Access-Control-Request-Method": "POST",
+                "Access-Control-Request-Headers": "content-type",
+            },
+        )
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.headers["access-control-allow-origin"], "http://localhost:5173")
+        self.assertIn("POST", response.headers["access-control-allow-methods"])
+
+    def test_barcode_not_found_is_structured(self) -> None:
+        response = self.get("/products/barcode/000")
+        self.assertEqual(response.status_code, 404)
+        self.assertEqual(response.json()["error"]["code"], "product_not_found")
+
+    def test_bundled_india_catalogue_finds_maggi(self) -> None:
+        matches = run(load_bundled_catalogue().search("maggi"))
+        self.assertTrue(matches)
+        self.assertTrue(any(match.brand and "maggi" in match.brand.casefold() for match in matches))
+        self.assertTrue(all(match.catalogue_tier == "bundled_india" for match in matches))

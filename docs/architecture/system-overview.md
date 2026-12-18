@@ -26,3 +26,7 @@ Web client → API → domain services → PostgreSQL
 | Open Food Facts | Product discovery and catalogue enrichment |
 
 Raw provider payloads may use JSONB; domain facts must use explicit structured fields. Decimal arithmetic—not floating point—will be used for nutrition and ADI calculations.
+
+## Day 6 catalogue discovery
+
+The API exposes `GET /products/search?q=` and `GET /products/barcode/{barcode}` through a small Open Food Facts provider adapter. Every returned record retains the provider product ID, source locator, source kind, and retrieval time, with `review_state: not_evaluated`. Discovery results are not reviewed label facts; provider outages return a structured `catalogue_unavailable` error.
