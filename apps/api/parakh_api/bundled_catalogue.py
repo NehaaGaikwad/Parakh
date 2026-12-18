@@ -20,7 +20,7 @@ class BundledCatalogue:
         terms = tuple(term for term in query.casefold().split() if term)
         matches: list[tuple[int, DiscoveryProduct]] = []
         for product in self.products:
-            haystack = " ".join(filter(None, (product.name, product.brand, product.source_category))).casefold()
+            haystack = " ".join((*filter(None, (product.name, product.brand, product.source_category)), *product.ingredients)).casefold()
             score = sum(term in haystack for term in terms)
             if score == len(terms):
                 starts = product.name.casefold().startswith(query.casefold())

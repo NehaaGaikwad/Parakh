@@ -18,6 +18,20 @@ type ApiFailure = { error?: { message?: string } };
 
 export class ApiClient {
   constructor(private readonly baseUrl = import.meta.env.VITE_API_URL ?? "http://127.0.0.1:8000") {}
+  private async upload(path: string, image: File): Promise<Response> {
+    const body = new FormData();
+    body.append("image", image);
+    const controller = new AbortController();
+    const timeout = window.setTimeout(() => controller.abort(), 55_000);
+    try {
+      return await fetch(`${this.baseUrl}${path}`, { method: "POST", body, headers: { Accept: "application/json" }, signal: controller.signal });
+    } catch (error) {
+      if (error instanceof DOMException && error.name === "AbortError") throw new Error("Label reading took too long. Try a close, sharp photo of the ingredients or nutrition panel.");
+      throw error;
+    } finally {
+      window.clearTimeout(timeout);
+    }
+  }
   async health(): Promise<ApiHealth> {
     const response = await fetch(`${this.baseUrl}/health`, { headers: { Accept: "application/json" } });
     if (!response.ok) throw new Error("Parakh API is unavailable.");
@@ -40,14 +54,12 @@ export class ApiClient {
     return response.json() as Promise<DiscoveryProduct>;
   }
   async extractNutrition(image: File): Promise<NutritionExtraction> {
-    const body = new FormData(); body.append("image", image);
-    const response = await fetch(`${this.baseUrl}/extractions/nutrition`, { method: "POST", body, headers: { Accept: "application/json" } });
+    const response = await this.upload("/extractions/nutrition", image);
     if (!response.ok) { const data = await response.json().catch(() => ({})) as ApiFailure; throw new Error(data.error?.message ?? "Nutrition extraction could not read this image."); }
     return response.json() as Promise<NutritionExtraction>;
   }
   async extractIngredients(image: File): Promise<IngredientExtraction> {
-    const body = new FormData(); body.append("image", image);
-    const response = await fetch(`${this.baseUrl}/extractions/ingredients`, { method: "POST", body, headers: { Accept: "application/json" } });
+    const response = await this.upload("/extractions/ingredients", image);
     if (!response.ok) { const data = await response.json().catch(() => ({})) as ApiFailure; throw new Error(data.error?.message ?? "Ingredient extraction could not read this image."); }
     return response.json() as Promise<IngredientExtraction>;
   }

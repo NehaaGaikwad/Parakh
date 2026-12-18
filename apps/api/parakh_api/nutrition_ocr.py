@@ -59,7 +59,17 @@ async def run_ocr(upload: UploadFile, *, mode: str = "nutrition") -> dict[str, o
             result = json.loads(completed.stdout)
         except (subprocess.SubprocessError, json.JSONDecodeError) as exc:
             raise NutritionOcrError("Nutrition extraction could not read this image. Try a sharper, well-lit nutrition panel.") from exc
-    return {"state": "extracted", "analysis_kind": "extraction_candidate", "engine": result.get("engine"), "nutrients": result.get("nutrients", {}), "warnings": result.get("warnings", [])}
+    # NutritionReader.read returns nutrients, while NutritionReader.ocr returns
+    # positioned words. Preserve both response shapes so the ingredient route
+    # never silently turns successful OCR into an empty result.
+    return {
+        "state": "extracted",
+        "analysis_kind": "extraction_candidate",
+        "engine": result.get("engine"),
+        "nutrients": result.get("nutrients", {}),
+        "words": result.get("words", []),
+        "warnings": result.get("warnings", []),
+    }
 
 
 async def extract_nutrition_candidates(upload: UploadFile) -> dict[str, object]:

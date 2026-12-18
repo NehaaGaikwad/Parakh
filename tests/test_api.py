@@ -5,6 +5,7 @@ import unittest
 from asyncio import run
 from datetime import UTC, datetime
 from pathlib import Path
+from unittest.mock import AsyncMock, patch
 
 from httpx import ASGITransport, AsyncClient
 
@@ -122,3 +123,20 @@ class ApiSkeletonTests(unittest.TestCase):
         assert product is not None
         self.assertTrue(product.ingredients)
         self.assertEqual(product.nutrition["energyKcal100g"], 384.0)
+
+    def test_bundled_india_catalogue_searches_ingredient_text(self) -> None:
+        matches = run(load_bundled_catalogue().search("humectant"))
+        self.assertTrue(matches)
+        self.assertTrue(any(match.brand and "maggi" in match.brand.casefold() for match in matches))
+
+    def test_ingredient_extraction_preserves_ocr_words(self) -> None:
+        from fastapi import UploadFile
+        from io import BytesIO
+        from parakh_api.nutrition_ocr import extract_ingredient_text
+
+        upload = UploadFile(filename="label.jpg", file=BytesIO(b"placeholder"), headers={"content-type": "image/jpeg"})
+        worker_result = {"state": "extracted", "engine": "rapidocr", "words": [{"text": "Sugar"}, {"text": ", Salt"}]}
+        with patch("parakh_api.nutrition_ocr.run_ocr", new=AsyncMock(return_value=worker_result)):
+            result = run(extract_ingredient_text(upload))
+        self.assertEqual(result["text"], "Sugar , Salt")
+        self.assertEqual(result["tokens"], ["Sugar", "Salt"])
