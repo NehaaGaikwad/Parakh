@@ -1,0 +1,15 @@
+[project]
+name = "parakh"
+version = "0.1.0"
+description = "Evidence-backed food-label intelligence for Indian packaged foods"
+requires-python = ">=3.12"
+dependencies = [
+  "SQLAlchemy>=2.0,<2.1",
+  "alembic>=1.15,<2",
+  "psycopg[binary]>=3.2,<4",
+  "fastapi>=0.115,<1",
+  "uvicorn[standard]>=0.34,<1",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

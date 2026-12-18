@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "purpose": "Development-only fixtures. These records must never be represented as verified catalogue or label facts.",
+  "products": [
+    {
+      "name": "Example packaged food — replace before demonstration",
+      "brand": "Example brand",
+      "source_category": "example",
+      "parakh_category": null,
+      "fssai_legal_category": null,
+      "fssai_mapping_state": "not_evaluated"
+    }
+  ]
+}

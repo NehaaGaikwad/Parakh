@@ -1,0 +1,14 @@
+{
+  "name": "parakh",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Evidence-backed food-label intelligence for Indian packaged foods",
+  "workspaces": ["apps/*", "packages/*"],
+  "scripts": {
+    "check": "node -e \"const fs=require('fs'); for (const p of ['README.md','docs/product/scope.md','docs/product/requirements.md','docs/architecture/system-overview.md','docs/architecture/domain-model.md','docs/architecture/database.md','docs/architecture/api.md','docs/adr/0001-modular-monolith.md','docs/project/issue-board.md','packages/domain/parakh_domain/models.py','apps/api/parakh_api/main.py','apps/api/parakh_api/persistence/models.py','apps/api/migrations/versions/20261218_0001_database_foundation.py','apps/api/migrations/versions/20261218_0002_rename_parakh_category.py','.env.example']) fs.accessSync(p); console.log('Project baseline checks passed.')\"",
+    "test": "python -m unittest discover -s tests -p test_*.py"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
