@@ -7,19 +7,28 @@ to reviewed Parakh facts by this module.
 from __future__ import annotations
 
 import asyncio
+import base64
 import json
+import logging
 from dataclasses import dataclass
 from datetime import UTC, datetime
 from typing import Any, Protocol
 from urllib.error import HTTPError, URLError
 from urllib.parse import quote
+from urllib.parse import urlparse
 from urllib.request import Request, urlopen
 
 from .nutrition import NutritionObservation, normalize_nutrition
 
+logger = logging.getLogger("parakh.catalogue")
+
 
 class CatalogueUnavailableError(Exception):
     """The provider could not be reached or returned an invalid response."""
+
+
+class CatalogueProductNotFoundError(Exception):
+    """The remote provider confirmed that a product barcode is unknown."""
 
 
 @dataclass(frozen=True, slots=True)
@@ -48,8 +57,27 @@ class CatalogueProvider(Protocol):
 class OpenFoodFactsProvider:
     """Minimal HTTP adapter with a small, stable response surface."""
 
-    base_url = "https://world.openfoodfacts.net"
+    base_url = "https://world.openfoodfacts.org"
     user_agent = "Parakh/0.1 (food-label-intelligence; contact: local-development)"
+
+    def __init__(self, *, base_url: str | None = None, username: str | None = None, password: str | None = None, user_agent: str | None = None, timeout: float = 8) -> None:
+        self.base_url = (base_url or self.base_url).rstrip("/")
+        self.username = username
+        self.password = password
+        self.user_agent = user_agent or self.user_agent
+        self.timeout = max(1.0, min(timeout, 60.0))
+
+    @property
+    def uses_staging_auth(self) -> bool:
+        host = (urlparse(self.base_url).hostname or "").casefold()
+        return host.endswith("openfoodfacts.net")
+
+    def _headers(self) -> dict[str, str]:
+        headers = {"Accept": "application/json", "User-Agent": self.user_agent}
+        if self.uses_staging_auth and self.username and self.password:
+            token = base64.b64encode(f"{self.username}:{self.password}".encode("utf-8")).decode("ascii")
+            headers["Authorization"] = f"Basic {token}"
+        return headers
 
     async def search(self, query: str, *, limit: int = 8) -> list[DiscoveryProduct]:
         payload = await self._get_json(f"/cgi/search.pl?search_terms={quote(query)}&search_simple=1&json=1&page_size={limit}")
@@ -60,7 +88,10 @@ class OpenFoodFactsProvider:
         return [product for raw in products if (product := self._to_product(raw, retrieved_at)) is not None]
 
     async def find_by_barcode(self, barcode: str) -> DiscoveryProduct | None:
-        payload = await self._get_json(f"/api/v2/product/{quote(barcode)}.json")
+        try:
+            payload = await self._get_json(f"/api/v2/product/{quote(barcode)}.json")
+        except CatalogueProductNotFoundError:
+            return None
         if payload.get("status") == 0:
             return None
         return self._to_product(payload.get("product"), datetime.now(UTC))
@@ -69,12 +100,26 @@ class OpenFoodFactsProvider:
         url = f"{self.base_url}{path}"
         try:
             return await asyncio.to_thread(self._request_json, url)
-        except (HTTPError, URLError, TimeoutError, json.JSONDecodeError, OSError) as exc:
+        except HTTPError as exc:
+            if exc.code == 404:
+                logger.info("catalogue.product_not_found host=%s", urlparse(url).hostname)
+                raise CatalogueProductNotFoundError from exc
+            if exc.code in (401, 403):
+                logger.warning("catalogue.authentication_failed status=%s host=%s", exc.code, urlparse(url).hostname)
+            elif exc.code == 429:
+                logger.warning("catalogue.rate_limited host=%s", urlparse(url).hostname)
+            elif 500 <= exc.code <= 599:
+                logger.warning("catalogue.upstream_error status=%s host=%s", exc.code, urlparse(url).hostname)
+            else:
+                logger.warning("catalogue.http_error status=%s host=%s", exc.code, urlparse(url).hostname)
+            raise CatalogueUnavailableError("The catalogue provider is currently unavailable.") from exc
+        except (URLError, TimeoutError, json.JSONDecodeError, OSError) as exc:
+            logger.warning("catalogue.request_failed type=%s host=%s", type(exc).__name__, urlparse(url).hostname)
             raise CatalogueUnavailableError("The catalogue provider is currently unavailable.") from exc
 
     def _request_json(self, url: str) -> dict[str, Any]:
-        request = Request(url, headers={"Accept": "application/json", "User-Agent": self.user_agent})
-        with urlopen(request, timeout=8) as response:  # noqa: S310 - fixed HTTPS provider endpoint
+        request = Request(url, headers=self._headers())
+        with urlopen(request, timeout=self.timeout) as response:  # noqa: S310 - configured HTTPS provider endpoint
             payload = json.load(response)
         if not isinstance(payload, dict):
             raise CatalogueUnavailableError("The catalogue returned an invalid response.")
@@ -123,12 +168,20 @@ class IndiaFirstCatalogueProvider:
 
     async def search(self, query: str, *, limit: int = 8) -> list[DiscoveryProduct]:
         local = await self.bundled.search(query, limit=limit)
-        if local:
-            return local
         try:
-            return await self.remote.search(query, limit=limit)
+            remote = await self.remote.search(query, limit=limit)
         except CatalogueUnavailableError:
+            if local:
+                return local
             raise
+        merged: list[DiscoveryProduct] = []
+        seen: set[str] = set()
+        for product in (*local, *remote):
+            identity = product.barcode.casefold() if product.barcode else f"{' '.join(product.name.casefold().split())}|{' '.join((product.brand or '').casefold().split())}"
+            if identity not in seen:
+                seen.add(identity)
+                merged.append(product)
+        return merged[:limit]
 
     async def find_by_barcode(self, barcode: str) -> DiscoveryProduct | None:
         local = await self.bundled.find_by_barcode(barcode)

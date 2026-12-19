@@ -51,7 +51,7 @@ app.add_middleware(
     allow_methods=["GET", "POST"],
     allow_headers=["Accept", "Content-Type", "X-Request-ID"],
 )
-app.state.catalogue_provider = IndiaFirstCatalogueProvider(load_bundled_catalogue(), OpenFoodFactsProvider())
+app.state.catalogue_provider = IndiaFirstCatalogueProvider(load_bundled_catalogue(), OpenFoodFactsProvider(base_url=settings.off_base_url, username=settings.off_username, password=settings.off_password, user_agent=settings.off_user_agent, timeout=settings.off_timeout))
 app.include_router(review_router)
 
 

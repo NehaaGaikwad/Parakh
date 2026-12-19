@@ -1,15 +1,18 @@
 from __future__ import annotations
 
 import sys
+import json
 import unittest
 from asyncio import run
 from datetime import UTC, datetime
 from pathlib import Path
+from unittest.mock import patch
+from urllib.error import HTTPError, URLError
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "apps" / "api"))
 
 from parakh_api.barcodes import BarcodeValidationError, normalize_barcode
-from parakh_api.catalogue import CatalogueUnavailableError, DiscoveryProduct, IndiaFirstCatalogueProvider
+from parakh_api.catalogue import CatalogueUnavailableError, DiscoveryProduct, IndiaFirstCatalogueProvider, OpenFoodFactsProvider
 from parakh_api.nutrition import MeasurementBasis, normalize_nutrition
 from parakh_api.image_security import ImageValidationError, validate_image
 
@@ -47,20 +50,58 @@ class PhaseATests(unittest.TestCase):
         with self.assertRaises(BarcodeValidationError): normalize_barcode("8901058017688")
         self.assertEqual(normalize_barcode("LOCAL-abc_1"), "LOCALabc_1")
 
-    def test_catalogue_uses_bundled_matches_before_remote_fallback(self):
+    def test_catalogue_merges_bundled_matches_before_remote_fallback(self):
         now = datetime.now(UTC)
         local = DiscoveryProduct("Local", "8901058017687", None, None, "l", "https://l", now)
         duplicate = DiscoveryProduct("Remote duplicate", "8901058017687", None, None, "r", "https://r", now)
         remote_only = DiscoveryProduct("Remote", "00012345678905", None, None, "r2", "https://r2", now)
         provider = IndiaFirstCatalogueProvider(StaticProvider([local]), StaticProvider([duplicate, remote_only]))
         results = run(provider.search("x"))
-        self.assertEqual([item.name for item in results], ["Local"])
+        self.assertEqual([item.name for item in results], ["Local", "Remote"])
 
     def test_catalogue_uses_remote_when_bundled_search_has_no_match(self):
         now = datetime.now(UTC)
         remote = DiscoveryProduct("Remote", "00012345678905", None, None, "r2", "https://r2", now)
         results = run(IndiaFirstCatalogueProvider(StaticProvider([]), StaticProvider([remote])).search("x"))
         self.assertEqual([item.name for item in results], ["Remote"])
+
+    def test_catalogue_deduplicates_remote_barcode_and_name_brand_identity(self):
+        now = datetime.now(UTC)
+        local = DiscoveryProduct("Tea", None, "Brand", None, "local", "https://local", now)
+        duplicate_name = DiscoveryProduct(" tea ", None, " brand ", None, "remote-name", "https://remote-name", now)
+        local_barcode = DiscoveryProduct("Local", "8901058017687", None, None, "local-b", "https://local-b", now)
+        duplicate_barcode = DiscoveryProduct("Remote", "8901058017687", None, None, "remote-b", "https://remote-b", now)
+        results = run(IndiaFirstCatalogueProvider(StaticProvider([local, local_barcode]), StaticProvider([duplicate_name, duplicate_barcode])).search("tea"))
+        self.assertEqual([item.provider_product_id for item in results], ["local", "local-b"])
+
+    def test_staging_auth_is_present_only_for_net_host_and_never_for_production(self):
+        staging = OpenFoodFactsProvider(base_url="https://world.openfoodfacts.net", username="user", password="secret", user_agent="Parakh test")
+        production = OpenFoodFactsProvider(base_url="https://world.openfoodfacts.org", username="user", password="secret")
+        self.assertTrue(staging._headers()["Authorization"].startswith("Basic "))
+        self.assertNotIn("Authorization", production._headers())
+        self.assertEqual(staging._headers()["User-Agent"], "Parakh test")
+        self.assertNotIn("secret", str(staging._headers()["Authorization"]))
+
+    def test_provider_http_and_connection_failures_keep_public_contract(self):
+        provider = OpenFoodFactsProvider()
+        for failure in (HTTPError("https://example.test", 401, "unauthorized", {}, None), HTTPError("https://example.test", 429, "limited", {}, None), HTTPError("https://example.test", 502, "bad gateway", {}, None), URLError("offline"), TimeoutError("slow"), json.JSONDecodeError("bad json", "{", 0)):
+            with patch.object(provider, "_request_json", side_effect=failure):
+                with self.assertRaisesRegex(CatalogueUnavailableError, "currently unavailable"):
+                    run(provider.search("tea"))
+
+    def test_provider_404_barcode_is_unknown_not_unavailable(self):
+        provider = OpenFoodFactsProvider()
+        with patch.object(provider, "_request_json", side_effect=HTTPError("https://example.test", 404, "not found", {}, None)):
+            self.assertIsNone(run(provider.find_by_barcode("8901058852356")))
+
+    def test_provider_parses_external_product_metadata(self):
+        provider = OpenFoodFactsProvider()
+        raw = {"product_name": "External tea", "code": "8901052010325", "brands": "Tata", "ingredients_text": "Tea", "allergens_hierarchy": ["en:milk"], "image_front_url": "https://images.example/tea.jpg", "nutriments": {"energy-kcal_100g": 4}}
+        product = provider._to_product(raw, datetime.now(UTC))
+        assert product is not None
+        self.assertEqual(product.name, "External tea")
+        self.assertEqual(product.allergens, ("milk",))
+        self.assertEqual(product.image_url, "https://images.example/tea.jpg")
 
     def test_catalogue_keeps_local_results_when_remote_fails(self):
         now = datetime.now(UTC)
