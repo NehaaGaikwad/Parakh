@@ -22,8 +22,13 @@ NUTRIENT_ALIASES = {
     "sugars_100g": ("sugars", "g"), "salt_100g": ("salt", "g"),
     "saturated_fat_100g": ("saturated_fat", "g"), "saturated-fat_100g": ("saturated_fat", "g"),
     "fiber_100g": ("fiber", "g"), "proteins_100g": ("protein", "g"),
+    "carbohydrates_100g": ("carbohydrates", "g"), "fat_100g": ("fat", "g"),
+    "trans-fat_100g": ("trans_fat", "g"), "trans_fat_100g": ("trans_fat", "g"),
+    "sodium_100g": ("sodium", "mg"),
     "energyKcal100g": ("energy", "kcal"), "sugars100g": ("sugars", "g"), "salt100g": ("salt", "g"),
     "saturatedFat100g": ("saturated_fat", "g"), "fiber100g": ("fiber", "g"), "proteins100g": ("protein", "g"),
+    "carbohydrates100g": ("carbohydrates", "g"), "fat100g": ("fat", "g"),
+    "transFat100g": ("trans_fat", "g"), "sodium100g": ("sodium", "mg"),
 }
 
 

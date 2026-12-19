@@ -118,6 +118,8 @@ class IndiaFirstCatalogueProvider:
         try:
             remote = await self.remote.search(query, limit=limit)
         except CatalogueUnavailableError:
+            if not local:
+                raise
             return local
         merged: list[DiscoveryProduct] = []
         seen: set[str] = set()
@@ -135,4 +137,4 @@ class IndiaFirstCatalogueProvider:
         try:
             return await self.remote.find_by_barcode(barcode)
         except CatalogueUnavailableError:
-            return None
+            raise

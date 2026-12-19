@@ -231,15 +231,17 @@ function ComparePage() {
   const [searchMessage, setSearchMessage] = useState("");
   useEffect(() => setProducts([...getLocal(HISTORY), ...getLocal(SAVED)].filter((item, i, all) => all.findIndex((x) => x.barcode === item.barcode) === i)), []);
   const pair = products.filter((item) => selected.includes(item.barcode ?? ""));
-  const nutritionNames: Record<string, string> = { energyKcal100g: "Energy", energy_kcal_100g: "Energy", sugars100g: "Sugars", sugars_100g: "Sugars", salt100g: "Salt", salt_100g: "Salt", saturatedFat100g: "Saturated fat", saturated_fat_100g: "Saturated fat", fiber100g: "Fibre", fiber_100g: "Fibre", proteins100g: "Protein", proteins_100g: "Protein" };
-  const nutritionKeys = pair.length === 2 ? Array.from(new Set([...Object.keys(pair[0].nutrition ?? {}), ...Object.keys(pair[1].nutrition ?? {})])) : [];
-  const nutritionValue = (product: DiscoveryProduct, key: string) => { const value = product.nutrition?.[key]; return value === undefined ? "Not supplied" : `${value} ${key.toLowerCase().includes("energy") ? "kcal" : "g"}`; };
+  const nutritionNames: Record<string, string> = { energy: "Energy", protein: "Protein", carbohydrates: "Total carbohydrates", sugars: "Total sugars", added_sugars: "Added sugars", fat: "Total fat", saturated_fat: "Saturated fat", trans_fat: "Trans fat", fiber: "Dietary fibre", sodium: "Sodium", salt: "Salt" };
+  const observations = (product: DiscoveryProduct) => new Map((product.nutrition_observations ?? []).filter((item) => item.value !== null).map((item) => [item.nutrient_id, item]));
+  const nutritionKeys = pair.length === 2 ? Object.keys(nutritionNames).filter((key) => observations(pair[0]).has(key) || observations(pair[1]).has(key)) : [];
+  const nutritionValue = (product: DiscoveryProduct, key: string) => { const value = observations(product).get(key); return value ? `${value.value} ${value.unit ?? ""} (${value.basis.replace("per_", "per ")})` : "Not supplied"; };
   const addToCompare = (product: DiscoveryProduct) => {
     if (!product.barcode) return;
     setProducts((current) => current.some((item) => item.barcode === product.barcode) ? current : [...current, product]);
     setSelected((current) => current.includes(product.barcode!) ? current : current.length < 2 ? [...current, product.barcode!] : current);
     if (selected.length >= 2 && !selected.includes(product.barcode)) setSearchMessage("Remove one selected product before adding another.");
   };
+  const removeFromCompare = (barcode: string) => setSelected((current) => current.filter((item) => item !== barcode));
   const search = () => {
     if (query.trim().length < 2) return setSearchMessage("Enter at least two characters.");
     setSearchMessage("Searching the India catalogue…");

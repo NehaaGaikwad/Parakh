@@ -22,6 +22,7 @@ class StaticProvider:
 
 class FailingProvider(StaticProvider):
     async def search(self, query, *, limit=8): raise CatalogueUnavailableError("offline")
+    async def find_by_barcode(self, barcode): raise CatalogueUnavailableError("offline")
 
 
 class PhaseATests(unittest.TestCase):
@@ -35,6 +36,10 @@ class PhaseATests(unittest.TestCase):
         observation = normalize_nutrition({"energy-kcal_100g": 120}, provider="test", retrieved_at=datetime.now(UTC))[0]
         self.assertEqual(observation.unit, "kcal")
         self.assertEqual(observation.basis, MeasurementBasis.PER_100_G)
+
+    def test_nutrition_normalizes_extended_comparison_fields_without_inventing_missing_values(self):
+        observations = normalize_nutrition({"fat_100g": 4, "carbohydrates_100g": 18, "sodium_100g": 210, "added_sugars_100g": None}, provider="test", retrieved_at=datetime.now(UTC))
+        self.assertEqual([(item.nutrient_id, item.unit) for item in observations], [("fat", "g"), ("carbohydrates", "g"), ("sodium", "mg")])
 
     def test_barcode_validation_preserves_leading_zero_and_rejects_bad_check_digit(self):
         self.assertEqual(normalize_barcode("01234565"), "01234565")
@@ -56,6 +61,12 @@ class PhaseATests(unittest.TestCase):
         local = DiscoveryProduct("Local", "8901058017687", None, None, "l", "https://l", now)
         results = run(IndiaFirstCatalogueProvider(StaticProvider([local]), FailingProvider([])).search("x"))
         self.assertEqual([item.name for item in results], ["Local"])
+
+    def test_catalogue_surfaces_remote_failure_when_no_local_result_exists(self):
+        with self.assertRaises(CatalogueUnavailableError):
+            run(IndiaFirstCatalogueProvider(StaticProvider([]), FailingProvider([])).search("missing"))
+        with self.assertRaises(CatalogueUnavailableError):
+            run(IndiaFirstCatalogueProvider(StaticProvider([]), FailingProvider([])).find_by_barcode("8901058017687"))
 
     def test_invalid_image_content_is_rejected(self):
         with self.assertRaises(ImageValidationError): validate_image(b"not an image")
