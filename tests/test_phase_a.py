@@ -10,11 +10,13 @@ from unittest.mock import patch
 from urllib.error import HTTPError, URLError
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "apps" / "api"))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 
 from parakh_api.barcodes import BarcodeValidationError, normalize_barcode
 from parakh_api.catalogue import CatalogueUnavailableError, DiscoveryProduct, IndiaFirstCatalogueProvider, OpenFoodFactsProvider
 from parakh_api.nutrition import MeasurementBasis, normalize_nutrition
 from parakh_api.image_security import ImageValidationError, validate_image
+from audit_india_catalogue import valid_gtin
 
 
 class StaticProvider:
@@ -50,6 +52,12 @@ class PhaseATests(unittest.TestCase):
         with self.assertRaises(BarcodeValidationError): normalize_barcode("8901058017688")
         self.assertEqual(normalize_barcode("LOCAL-abc_1"), "LOCALabc_1")
 
+    def test_dataset_gtin_audit_accepts_supported_lengths_and_preserves_leading_zeroes(self):
+        self.assertTrue(valid_gtin("01234565"))
+        self.assertTrue(valid_gtin("00012345678905"))
+        self.assertFalse(valid_gtin("8901058017688"))
+        self.assertFalse(valid_gtin("not-a-barcode"))
+
     def test_catalogue_merges_bundled_matches_before_remote_fallback(self):
         now = datetime.now(UTC)
         local = DiscoveryProduct("Local", "8901058017687", None, None, "l", "https://l", now)
@@ -64,6 +72,15 @@ class PhaseATests(unittest.TestCase):
         remote = DiscoveryProduct("Remote", "00012345678905", None, None, "r2", "https://r2", now)
         results = run(IndiaFirstCatalogueProvider(StaticProvider([]), StaticProvider([remote])).search("x"))
         self.assertEqual([item.name for item in results], ["Remote"])
+
+    def test_local_barcode_can_be_enriched_with_provider_image_without_replacing_local_record(self):
+        now = datetime.now(UTC)
+        local = DiscoveryProduct("Local", "8901058017687", "Local brand", None, "local", "https://local", now)
+        remote = DiscoveryProduct("Remote title", "8901058017687", "Remote brand", None, "remote", "https://remote", now, image_url="https://images.example/local.jpg")
+        product = run(IndiaFirstCatalogueProvider(StaticProvider([local]), StaticProvider([remote])).find_by_barcode("8901058017687"))
+        assert product is not None
+        self.assertEqual(product.name, "Local")
+        self.assertEqual(product.image_url, "https://images.example/local.jpg")
 
     def test_catalogue_deduplicates_remote_barcode_and_name_brand_identity(self):
         now = datetime.now(UTC)
@@ -102,6 +119,11 @@ class PhaseATests(unittest.TestCase):
         self.assertEqual(product.name, "External tea")
         self.assertEqual(product.allergens, ("milk",))
         self.assertEqual(product.image_url, "https://images.example/tea.jpg")
+
+    def test_provider_resolves_selected_front_image_and_rejects_unsafe_urls(self):
+        provider = OpenFoodFactsProvider()
+        self.assertEqual(provider._image_url({"selected_images": {"front": {"display": "https://images.example/front.jpg"}}}), "https://images.example/front.jpg")
+        self.assertIsNone(provider._image_url({"image_front_url": "javascript:alert(1)", "selected_images": {"front": {"small": "blob:bad"}}}))
 
     def test_catalogue_keeps_local_results_when_remote_fails(self):
         now = datetime.now(UTC)

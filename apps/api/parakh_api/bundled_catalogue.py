@@ -36,6 +36,12 @@ class BundledCatalogue:
 def load_bundled_catalogue() -> BundledCatalogue:
     path = Path(__file__).resolve().parents[3] / "data" / "seeds" / "openfoodfacts-india.json"
     payload = json.loads(path.read_text(encoding="utf-8"))
+    enrichment_path = path.parents[1] / "enrichment" / "openfoodfacts-india-images.json"
+    try:
+        enrichment = json.loads(enrichment_path.read_text(encoding="utf-8")) if enrichment_path.exists() else {}
+        verified_images = enrichment.get("images", {}) if isinstance(enrichment, dict) else {}
+    except (OSError, json.JSONDecodeError):
+        verified_images = {}
     source = payload["source"]
     retrieved_at = datetime.fromisoformat(source["retrieved_at"])
     products = tuple(
@@ -52,7 +58,7 @@ def load_bundled_catalogue() -> BundledCatalogue:
             ingredients=tuple(item for item in row.get("ingredients", []) if isinstance(item, str) and item.strip()),
             nutrition=normalize_nutrition(row.get("nutrition"), provider="open_food_facts", retrieved_at=retrieved_at),
             allergens=tuple(item for item in row.get("allergens", []) if isinstance(item, str) and item.strip()),
-            image_url=row.get("image_url") if isinstance(row.get("image_url"), str) else None,
+            image_url=(verified_images.get(row["barcode"], {}).get("image_url") if isinstance(verified_images.get(row["barcode"]), dict) else None) or (row.get("image_url") if isinstance(row.get("image_url"), str) else None),
         )
         for row in payload["products"]
         if row.get("name") and row.get("barcode")

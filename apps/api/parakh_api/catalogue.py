@@ -10,7 +10,7 @@ import asyncio
 import base64
 import json
 import logging
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from datetime import UTC, datetime
 from typing import Any, Protocol
 from urllib.error import HTTPError, URLError
@@ -148,8 +148,25 @@ class OpenFoodFactsProvider:
                 for tag in raw.get("allergens_hierarchy", [])
                 if isinstance(tag, str) and tag.strip()
             ),
-            image_url=self._text(raw.get("image_front_url") or raw.get("image_url")),
+            image_url=self._image_url(raw),
         )
+
+    @classmethod
+    def _image_url(cls, raw: dict[str, Any]) -> str | None:
+        """Resolve only provider-declared product images; never construct URLs from barcodes."""
+        selected = raw.get("selected_images")
+        front = selected.get("front") if isinstance(selected, dict) else None
+        candidates = (
+            raw.get("image_front_url"), raw.get("image_url"),
+            front.get("display") if isinstance(front, dict) else None,
+            front.get("small") if isinstance(front, dict) else None,
+        )
+        for candidate in candidates:
+            url = cls._text(candidate)
+            parsed = urlparse(url) if url else None
+            if parsed and parsed.scheme in {"http", "https"} and parsed.netloc:
+                return url
+        return None
 
     @staticmethod
     def _text(value: object) -> str | None:
@@ -186,6 +203,14 @@ class IndiaFirstCatalogueProvider:
     async def find_by_barcode(self, barcode: str) -> DiscoveryProduct | None:
         local = await self.bundled.find_by_barcode(barcode)
         if local is not None:
+            if local.image_url:
+                return local
+            try:
+                remote = await self.remote.find_by_barcode(barcode)
+            except CatalogueUnavailableError:
+                return local
+            if remote and remote.image_url:
+                return replace(local, image_url=remote.image_url, allergens=local.allergens or remote.allergens)
             return local
         try:
             return await self.remote.find_by_barcode(barcode)

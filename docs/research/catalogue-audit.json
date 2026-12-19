@@ -1,0 +1,840 @@
+{
+  "generated_at": "2026-12-19T14:35:33.121733+00:00",
+  "seed": "data\\seeds\\openfoodfacts-india.json",
+  "metrics": {
+    "total_products": 5458,
+    "valid_barcodes": 5305,
+    "invalid_barcodes": 153,
+    "duplicate_barcodes": 0,
+    "products_with_verified_images": 0,
+    "products_without_images": 5458,
+    "products_with_nutrition": 5043,
+    "products_with_ingredients": 5458,
+    "products_with_allergens": 0,
+    "observations_requiring_human_verification": 35
+  },
+  "issues": [
+    {
+      "barcode": "8906010500900",
+      "field": "salt100g",
+      "value": 355942.5,
+      "reason": "requires_human_verification"
+    },
+    {
+      "barcode": "8901058023787",
+      "field": "salt100g",
+      "value": 2500,
+      "reason": "requires_human_verification"
+    },
+    {
+      "barcode": "12345678",
+      "reason": "invalid_barcode"
+    },
+    {
+      "barcode": "8901030953217",
+      "field": "salt100g",
+      "value": 1820,
+      "reason": "requires_human_verification"
+    },
+    {
+      "barcode": "8901725018016",
+      "field": "salt100g",
+      "value": 2955.5,
+      "reason": "requires_human_verification"
+    },
+    {
+      "barcode": "8906002006601",
+      "field": "salt100g",
+      "value": 1776.25,
+      "reason": "requires_human_verification"
+    },
+    {
+      "barcode": "8906010501198",
+      "field": "salt100g",
+      "value": 1960,
+      "reason": "requires_human_verification"
+    },
+    {
+      "barcode": "8901595862825",
+      "field": "salt100g",
+      "value": 2760,
+      "reason": "requires_human_verification"
+    },
+    {
+      "barcode": "00001233",
+      "reason": "invalid_barcode"
+    },
+    {
+      "barcode": "8901030902390",
+      "field": "salt100g",
+      "value": 1040,
+      "reason": "requires_human_verification"
+    },
+    {
+      "barcode": "00001569",
+      "reason": "invalid_barcode"
+    },
+    {
+      "barcode": "8904004402827",
+      "field": "salt100g",
+      "value": 1200,
+      "reason": "requires_human_verification"
+    },
+    {
+      "barcode": "00001291",
+      "reason": "invalid_barcode"
+    },
+    {
+      "barcode": "8901725019747",
+      "field": "salt100g",
+      "value": 4020.5,
+      "reason": "requires_human_verification"
+    },
+    {
+      "barcode": "8906151420112",
+      "field": "salt100g",
+      "value": 1030,
+      "reason": "requires_human_verification"
+    },
+    {
+      "barcode": "8906033741441",
+      "field": "salt100g",
+      "value": 1307.5,
+      "reason": "requires_human_verification"
+    },
+    {
+      "barcode": "00001269",
+      "reason": "invalid_barcode"
+    },
+    {
+      "barcode": "8904004400052",
+      "field": "salt100g",
+      "value": 1970,
+      "reason": "requires_human_verification"
+    },
+    {
+      "barcode": "8906008815528",
+      "field": "salt100g",
+      "value": 2067.5,
+      "reason": "requires_human_verification"
+    },
+    {
+      "barcode": "8904288603613",
+      "field": "salt100g",
+      "value": 3000,
+      "reason": "requires_human_verification"
+    },
+    {
+      "barcode": "00001101",
+      "reason": "invalid_barcode"
+    },
+    {
+      "barcode": "0000101403187",
+      "reason": "invalid_barcode"
+    },
+    {
+      "barcode": "0000101646267",
+      "reason": "invalid_barcode"
+    },
+    {
+      "barcode": "0000101481703",
+      "reason": "invalid_barcode"
+    },
+    {
+      "barcode": "8901058013979",
+      "field": "salt100g",
+      "value": 1105.55555555556,
+      "reason": "requires_human_verification"
+    },
+    {
+      "barcode": "00015573",
+      "reason": "invalid_barcode"
+    },
+    {
+      "barcode": "8906069725705",
+      "field": "salt100g",
+      "value": 1200,
+      "reason": "requires_human_verification"
+    },
+    {
+      "barcode": "0000102239128",
+      "reason": "invalid_barcode"
+    },
+    {
+      "barcode": "8909081005596",
+      "field": "salt100g",
+      "value": 2830,
+      "reason": "requires_human_verification"
+    },
+    {
+      "barcode": "00100066",
+      "reason": "invalid_barcode"
+    },
+    {
+      "barcode": "00001247",
+      "reason": "invalid_barcode"
+    },
+    {
+      "barcode": "8906006170032",
+      "field": "salt100g",
+      "value": 2198.95,
+      "reason": "requires_human_verification"
+    },
+    {
+      "barcode": "0000101403163",
+      "reason": "invalid_barcode"
+    },
+    {
+      "barcode": "00084984",
+      "reason": "invalid_barcode"
+    },
+    {
+      "barcode": "0000101481757",
+      "reason": "invalid_barcode"
+    },
+    {
+      "barcode": "0000101403193",
+      "reason": "invalid_barcode"
+    },
+    {
+      "barcode": "0000101481695",
+      "reason": "invalid_barcode"
+    },
+    {
+      "barcode": "0000101481697",
+      "reason": "invalid_barcode"
+    },
+    {
+      "barcode": "0000101481707",
+      "reason": "invalid_barcode"
+    },
+    {
+      "barcode": "03221217",
+      "reason": "invalid_barcode"
+    },
+    {
+      "barcode": "0000101481723",
+      "reason": "invalid_barcode"
+    },
+    {
+      "barcode": "0000101403177",
+      "reason": "invalid_barcode"
+    },
+    {
+      "barcode": "0000101481741",
+      "reason": "invalid_barcode"
+    },
+    {
+      "barcode": "5512198005500",
+      "reason": "invalid_barcode"
+    },
+    {
+      "barcode": "0038648039277",
+      "reason": "invalid_barcode"
+    },
+    {
+      "barcode": "70020600146130321",
+      "reason": "invalid_barcode"
+    },
+    {
+      "barcode": "8921823461500",
+      "reason": "invalid_barcode"
+    },
+    {
+      "barcode": "00015741",
+      "reason": "invalid_barcode"
+    },
+    {
+      "barcode": "00100026",
+      "reason": "invalid_barcode"
+    },
+    {
+      "barcode": "05597811",
+      "reason": "invalid_barcode"
+    },
+    {
+      "barcode": "8906117365129",
+      "field": "salt100g",
+      "value": 1968,
+      "reason": "requires_human_verification"
+    },
+    {
+      "barcode": "0941414000470",
+      "field": "salt100g",
+      "value": 4245.05,
+      "reason": "requires_human_verification"
+    },
+    {
+      "barcode": "00377108",
+      "reason": "invalid_barcode"
+    },
+    {
+      "barcode": "0000599990534",
+      "reason": "invalid_barcode"
+    },
+    {
+      "barcode": "00827664",
+      "reason": "invalid_barcode"
+    },
+    {
+      "barcode": "8908802289705",
+      "reason": "invalid_barcode"
+    },
+    {
+      "barcode": "0000101481737",
+      "reason": "invalid_barcode"
+    },
+    {
+      "barcode": "8908017000002",
+      "reason": "invalid_barcode"
+    },
+    {
+      "barcode": "11928227",
+      "reason": "invalid_barcode"
+    },
+    {
+      "barcode": "8901072702938",
+      "reason": "invalid_barcode"
+    },
+    {
+      "barcode": "4906404371745",
+      "field": "salt100g",
+      "value": 1226.3,
+      "reason": "requires_human_verification"
+    },
+    {
+      "barcode": "8908024057357",
+      "field": "salt100g",
+      "value": 2332.5,
+      "reason": "requires_human_verification"
+    },
+    {
+      "barcode": "06494437",
+      "reason": "invalid_barcode"
+    },
+    {
+      "barcode": "08774440",
+      "reason": "invalid_barcode"
+    },
+    {
+      "barcode": "2000000020154",
+      "reason": "invalid_barcode"
+    },
+    {
+      "barcode": "8904063255518",
+      "field": "salt100g",
+      "value": 2250,
+      "reason": "requires_human_verification"
+    },
+    {
+      "barcode": "11724111",
+      "reason": "invalid_barcode"
+    },
+    {
+      "barcode": "14018808",
+      "reason": "invalid_barcode"
+    },
+    {
+      "barcode": "1900679095518",
+      "reason": "invalid_barcode"
+    },
+    {
+      "barcode": "2000000112330",
+      "reason": "invalid_barcode"
+    },
+    {
+      "barcode": "8903000364073",
+      "reason": "invalid_barcode"
+    },
+    {
+      "barcode": "305000001769039",
+      "reason": "invalid_barcode"
+    },
+    {
+      "barcode": "305000002015062",
+      "reason": "invalid_barcode"
+    },
+    {
+      "barcode": "07824221",
+      "reason": "invalid_barcode"
+    },
+    {
+      "barcode": "02867633",
+      "reason": "invalid_barcode"
+    },
+    {
+      "barcode": "19378426",
+      "reason": "invalid_barcode"
+    },
+    {
+      "barcode": "2000000127656",
+      "reason": "invalid_barcode"
+    },
+    {
+      "barcode": "16222348",
+      "reason": "invalid_barcode"
+    },
+    {
+      "barcode": "48016955",
+      "reason": "invalid_barcode"
+    },
+    {
+      "barcode": "06231512",
+      "reason": "invalid_barcode"
+    },
+    {
+      "barcode": "2000000133524",
+      "reason": "invalid_barcode"
+    },
+    {
+      "barcode": "2000000133525",
+      "reason": "invalid_barcode"
+    },
+    {
+      "barcode": "15267237",
+      "reason": "invalid_barcode"
+    },
+    {
+      "barcode": "2000000136641",
+      "reason": "invalid_barcode"
+    },
+    {
+      "barcode": "51013831",
+      "reason": "invalid_barcode"
+    },
+    {
+      "barcode": "10048484",
+      "reason": "invalid_barcode"
+    },
+    {
+      "barcode": "8901725003791",
+      "field": "salt100g",
+      "value": 3117.75,
+      "reason": "requires_human_verification"
+    },
+    {
+      "barcode": "8901058869446",
+      "field": "sugars100g",
+      "value": 2000,
+      "reason": "requires_human_verification"
+    },
+    {
+      "barcode": "2000000146048",
+      "reason": "invalid_barcode"
+    },
+    {
+      "barcode": "8602596567001",
+      "reason": "invalid_barcode"
+    },
+    {
+      "barcode": "2000000146145",
+      "reason": "invalid_barcode"
+    },
+    {
+      "barcode": "06104414",
+      "reason": "invalid_barcode"
+    },
+    {
+      "barcode": "11948157",
+      "reason": "invalid_barcode"
+    },
+    {
+      "barcode": "40176443",
+      "reason": "invalid_barcode"
+    },
+    {
+      "barcode": "2000000147560",
+      "reason": "invalid_barcode"
+    },
+    {
+      "barcode": "2000000147562",
+      "reason": "invalid_barcode"
+    },
+    {
+      "barcode": "61341438",
+      "reason": "invalid_barcode"
+    },
+    {
+      "barcode": "2000000148087",
+      "reason": "invalid_barcode"
+    },
+    {
+      "barcode": "8904970588391",
+      "reason": "invalid_barcode"
+    },
+    {
+      "barcode": "8904849250925",
+      "reason": "invalid_barcode"
+    },
+    {
+      "barcode": "8904377652288",
+      "reason": "invalid_barcode"
+    },
+    {
+      "barcode": "8904970597004",
+      "reason": "invalid_barcode"
+    },
+    {
+      "barcode": "8904680079314",
+      "reason": "invalid_barcode"
+    },
+    {
+      "barcode": "8901014011117",
+      "field": "salt100g",
+      "value": 3148.25,
+      "reason": "requires_human_verification"
+    },
+    {
+      "barcode": "8904970589574",
+      "reason": "invalid_barcode"
+    },
+    {
+      "barcode": "8904293590442",
+      "reason": "invalid_barcode"
+    },
+    {
+      "barcode": "8904391593333",
+      "reason": "invalid_barcode"
+    },
+    {
+      "barcode": "8904970588504",
+      "reason": "invalid_barcode"
+    },
+    {
+      "barcode": "890107130110713",
+      "reason": "invalid_barcode"
+    },
+    {
+      "barcode": "10822926",
+      "reason": "invalid_barcode"
+    },
+    {
+      "barcode": "924011201059002655",
+      "reason": "invalid_barcode"
+    },
+    {
+      "barcode": "924066700410002086",
+      "reason": "invalid_barcode"
+    },
+    {
+      "barcode": "924344401248002602",
+      "reason": "invalid_barcode"
+    },
+    {
+      "barcode": "0009999996994",
+      "reason": "invalid_barcode"
+    },
+    {
+      "barcode": "00000839",
+      "reason": "invalid_barcode"
+    },
+    {
+      "barcode": "48100001",
+      "reason": "invalid_barcode"
+    },
+    {
+      "barcode": "0000120000564",
+      "reason": "invalid_barcode"
+    },
+    {
+      "barcode": "0000140000116",
+      "reason": "invalid_barcode"
+    },
+    {
+      "barcode": "0000140000204",
+      "reason": "invalid_barcode"
+    },
+    {
+      "barcode": "0000151010720",
+      "reason": "invalid_barcode"
+    },
+    {
+      "barcode": "02201161",
+      "reason": "invalid_barcode"
+    },
+    {
+      "barcode": "00250620",
+      "reason": "invalid_barcode"
+    },
+    {
+      "barcode": "00026020",
+      "reason": "invalid_barcode"
+    },
+    {
+      "barcode": "03151651",
+      "reason": "invalid_barcode"
+    },
+    {
+      "barcode": "00052358",
+      "reason": "invalid_barcode"
+    },
+    {
+      "barcode": "00709358",
+      "reason": "invalid_barcode"
+    },
+    {
+      "barcode": "0906036673596",
+      "reason": "invalid_barcode"
+    },
+    {
+      "barcode": "11002272",
+      "reason": "invalid_barcode"
+    },
+    {
+      "barcode": "53980392803505032",
+      "reason": "invalid_barcode"
+    },
+    {
+      "barcode": "8903059560255",
+      "reason": "invalid_barcode"
+    },
+    {
+      "barcode": "8901063364745",
+      "field": "salt100g",
+      "value": 2426.25,
+      "reason": "requires_human_verification"
+    },
+    {
+      "barcode": "2000000151726",
+      "reason": "invalid_barcode"
+    },
+    {
+      "barcode": "00062520",
+      "reason": "invalid_barcode"
+    },
+    {
+      "barcode": "0111111111231",
+      "reason": "invalid_barcode"
+    },
+    {
+      "barcode": "0000101403165",
+      "reason": "invalid_barcode"
+    },
+    {
+      "barcode": "0890601561023",
+      "reason": "invalid_barcode"
+    },
+    {
+      "barcode": "80781023",
+      "reason": "invalid_barcode"
+    },
+    {
+      "barcode": "8908800061046",
+      "reason": "invalid_barcode"
+    },
+    {
+      "barcode": "0000101481721",
+      "reason": "invalid_barcode"
+    },
+    {
+      "barcode": "0000111111231",
+      "reason": "invalid_barcode"
+    },
+    {
+      "barcode": "0009103031691",
+      "reason": "invalid_barcode"
+    },
+    {
+      "barcode": "0978689076798",
+      "reason": "invalid_barcode"
+    },
+    {
+      "barcode": "8343564256043",
+      "reason": "invalid_barcode"
+    },
+    {
+      "barcode": "221034191858666",
+      "reason": "invalid_barcode"
+    },
+    {
+      "barcode": "80906036673602",
+      "reason": "invalid_barcode"
+    },
+    {
+      "barcode": "0236489257156",
+      "reason": "invalid_barcode"
+    },
+    {
+      "barcode": "2000000152720",
+      "reason": "invalid_barcode"
+    },
+    {
+      "barcode": "00001062",
+      "reason": "invalid_barcode"
+    },
+    {
+      "barcode": "00007533",
+      "reason": "invalid_barcode"
+    },
+    {
+      "barcode": "00007532",
+      "reason": "invalid_barcode"
+    },
+    {
+      "barcode": "0000535266262",
+      "reason": "invalid_barcode"
+    },
+    {
+      "barcode": "3268840001009",
+      "reason": "invalid_barcode"
+    },
+    {
+      "barcode": "6363737373773737",
+      "reason": "invalid_barcode"
+    },
+    {
+      "barcode": "05463773",
+      "reason": "invalid_barcode"
+    },
+    {
+      "barcode": "23234545",
+      "reason": "invalid_barcode"
+    },
+    {
+      "barcode": "2110000590003552005001",
+      "reason": "invalid_barcode"
+    },
+    {
+      "barcode": "00184849",
+      "reason": "invalid_barcode"
+    },
+    {
+      "barcode": "0000590009967",
+      "reason": "invalid_barcode"
+    },
+    {
+      "barcode": "0000590001185",
+      "reason": "invalid_barcode"
+    },
+    {
+      "barcode": "8906012556244",
+      "reason": "invalid_barcode"
+    },
+    {
+      "barcode": "0072668479229",
+      "reason": "invalid_barcode"
+    },
+    {
+      "barcode": "0009876543210",
+      "reason": "invalid_barcode"
+    },
+    {
+      "barcode": "0009064407928",
+      "reason": "invalid_barcode"
+    },
+    {
+      "barcode": "36903690",
+      "reason": "invalid_barcode"
+    },
+    {
+      "barcode": "0005165165542",
+      "reason": "invalid_barcode"
+    },
+    {
+      "barcode": "3389456789345",
+      "reason": "invalid_barcode"
+    },
+    {
+      "barcode": "0004444444389",
+      "reason": "invalid_barcode"
+    },
+    {
+      "barcode": "1234567899999",
+      "reason": "invalid_barcode"
+    },
+    {
+      "barcode": "00009891",
+      "reason": "invalid_barcode"
+    },
+    {
+      "barcode": "8909081005619",
+      "field": "salt100g",
+      "value": 2830.5,
+      "reason": "requires_human_verification"
+    },
+    {
+      "barcode": "8904071709218",
+      "field": "salt100g",
+      "value": 1800,
+      "reason": "requires_human_verification"
+    },
+    {
+      "barcode": "8901725119843",
+      "field": "salt100g",
+      "value": 1631.5,
+      "reason": "requires_human_verification"
+    },
+    {
+      "barcode": "00062621",
+      "reason": "invalid_barcode"
+    },
+    {
+      "barcode": "0000590003338",
+      "reason": "invalid_barcode"
+    },
+    {
+      "barcode": "596656566628820",
+      "reason": "invalid_barcode"
+    },
+    {
+      "barcode": "81000011400100",
+      "reason": "invalid_barcode"
+    },
+    {
+      "barcode": "81000071400255",
+      "reason": "invalid_barcode"
+    },
+    {
+      "barcode": "8906057206254",
+      "field": "salt100g",
+      "value": 3000,
+      "reason": "requires_human_verification"
+    },
+    {
+      "barcode": "0000590009543",
+      "reason": "invalid_barcode"
+    },
+    {
+      "barcode": "0004444444392",
+      "reason": "invalid_barcode"
+    },
+    {
+      "barcode": "00150502",
+      "reason": "invalid_barcode"
+    },
+    {
+      "barcode": "8908022676260",
+      "field": "salt100g",
+      "value": 1150,
+      "reason": "requires_human_verification"
+    },
+    {
+      "barcode": "8908022408588",
+      "field": "salt100g",
+      "value": 1485,
+      "reason": "requires_human_verification"
+    },
+    {
+      "barcode": "1491313192001",
+      "reason": "invalid_barcode"
+    },
+    {
+      "barcode": "8906195000585",
+      "field": "salt100g",
+      "value": 4222.5,
+      "reason": "requires_human_verification"
+    },
+    {
+      "barcode": "0888419799416",
+      "reason": "invalid_barcode"
+    },
+    {
+      "barcode": "00015588",
+      "reason": "invalid_barcode"
+    },
+    {
+      "barcode": "81000029801127",
+      "reason": "invalid_barcode"
+    }
+  ]
+}
