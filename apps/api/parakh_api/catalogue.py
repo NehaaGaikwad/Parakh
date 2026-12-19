@@ -123,20 +123,12 @@ class IndiaFirstCatalogueProvider:
 
     async def search(self, query: str, *, limit: int = 8) -> list[DiscoveryProduct]:
         local = await self.bundled.search(query, limit=limit)
-        try:
-            remote = await self.remote.search(query, limit=limit)
-        except CatalogueUnavailableError:
-            if not local:
-                raise
+        if local:
             return local
-        merged: list[DiscoveryProduct] = []
-        seen: set[str] = set()
-        for product in (*local, *remote):
-            identity = product.barcode.casefold() if product.barcode else f"{product.name.casefold()}|{product.brand or ''}"
-            if identity not in seen:
-                seen.add(identity)
-                merged.append(product)
-        return merged[:limit]
+        try:
+            return await self.remote.search(query, limit=limit)
+        except CatalogueUnavailableError:
+            raise
 
     async def find_by_barcode(self, barcode: str) -> DiscoveryProduct | None:
         local = await self.bundled.find_by_barcode(barcode)

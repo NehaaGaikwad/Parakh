@@ -15,5 +15,6 @@ test("comparison selection is unique, bounded to two products, and replaceable",
 test("measurements with different bases are never directly comparable", () => {
   assert.equal(canCompareMeasurements({ nutrient_id: "salt", value: "1", unit: "g", basis: "per_100g" }, { nutrient_id: "salt", value: "1", unit: "g", basis: "per_serving" }), false);
   assert.equal(canCompareMeasurements({ nutrient_id: "salt", value: "1", unit: "g", basis: "per_100g" }, { nutrient_id: "salt", value: "2", unit: "g", basis: "per_100g" }), true);
-  assert.equal(canCompareMeasurements(undefined, { nutrient_id: "salt", value: "2", unit: "g", basis: "per_100g" }), true);
+  assert.equal(canCompareMeasurements(undefined, { nutrient_id: "salt", value: "2", unit: "g", basis: "per_100g" }), false);
+  assert.equal(canCompareMeasurements({ nutrient_id: "salt", value: "1", unit: "g", basis: "per_100g" }, { nutrient_id: "salt", value: null, unit: "g", basis: "per_100g" }), false);
 });

@@ -47,14 +47,20 @@ class PhaseATests(unittest.TestCase):
         with self.assertRaises(BarcodeValidationError): normalize_barcode("8901058017688")
         self.assertEqual(normalize_barcode("LOCAL-abc_1"), "LOCALabc_1")
 
-    def test_catalogue_merges_and_deduplicates_barcode(self):
+    def test_catalogue_uses_bundled_matches_before_remote_fallback(self):
         now = datetime.now(UTC)
         local = DiscoveryProduct("Local", "8901058017687", None, None, "l", "https://l", now)
         duplicate = DiscoveryProduct("Remote duplicate", "8901058017687", None, None, "r", "https://r", now)
         remote_only = DiscoveryProduct("Remote", "00012345678905", None, None, "r2", "https://r2", now)
         provider = IndiaFirstCatalogueProvider(StaticProvider([local]), StaticProvider([duplicate, remote_only]))
         results = run(provider.search("x"))
-        self.assertEqual([item.name for item in results], ["Local", "Remote"])
+        self.assertEqual([item.name for item in results], ["Local"])
+
+    def test_catalogue_uses_remote_when_bundled_search_has_no_match(self):
+        now = datetime.now(UTC)
+        remote = DiscoveryProduct("Remote", "00012345678905", None, None, "r2", "https://r2", now)
+        results = run(IndiaFirstCatalogueProvider(StaticProvider([]), StaticProvider([remote])).search("x"))
+        self.assertEqual([item.name for item in results], ["Remote"])
 
     def test_catalogue_keeps_local_results_when_remote_fails(self):
         now = datetime.now(UTC)

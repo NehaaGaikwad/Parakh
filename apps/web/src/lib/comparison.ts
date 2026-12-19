@@ -3,7 +3,7 @@ export type NutritionBasis = "per_100g" | "per_100ml" | "per_serving" | "per_pac
 export type ComparableObservation = { nutrient_id: string; value: string | null; unit: string | null; basis: NutritionBasis };
 
 export const canCompareMeasurements = (first?: ComparableObservation, second?: ComparableObservation) =>
-  !first || !second || first.basis === second.basis;
+  Boolean(first && second && first.value !== null && second.value !== null && first.basis === second.basis && first.unit === second.unit);
 
 export const addSelection = (selected: string[], barcode: string) => {
   if (selected.includes(barcode) || selected.length >= 2) return selected;
