@@ -21,6 +21,8 @@ from .catalogue import CatalogueProvider, CatalogueUnavailableError, DiscoveryPr
 from .errors import ApiError, ErrorResponse, error_response
 from .nutrition_ocr import NutritionOcrError, extract_ingredient_text, extract_nutrition_candidates
 from .barcodes import BarcodeValidationError, normalize_barcode
+from .persistence.database import session_factory_for
+from .review_api import router as review_router
 
 logger = logging.getLogger("parakh.api")
 API_VERSION = "0.1.0"
@@ -29,6 +31,8 @@ API_VERSION = "0.1.0"
 @asynccontextmanager
 async def lifespan(_: FastAPI):
     logger.info("api.starting version=%s", API_VERSION)
+    if settings.database_url:
+        app.state.session_factory = session_factory_for(settings.database_url)
     yield
     logger.info("api.stopping")
 
@@ -48,6 +52,7 @@ app.add_middleware(
     allow_headers=["Accept", "Content-Type", "X-Request-ID"],
 )
 app.state.catalogue_provider = IndiaFirstCatalogueProvider(load_bundled_catalogue(), OpenFoodFactsProvider())
+app.include_router(review_router)
 
 
 def catalogue_provider(request: Request) -> CatalogueProvider:

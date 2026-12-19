@@ -1,6 +1,6 @@
 # Web foundation
 
-**Status:** Day 5 baseline
+**Status:** Implemented dashboard and persisted label-review client
 
 The Parakh web app is a React + TypeScript + Vite application with Tailwind configured for future component work. The Day 5 shell is mobile-first and takes visual direction from the approved dashboard reference: warm neutral surfaces, compact navigation, food-led scan call-to-action, insight content, and product cards.
 
@@ -17,7 +17,7 @@ The Parakh web app is a React + TypeScript + Vite application with Tailwind conf
 
 ## API boundary
 
-`src/api/client.ts` is the typed client boundary. It reads `VITE_API_URL`, defaulting to `http://127.0.0.1:8000`. Day 6 adds catalogue discovery search behind this boundary. Search results link to their catalogue source and are explicitly shown as unreviewed records, never label facts.
+`src/api/client.ts` is the typed client boundary. It reads `VITE_API_URL`, defaulting to `http://127.0.0.1:8000`. Search results link to their catalogue source and are explicitly shown as unreviewed records, never label facts. Label OCR candidates are saved to the persisted extraction API before they can be confirmed. Browser storage retains a temporary report/draft and its server-run link, but a failed API request is explicitly shown as a local-only draft rather than a server-saved review.
 
 ## Local commands
 

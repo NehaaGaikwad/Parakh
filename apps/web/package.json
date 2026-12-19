@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "scripts": { "dev": "vite", "build": "tsc --noEmit && vite build", "check": "tsc --noEmit --pretty false" },
+  "scripts": { "dev": "vite", "build": "tsc --noEmit && vite build", "check": "tsc --noEmit --pretty false", "test": "node --experimental-strip-types --test test/*.test.mts" },
   "dependencies": {
     "@vitejs/plugin-react": "^4.3.4",
     "react": "^18.3.1",

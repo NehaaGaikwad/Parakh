@@ -155,16 +155,37 @@ function ScanPage() {
           originalIngredients: ingredientResult.status === "fulfilled" ? ingredientResult.value.tokens : [],
         });
         setReportId(report.id);
+        const extractedNutrition = nutritionResult.status === "fulfilled" ? nutritionResult.value.nutrients : {};
+        const extractedIngredients = ingredientResult.status === "fulfilled" ? ingredientResult.value.tokens : [];
+        const candidates = [
+          ...Object.entries(extractedNutrition).map(([field_name, value]) => ({ field_name, value, confidence: value.confidence })),
+          ...(extractedIngredients.length ? [{ field_name: "ingredients", value: extractedIngredients }] : []),
+        ];
+        void api.createExtraction({ source: { kind: "label_image", locator: `browser-upload://${report.id}` }, engine: nutritionResult.status === "fulfilled" ? nutritionResult.value.engine : ingredientResult.status === "fulfilled" ? ingredientResult.value.engine : "rapidocr", mode: "label", status: "succeeded", result: { nutrition: extractedNutrition, ingredients: extractedIngredients }, candidates }).then((persisted) => {
+          labelReports.linkPersistence(report.id, persisted.id, Object.fromEntries(persisted.candidates.map((candidate) => [candidate.field_name, candidate.id])));
+          setMessage("OCR candidates saved to the review service. Confirm them against the package before relying on them.");
+        }).catch((error: Error) => { labelReports.markPersistenceFailed(report.id); setMessage(`${error.message} Your extraction remains a local draft; it has not been saved to the review service.`); });
       }
     });
   };
 
-  const confirmReview = () => {
+  const confirmReview = async () => {
     if (!reportId) return;
     try {
+      const report = labelReports.list().find((item) => item.id === reportId);
+      if (!report?.serverRunId || report.persistenceState !== "persisted") throw new Error("This extraction has not been saved to the review service. Retry the upload before confirming it.");
+      const entries = [
+        ...Object.entries(nutrition ?? {}).map(([fieldName, value]) => [fieldName, value] as const),
+        ...(report.serverCandidateIds.ingredients ? [["ingredients", ingredients] as const] : []),
+      ];
+      await Promise.all(entries.map(([fieldName, value]) => {
+        const fieldId = report.serverCandidateIds[fieldName];
+        if (!fieldId) return Promise.resolve();
+        return api.submitReview(report.serverRunId!, fieldId, value);
+      }));
       labelReports.confirm(reportId, nutrition ?? {}, ingredients);
       setReviewSaved(true);
-      setMessage("Label review saved. The original OCR extraction remains unchanged.");
+      setMessage("Label review saved to the review service. The original OCR extraction remains unchanged.");
     } catch (error) {
       setMessage(error instanceof Error ? error.message : "Could not save the label review.");
     }

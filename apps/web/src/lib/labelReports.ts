@@ -10,6 +10,9 @@ export type LabelReport = {
   originalIngredients: string[];
   reviewedIngredients: string[] | null;
   state: "extracted" | "reviewed" | "corrected";
+  serverRunId: string | null;
+  serverCandidateIds: Record<string, string>;
+  persistenceState: "draft" | "persisted" | "failed";
 };
 
 const KEY = "parakh-label-reports";
@@ -19,11 +22,20 @@ export class LocalLabelReportRepository {
     try { return JSON.parse(localStorage.getItem(KEY) ?? "[]") as LabelReport[]; } catch { return []; }
   }
 
-  saveExtraction(input: Omit<LabelReport, "id" | "createdAt" | "reviewedAt" | "reviewerId" | "reviewedNutrition" | "reviewedIngredients" | "state">): LabelReport {
-    const report: LabelReport = { ...input, id: crypto.randomUUID(), createdAt: new Date().toISOString(), reviewedAt: null, reviewerId: null, reviewedNutrition: null, reviewedIngredients: null, state: "extracted" };
+  saveExtraction(input: Omit<LabelReport, "id" | "createdAt" | "reviewedAt" | "reviewerId" | "reviewedNutrition" | "reviewedIngredients" | "state" | "serverRunId" | "serverCandidateIds" | "persistenceState">): LabelReport {
+    const report: LabelReport = { ...input, id: crypto.randomUUID(), createdAt: new Date().toISOString(), reviewedAt: null, reviewerId: null, reviewedNutrition: null, reviewedIngredients: null, state: "extracted", serverRunId: null, serverCandidateIds: {}, persistenceState: "draft" };
     this.write([report, ...this.list()].slice(0, 30));
     return report;
   }
+
+  linkPersistence(id: string, serverRunId: string, serverCandidateIds: Record<string, string>): LabelReport {
+    const reports = this.list(); const report = reports.find((item) => item.id === id);
+    if (!report) throw new Error("The local label report was not found.");
+    const persisted: LabelReport = { ...report, serverRunId, serverCandidateIds, persistenceState: "persisted" };
+    this.write(reports.map((item) => item.id === id ? persisted : item)); return persisted;
+  }
+
+  markPersistenceFailed(id: string): void { this.write(this.list().map((item) => item.id === id ? { ...item, persistenceState: "failed" } : item)); }
 
   confirm(id: string, nutrition: Record<string, NutritionCandidate>, ingredients: string[], reviewerId = "local-reviewer"): LabelReport {
     const reports = this.list();
