@@ -46,6 +46,8 @@ function ScanPage() {
   const [ingredients, setIngredients] = useState<string[]>([]);
   const [reportId, setReportId] = useState<string | null>(null);
   const [reviewSaved, setReviewSaved] = useState(false);
+  const [reviewing, setReviewing] = useState(false);
+  const uploadInFlight = useRef(false);
   const additiveCodes = Array.from(new Set(ingredients.flatMap((entry) => Array.from(entry.matchAll(/\b(?:E|INS)\s?\d{3,4}[a-z]?\b/gi), (match) => match[0].toUpperCase()))));
 
   const stopCamera = () => {
@@ -125,6 +127,8 @@ function ScanPage() {
   };
 
   const upload = (file: File) => {
+    if (uploadInFlight.current) return;
+    uploadInFlight.current = true;
     setPreview(URL.createObjectURL(file));
     setNutrition(null);
     setIngredients([]);
@@ -166,11 +170,12 @@ function ScanPage() {
           setMessage("OCR candidates saved to the review service. Confirm them against the package before relying on them.");
         }).catch((error: Error) => { labelReports.markPersistenceFailed(report.id); setMessage(`${error.message} Your extraction remains a local draft; it has not been saved to the review service.`); });
       }
-    });
+    }).finally(() => { uploadInFlight.current = false; });
   };
 
   const confirmReview = async () => {
-    if (!reportId) return;
+    if (!reportId || reviewing) return;
+    setReviewing(true);
     try {
       const report = labelReports.list().find((item) => item.id === reportId);
       if (!report?.serverRunId || report.persistenceState !== "persisted") throw new Error("This extraction has not been saved to the review service. Retry the upload before confirming it.");
@@ -178,17 +183,17 @@ function ScanPage() {
         ...Object.entries(nutrition ?? {}).map(([fieldName, value]) => [fieldName, value] as const),
         ...(report.serverCandidateIds.ingredients ? [["ingredients", ingredients] as const] : []),
       ];
-      await Promise.all(entries.map(([fieldName, value]) => {
+      const prepared = labelReports.prepareReviewKeys(report.id, entries.map(([fieldName]) => fieldName));
+      await api.submitReviewBatch(report.serverRunId, entries.flatMap(([fieldName, value]) => {
         const fieldId = report.serverCandidateIds[fieldName];
-        if (!fieldId) return Promise.resolve();
-        return api.submitReview(report.serverRunId!, fieldId, value);
+        return fieldId ? [{ original_field_id: fieldId, value, idempotency_key: prepared.reviewRequestKeys[fieldName] }] : [];
       }));
       labelReports.confirm(reportId, nutrition ?? {}, ingredients);
       setReviewSaved(true);
       setMessage("Label review saved to the review service. The original OCR extraction remains unchanged.");
     } catch (error) {
       setMessage(error instanceof Error ? error.message : "Could not save the label review.");
-    }
+    } finally { setReviewing(false); }
   };
 
   return <section className="scan-page"><span className="eyebrow">Barcode & label scan</span><h1>Find a product from its pack</h1><p>India catalogue first, with nutrition and ingredient candidates shown for review from your uploaded label image.</p><div className="scan-layout"><div className="camera-panel"><video ref={video} autoPlay muted playsInline /><div className="scan-frame">{cameraActive ? "Hold barcode inside frame" : "Start camera to scan"}</div><button className="primary-button" onClick={() => void startCamera()}><Icon name="scan" /> {cameraActive ? "Restart camera" : "Start camera"}</button></div><div className="scan-options"><label className="upload-tile"><input type="file" accept="image/jpeg,image/png,image/webp" capture="environment" onChange={(event) => { const file = event.target.files?.[0]; if (file) upload(file); }} />Upload nutrition or pack image</label>{preview && <img className="scan-preview" src={preview} alt="Selected product label" />}{nutrition && <div className="nutrition-candidates"><b>Extracted nutrition candidates — review against label</b>{Object.entries(nutrition).map(([key, value]) => <span key={key}>{key.replace(/_/g, " ")}: <strong>{value.value} {value.unit ?? ""}</strong></span>)}</div>}{ingredients.length > 0 && <><div className="ingredient-candidates"><b>OCR ingredient text — unreviewed</b><textarea value={ingredients.join(", ")} onChange={(event) => setIngredients(event.target.value.split(",").map((item) => item.trim()).filter(Boolean))} /><small>Correct this text before using it as a label statement.</small></div><section className="ingredient-review"><b>Ingredient review</b><p>These are OCR candidates, grouped to make label checking easier.</p><div className="ingredient-chips">{ingredients.slice(0, 18).map((ingredient, index) => <span key={`${ingredient}-${index}`}>{ingredient}</span>)}</div>{additiveCodes.length > 0 && <div className="additive-detected"><strong>Detected additive codes</strong><span>{additiveCodes.join(" · ")}</span><small>Presence detected from OCR only. Regulatory context needs a verified source.</small></div>}</section></>}{reportId && <div className="review-actions"><button type="button" className="save-product" onClick={confirmReview}>{reviewSaved ? "Review saved" : "Confirm label review"}</button><button type="button" className="report-link" onClick={() => navigate(`/reports/${reportId}`)}>View report <Icon name="arrow" size={14} /></button><small>Confirmation stores reviewed values separately; the original OCR remains unchanged.</small></div>}<form className="barcode-form" onSubmit={(event) => { event.preventDefault(); lookup(); }}><label>Barcode number</label><div><input value={barcode} onChange={(event) => setBarcode(event.target.value)} inputMode="numeric" placeholder="e.g. 8901058017687" /><button>Find product</button></div></form><p className="scan-status">{message}</p></div></div></section>;

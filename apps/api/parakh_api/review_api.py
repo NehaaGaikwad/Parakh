@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 from datetime import UTC, datetime
+from hashlib import sha256
+import json
 from typing import Any, Literal
 from uuid import UUID
 
@@ -58,6 +60,12 @@ class ReviewSubmit(BaseModel):
     model_config = ConfigDict(extra="forbid")
     original_field_id: UUID
     value: Any | None = None
+    idempotency_key: str | None = Field(default=None, min_length=8, max_length=64)
+
+
+class ReviewBatch(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    reviews: list[ReviewSubmit] = Field(min_length=1, max_length=200)
 
 
 def source_payload(source: SourceReferenceModel) -> dict[str, Any]:
@@ -77,11 +85,15 @@ def field_payload(field: FieldRecordModel) -> dict[str, Any]:
 def run_payload(session: Session, run: ExtractionRunModel) -> dict[str, Any]:
     source = session.get(SourceReferenceModel, run.source_id)
     candidates = session.scalars(select(FieldRecordModel).where(FieldRecordModel.extraction_run_id == run.id).order_by(FieldRecordModel.created_at, FieldRecordModel.id)).all()
+    originals = [field for field in candidates if field.state == "extracted"]
+    predecessor_ids = {field.replaces_field_id for field in candidates if field.replaces_field_id is not None}
+    latest = [field for field in candidates if field.state in {"reviewed", "corrected"} and field.id not in predecessor_ids]
     return {
         "id": str(run.id), "source": source_payload(source) if source else None, "engine": run.engine, "mode": run.mode,
         "status": run.status, "result": run.result_json, "created_at": run.created_at.isoformat() if run.created_at else None,
         "completed_at": run.completed_at.isoformat() if run.completed_at else None,
-        "candidates": [field_payload(field) for field in candidates if field.state == "extracted"],
+        "candidates": [field_payload(field) for field in originals],
+        "latest_reviewed_values": [field_payload(field) for field in latest],
     }
 
 
@@ -125,25 +137,66 @@ def get_extraction(run_id: UUID, session: Session = Depends(database_session)) -
     return run_payload(session, require_run(session, run_id))
 
 
-@router.post("/{run_id}/reviews", status_code=status.HTTP_201_CREATED)
-def submit_review(run_id: UUID, payload: ReviewSubmit, request: Request, session: Session = Depends(database_session)) -> dict[str, Any]:
+def derived_idempotency_key(run_id: UUID, original_field_id: UUID, value: object | None) -> str:
+    canonical = json.dumps(value, sort_keys=True, separators=(",", ":"), ensure_ascii=True, default=str)
+    return sha256(f"{run_id}:{original_field_id}:{canonical}".encode()).hexdigest()
+
+
+def review_event_payload(event: ReviewEventModel, field: FieldRecordModel) -> dict[str, Any]:
+    return {"field": field_payload(field), "event": {"id": str(event.id), "event_type": event.event_type, "reviewer_id": event.reviewer_id, "original_value": event.original_value_json, "reviewed_value": event.corrected_value_json, "created_at": event.created_at.isoformat() if event.created_at else None}}
+
+
+def submit_reviews(run_id: UUID, payloads: list[ReviewSubmit], session: Session) -> tuple[list[dict[str, Any]], bool]:
     run = require_run(session, run_id)
-    original = session.get(FieldRecordModel, payload.original_field_id)
-    if original is None or original.extraction_run_id != run.id:
-        raise ApiError(status_code=422, code="invalid_review", message="The reviewed field is not an original candidate for this extraction run.")
-    duplicate = session.scalar(select(ReviewEventModel).where(ReviewEventModel.original_field_id == original.id, ReviewEventModel.corrected_value_json == payload.value))
-    if duplicate is not None:
-        raise ApiError(status_code=409, code="duplicate_review", message="This confirmation or correction has already been submitted.")
+    keys = [item.idempotency_key or derived_idempotency_key(run_id, item.original_field_id, item.value) for item in payloads]
+    if len(set(keys)) != len(keys):
+        raise ApiError(status_code=422, code="invalid_review", message="Each submitted review must have a distinct idempotency key.")
+    existing = {event.idempotency_key: event for event in session.scalars(select(ReviewEventModel).where(ReviewEventModel.idempotency_key.in_(keys))).all()}
+    if existing and len(existing) != len(keys):
+        raise ApiError(status_code=409, code="partial_duplicate_review", message="Some submitted reviews already exist; retry only the unsaved fields or use the same complete batch.")
+    if len(existing) == len(keys):
+        results = []
+        for key in keys:
+            event = existing[key]
+            field = session.get(FieldRecordModel, event.resulting_field_id)
+            assert field is not None
+            results.append(review_event_payload(event, field))
+        return results, True
     try:
-        # Authentication is not implemented. The API deliberately ignores client-provided identities.
-        reviewer_id = LOCAL_REVIEWER_ID
-        result = ReviewRepository(session).confirm_field(original=original, value=payload.value, reviewer_id=reviewer_id)
+        results = []
+        for payload, key in zip(payloads, keys, strict=True):
+            original = session.get(FieldRecordModel, payload.original_field_id)
+            if original is None or original.extraction_run_id != run.id:
+                raise ApiError(status_code=422, code="invalid_review", message="The reviewed field is not part of this extraction run.")
+            if session.scalar(select(FieldRecordModel.id).where(FieldRecordModel.replaces_field_id == original.id)) is not None:
+                raise ApiError(status_code=409, code="review_already_advanced", message="This field already has a newer reviewed value. Submit a correction against that latest value instead.")
+            result = ReviewRepository(session).confirm_field(original=original, value=payload.value, reviewer_id=LOCAL_REVIEWER_ID, idempotency_key=key)
+            event = session.scalar(select(ReviewEventModel).where(ReviewEventModel.resulting_field_id == result.id))
+            assert event is not None
+            results.append(review_event_payload(event, result))
         session.commit()
-        event = session.scalar(select(ReviewEventModel).where(ReviewEventModel.resulting_field_id == result.id))
-        return {"field": field_payload(result), "event": {"id": str(event.id), "event_type": event.event_type, "reviewer_id": event.reviewer_id, "original_value": event.original_value_json, "reviewed_value": event.corrected_value_json, "created_at": event.created_at.isoformat() if event.created_at else None}}
+        return results, False
+    except ApiError:
+        session.rollback()
+        raise
     except IntegrityError:
         session.rollback()
-        raise ApiError(status_code=422, code="invalid_review", message="The review could not be persisted.") from None
+        existing = {event.idempotency_key: event for event in session.scalars(select(ReviewEventModel).where(ReviewEventModel.idempotency_key.in_(keys))).all()}
+        if len(existing) == len(keys):
+            return [review_event_payload(existing[key], session.get(FieldRecordModel, existing[key].resulting_field_id)) for key in keys], True
+        raise ApiError(status_code=409, code="duplicate_review", message="A review submission conflicted with an existing request. Refresh and retry.") from None
+
+
+@router.post("/{run_id}/reviews", status_code=status.HTTP_201_CREATED)
+def submit_review(run_id: UUID, payload: ReviewSubmit, session: Session = Depends(database_session)) -> dict[str, Any]:
+    results, replayed = submit_reviews(run_id, [payload], session)
+    return {**results[0], "idempotent_replay": replayed}
+
+
+@router.post("/{run_id}/reviews/batch", status_code=status.HTTP_201_CREATED)
+def submit_review_batch(run_id: UUID, payload: ReviewBatch, session: Session = Depends(database_session)) -> dict[str, Any]:
+    results, replayed = submit_reviews(run_id, payload.reviews, session)
+    return {"results": results, "idempotent_replay": replayed}
 
 
 @router.get("/{run_id}/reviews")

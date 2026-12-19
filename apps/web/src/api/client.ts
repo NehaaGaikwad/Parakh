@@ -74,7 +74,8 @@ export class ApiClient {
   }
   async createExtraction(input: ExtractionInput): Promise<PersistedExtraction> { return this.json<PersistedExtraction>("/extraction-runs", { method: "POST", body: JSON.stringify(input) }); }
   async getExtraction(runId: string): Promise<PersistedExtraction> { return this.json<PersistedExtraction>(`/extraction-runs/${encodeURIComponent(runId)}`); }
-  async submitReview(runId: string, originalFieldId: string, value: unknown): Promise<{ field: PersistedCandidate }> { return this.json(`/extraction-runs/${encodeURIComponent(runId)}/reviews`, { method: "POST", body: JSON.stringify({ original_field_id: originalFieldId, value }) }); }
+  async submitReview(runId: string, originalFieldId: string, value: unknown, idempotencyKey?: string): Promise<{ field: PersistedCandidate }> { return this.json(`/extraction-runs/${encodeURIComponent(runId)}/reviews`, { method: "POST", body: JSON.stringify({ original_field_id: originalFieldId, value, idempotency_key: idempotencyKey }) }); }
+  async submitReviewBatch(runId: string, reviews: { original_field_id: string; value: unknown; idempotency_key: string }[]): Promise<{ results: { field: PersistedCandidate }[]; idempotent_replay: boolean }> { return this.json(`/extraction-runs/${encodeURIComponent(runId)}/reviews/batch`, { method: "POST", body: JSON.stringify({ reviews }) }); }
   async getReviewHistory(runId: string): Promise<{ events: { id: string; event_type: "reviewed" | "corrected"; original_field_id: string; resulting_field_id: string; original_value: unknown; reviewed_value: unknown }[] }> { return this.json(`/extraction-runs/${encodeURIComponent(runId)}/reviews`); }
 }
 

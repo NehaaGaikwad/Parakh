@@ -216,7 +216,7 @@ async def extract_nutrition(image: UploadFile = File(...)) -> dict[str, object]:
     try:
         return await extract_nutrition_candidates(image)
     except NutritionOcrError as exc:
-        raise ApiError(status_code=422, code="nutrition_extraction_failed", message=str(exc)) from exc
+        raise ApiError(status_code=exc.status_code, code=exc.code, message=str(exc)) from exc
 
 
 @app.post("/extractions/ingredients", tags=["extractions"])
@@ -225,4 +225,4 @@ async def extract_ingredients(image: UploadFile = File(...)) -> dict[str, object
     try:
         return await extract_ingredient_text(image)
     except NutritionOcrError as exc:
-        raise ApiError(status_code=422, code="ingredient_extraction_failed", message=str(exc)) from exc
+        raise ApiError(status_code=exc.status_code, code=exc.code, message=str(exc)) from exc

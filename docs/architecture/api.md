@@ -11,10 +11,11 @@ The API is a FastAPI application for catalogue discovery and unreviewed OCR extr
 | `POST /extraction-runs` | Store an immutable OCR result, source reference, and extracted candidates. |
 | `GET /extraction-runs/{run_id}` | Retrieve original OCR output and original extracted candidates. |
 | `POST /extraction-runs/{run_id}/reviews` | Confirm or correct one candidate without mutating its predecessor. |
+| `POST /extraction-runs/{run_id}/reviews/batch` | Atomically confirm/correct a complete set of fields. |
 | `GET /extraction-runs/{run_id}/reviews` | Retrieve the append-only review/correction history. |
 | `GET /extraction-runs/{run_id}/conflicts` | Retrieve both values and source metadata for conflicts touching the run. |
 
-Only successful runs can carry candidates; `empty` and `failed` runs are persisted with their result metadata but no candidates. A duplicate confirmation of the same predecessor/value returns `409`.
+Only successful runs can carry candidates; `empty` and `failed` runs are persisted with their result metadata but no candidates. Extraction retrieval returns immutable `candidates` and separate `latest_reviewed_values`. Review clients should use the batch endpoint and persist one UUID idempotency key per field: a replay of the same complete batch returns the previously committed results, while an overlapping partial retry is rejected rather than silently duplicating review events.
 
 Authentication is not implemented yet. During local development, the API assigns the fixed reviewer identity `local-development-reviewer` and deliberately ignores any client-supplied reviewer identifier. This is a development mechanism, not authentication.
 

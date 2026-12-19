@@ -13,6 +13,7 @@ export type LabelReport = {
   serverRunId: string | null;
   serverCandidateIds: Record<string, string>;
   persistenceState: "draft" | "persisted" | "failed";
+  reviewRequestKeys: Record<string, string>;
 };
 
 const KEY = "parakh-label-reports";
@@ -22,8 +23,8 @@ export class LocalLabelReportRepository {
     try { return JSON.parse(localStorage.getItem(KEY) ?? "[]") as LabelReport[]; } catch { return []; }
   }
 
-  saveExtraction(input: Omit<LabelReport, "id" | "createdAt" | "reviewedAt" | "reviewerId" | "reviewedNutrition" | "reviewedIngredients" | "state" | "serverRunId" | "serverCandidateIds" | "persistenceState">): LabelReport {
-    const report: LabelReport = { ...input, id: crypto.randomUUID(), createdAt: new Date().toISOString(), reviewedAt: null, reviewerId: null, reviewedNutrition: null, reviewedIngredients: null, state: "extracted", serverRunId: null, serverCandidateIds: {}, persistenceState: "draft" };
+  saveExtraction(input: Omit<LabelReport, "id" | "createdAt" | "reviewedAt" | "reviewerId" | "reviewedNutrition" | "reviewedIngredients" | "state" | "serverRunId" | "serverCandidateIds" | "persistenceState" | "reviewRequestKeys">): LabelReport {
+    const report: LabelReport = { ...input, id: crypto.randomUUID(), createdAt: new Date().toISOString(), reviewedAt: null, reviewerId: null, reviewedNutrition: null, reviewedIngredients: null, state: "extracted", serverRunId: null, serverCandidateIds: {}, persistenceState: "draft", reviewRequestKeys: {} };
     this.write([report, ...this.list()].slice(0, 30));
     return report;
   }
@@ -36,6 +37,15 @@ export class LocalLabelReportRepository {
   }
 
   markPersistenceFailed(id: string): void { this.write(this.list().map((item) => item.id === id ? { ...item, persistenceState: "failed" } : item)); }
+
+  prepareReviewKeys(id: string, fieldNames: string[]): LabelReport {
+    const reports = this.list(); const report = reports.find((item) => item.id === id);
+    if (!report) throw new Error("The local label report was not found.");
+    const reviewRequestKeys = { ...report.reviewRequestKeys };
+    fieldNames.forEach((fieldName) => { reviewRequestKeys[fieldName] ??= crypto.randomUUID(); });
+    const prepared = { ...report, reviewRequestKeys };
+    this.write(reports.map((item) => item.id === id ? prepared : item)); return prepared;
+  }
 
   confirm(id: string, nutrition: Record<string, NutritionCandidate>, ingredients: string[], reviewerId = "local-reviewer"): LabelReport {
     const reports = this.list();

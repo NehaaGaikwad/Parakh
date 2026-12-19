@@ -20,7 +20,7 @@ class ReviewRepository:
         self.session.flush()
         return run
 
-    def confirm_field(self, *, original: FieldRecordModel, value: object | None, reviewer_id: str) -> FieldRecordModel:
+    def confirm_field(self, *, original: FieldRecordModel, value: object | None, reviewer_id: str, idempotency_key: str) -> FieldRecordModel:
         """Never mutate OCR output; create a reviewed/corrected successor and event."""
         if original.extraction_run_id is None:
             raise ValueError("Only extraction candidates can be confirmed through this workflow.")
@@ -35,11 +35,12 @@ class ReviewRepository:
             source_region=original.source_region,
             extraction_run_id=original.extraction_run_id,
             reviewer_id=reviewer_id,
-            replaces_field_id=original.id if corrected else None,
+            replaces_field_id=original.id,
         )
         self.session.add(successor)
         self.session.flush()
         self.session.add(ReviewEventModel(
+            idempotency_key=idempotency_key,
             extraction_run_id=original.extraction_run_id,
             original_field_id=original.id,
             resulting_field_id=successor.id,

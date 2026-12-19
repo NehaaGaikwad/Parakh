@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import asyncio
 import json
+import logging
 import os
 import subprocess
 import sys
@@ -16,8 +17,14 @@ from fastapi import UploadFile
 from .image_security import ImageValidationError, validate_image
 
 
+logger = logging.getLogger("parakh.ocr")
+
+
 class NutritionOcrError(Exception):
-    pass
+    def __init__(self, message: str, *, code: str = "ocr_unreadable", status_code: int = 422) -> None:
+        super().__init__(message)
+        self.code = code
+        self.status_code = status_code
 
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -41,9 +48,10 @@ async def run_ocr(upload: UploadFile, *, mode: str = "nutrition") -> dict[str, o
     try:
         image = validate_image(content)
     except ImageValidationError as exc:
-        raise NutritionOcrError(str(exc)) from exc
+        raise NutritionOcrError(str(exc), code="invalid_image") from exc
     if not WORKER_SCRIPT.exists():
-        raise NutritionOcrError("The nutrition OCR worker is not available.")
+        logger.error("ocr.worker_missing")
+        raise NutritionOcrError("Label reading is temporarily unavailable. Please try again later.", code="ocr_unavailable", status_code=503)
     with tempfile.TemporaryDirectory(prefix="parakh-nutrition-") as directory:
         image_path = Path(directory) / f"upload-{uuid4()}{image.extension}"
         image_path.write_bytes(image.content)
@@ -59,8 +67,18 @@ async def run_ocr(upload: UploadFile, *, mode: str = "nutrition") -> dict[str, o
                     check=True,
                 )
             result = json.loads(completed.stdout)
-        except (subprocess.SubprocessError, json.JSONDecodeError) as exc:
-            raise NutritionOcrError("Nutrition extraction could not read this image. Try a sharper, well-lit nutrition panel.") from exc
+        except subprocess.TimeoutExpired as exc:
+            logger.warning("ocr.timeout mode=%s", mode)
+            raise NutritionOcrError("Label reading took too long. Try a closer, clearer image.", code="ocr_timeout", status_code=504) from exc
+        except FileNotFoundError as exc:
+            logger.error("ocr.worker_interpreter_missing mode=%s", mode)
+            raise NutritionOcrError("Label reading is temporarily unavailable. Please try again later.", code="ocr_unavailable", status_code=503) from exc
+        except subprocess.CalledProcessError as exc:
+            logger.warning("ocr.worker_failed mode=%s exit_code=%s stderr=%r", mode, exc.returncode, (exc.stderr or "")[:500])
+            raise NutritionOcrError("The image could not be read. Try a sharper, well-lit label panel.", code="ocr_worker_failed") from exc
+        except json.JSONDecodeError as exc:
+            logger.error("ocr.worker_invalid_response mode=%s", mode)
+            raise NutritionOcrError("Label reading is temporarily unavailable. Please try again later.", code="ocr_unavailable", status_code=503) from exc
     # NutritionReader.read returns nutrients, while NutritionReader.ocr returns
     # positioned words. Preserve both response shapes so the ingredient route
     # never silently turns successful OCR into an empty result.
@@ -83,4 +101,6 @@ async def extract_ingredient_text(upload: UploadFile) -> dict[str, object]:
     words = result.get("words", [])
     text = " ".join(word.get("text", "") for word in words if isinstance(word, dict)).strip()
     tokens = [token.strip() for token in text.replace(";", ",").split(",") if token.strip()]
+    if not text:
+        raise NutritionOcrError("No readable ingredient text was found. Try a closer image of the ingredient panel.", code="ocr_no_text")
     return {"state": "extracted", "analysis_kind": "extraction_candidate", "engine": result.get("engine"), "text": text, "tokens": tokens, "warnings": ["OCR text requires review before it is treated as a label statement."]}

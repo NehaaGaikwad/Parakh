@@ -2,7 +2,7 @@
 
 **Status:** Implemented persistence foundation and review history
 **Target:** PostgreSQL with SQLAlchemy and Alembic  
-**Latest migration:** `20261219_0003_extraction_review_history`
+**Latest migration:** `20261219_0004_review_idempotency`
 
 ## Tables
 
@@ -28,6 +28,7 @@ Raw provider payloads and field-shaped values use PostgreSQL JSONB. Structured p
 - Extraction candidates require an extraction-run ID and the `extraction_candidate` analysis kind.
 - Reviewed/corrected records require a reviewer; corrections point to the replaced record.
 - A review event links the original candidate, reviewed successor, reviewer, and both values.
+- Review events have a unique idempotency key so an interrupted client retry cannot create a duplicate event.
 - Source-field disagreements are represented as an explicit conflict pair; neither source value is overwritten.
 - Absence/uncertainty states cannot carry a value.
 - Foreign keys prevent silently deleting referenced products, sources, or original corrected records.

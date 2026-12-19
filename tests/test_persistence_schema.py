@@ -140,7 +140,7 @@ class PersistenceSchemaTests(unittest.TestCase):
             )
             session.add(candidate)
             session.flush()
-            result = ReviewRepository(session).confirm_field(original=candidate, value="sugar, iodised salt", reviewer_id="local-reviewer")
+            result = ReviewRepository(session).confirm_field(original=candidate, value="sugar, iodised salt", reviewer_id="local-reviewer", idempotency_key="test-review-key")
             session.commit()
             self.assertEqual(candidate.value_json, "sugar, salt")
             self.assertEqual(result.state, "corrected")

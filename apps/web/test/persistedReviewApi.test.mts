@@ -12,12 +12,12 @@ test("persisted extraction retrieval and review submission use the API resource"
   const api = new ApiClient("https://api.example.test");
   await api.createExtraction({ source: { kind: "label_image", locator: "browser-upload://draft" }, engine: "rapidocr", mode: "label", status: "succeeded", result: {}, candidates: [] });
   await api.getExtraction("run-1");
-  await api.submitReview("run-1", "field-1", 12);
-  assert.deepEqual(requests.map((request) => [request.method, request.url]), [["POST", "https://api.example.test/extraction-runs"], ["GET", "https://api.example.test/extraction-runs/run-1"], ["POST", "https://api.example.test/extraction-runs/run-1/reviews"]]);
+  await api.submitReviewBatch("run-1", [{ original_field_id: "field-1", value: 12, idempotency_key: "11111111-1111-1111-1111-111111111111" }]);
+  assert.deepEqual(requests.map((request) => [request.method, request.url]), [["POST", "https://api.example.test/extraction-runs"], ["GET", "https://api.example.test/extraction-runs/run-1"], ["POST", "https://api.example.test/extraction-runs/run-1/reviews/batch"]]);
 });
 
 test("persisted API failure is surfaced rather than reported as a saved review", async () => {
   globalThis.fetch = async () => new Response(JSON.stringify({ error: { message: "Review service unavailable" } }), { status: 503, headers: { "Content-Type": "application/json" } });
   const api = new ApiClient("https://api.example.test");
-  await assert.rejects(api.submitReview("run-1", "field-1", 12), /Review service unavailable/);
+  await assert.rejects(api.submitReviewBatch("run-1", [{ original_field_id: "field-1", value: 12, idempotency_key: "11111111-1111-1111-1111-111111111111" }]), /Review service unavailable/);
 });

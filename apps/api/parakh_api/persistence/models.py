@@ -196,6 +196,7 @@ class ReviewEventModel(Base):
     __table_args__ = (CheckConstraint("event_type IN ('reviewed', 'corrected')", name="ck_review_events_type"),)
 
     id: Mapped[UUID] = mapped_column(Uuid, primary_key=True, default=uuid4)
+    idempotency_key: Mapped[str | None] = mapped_column(String(64), unique=True)
     extraction_run_id: Mapped[UUID] = mapped_column(ForeignKey("extraction_runs.id", ondelete="RESTRICT"), nullable=False, index=True)
     original_field_id: Mapped[UUID] = mapped_column(ForeignKey("field_records.id", ondelete="RESTRICT"), nullable=False, index=True)
     resulting_field_id: Mapped[UUID] = mapped_column(ForeignKey("field_records.id", ondelete="RESTRICT"), nullable=False, index=True)

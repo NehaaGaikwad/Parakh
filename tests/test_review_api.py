@@ -79,6 +79,24 @@ class PersistedReviewApiTests(unittest.TestCase):
         self.assertEqual(len(history), 2)
         retrieved = self.request("GET", f"/extraction-runs/{created['id']}").json()
         self.assertEqual(retrieved["candidates"][0]["value"], 12)
+        self.assertEqual(retrieved["latest_reviewed_values"][0]["value"], 9)
+
+    def test_batch_review_is_atomic_and_retry_is_idempotent(self) -> None:
+        created = self.create_run()
+        candidate = created["candidates"][0]
+        invalid_batch = self.request("POST", f"/extraction-runs/{created['id']}/reviews/batch", json={"reviews": [
+            {"original_field_id": candidate["id"], "value": 12, "idempotency_key": "11111111-1111-1111-1111-111111111111"},
+            {"original_field_id": "00000000-0000-0000-0000-000000000001", "value": 2, "idempotency_key": "22222222-2222-2222-2222-222222222222"},
+        ]})
+        self.assertEqual(invalid_batch.status_code, 422)
+        self.assertEqual(self.request("GET", f"/extraction-runs/{created['id']}/reviews").json()["events"], [])
+        payload = {"reviews": [{"original_field_id": candidate["id"], "value": 12, "idempotency_key": "11111111-1111-1111-1111-111111111111"}]}
+        first = self.request("POST", f"/extraction-runs/{created['id']}/reviews/batch", json=payload)
+        self.assertEqual(first.status_code, 201)
+        retry = self.request("POST", f"/extraction-runs/{created['id']}/reviews/batch", json=payload)
+        self.assertEqual(retry.status_code, 201)
+        self.assertTrue(retry.json()["idempotent_replay"])
+        self.assertEqual(len(self.request("GET", f"/extraction-runs/{created['id']}/reviews").json()["events"]), 1)
 
     def test_invalid_duplicate_and_failed_review_requests_are_safe(self) -> None:
         created = self.create_run()
@@ -86,7 +104,10 @@ class PersistedReviewApiTests(unittest.TestCase):
         first = self.request("POST", f"/extraction-runs/{created['id']}/reviews", json={"original_field_id": candidate_id, "value": 12})
         self.assertEqual(first.status_code, 201)
         duplicate = self.request("POST", f"/extraction-runs/{created['id']}/reviews", json={"original_field_id": candidate_id, "value": 12})
-        self.assertEqual(duplicate.status_code, 409)
+        self.assertEqual(duplicate.status_code, 201)
+        self.assertTrue(duplicate.json()["idempotent_replay"])
+        branched = self.request("POST", f"/extraction-runs/{created['id']}/reviews", json={"original_field_id": candidate_id, "value": 9})
+        self.assertEqual(branched.status_code, 409)
         wrong = self.request("POST", f"/extraction-runs/{created['id']}/reviews", json={"original_field_id": "00000000-0000-0000-0000-000000000001", "value": 12})
         self.assertEqual(wrong.status_code, 422)
         missing = self.request("GET", "/extraction-runs/00000000-0000-0000-0000-000000000001")

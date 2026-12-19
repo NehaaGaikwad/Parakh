@@ -142,3 +142,14 @@ class ApiSkeletonTests(unittest.TestCase):
             result = run(extract_ingredient_text(upload))
         self.assertEqual(result["text"], "Sugar , Salt")
         self.assertEqual(result["tokens"], ["Sugar", "Salt"])
+
+    def test_ocr_errors_distinguish_timeout_and_unreadable_text(self) -> None:
+        from fastapi import UploadFile
+        from io import BytesIO
+        from parakh_api.nutrition_ocr import NutritionOcrError, extract_ingredient_text
+
+        upload = UploadFile(filename="label.jpg", file=BytesIO(b"placeholder"), headers={"content-type": "image/jpeg"})
+        with patch("parakh_api.nutrition_ocr.run_ocr", new=AsyncMock(return_value={"engine": "rapidocr", "words": []})):
+            with self.assertRaisesRegex(NutritionOcrError, "No readable ingredient text") as empty:
+                run(extract_ingredient_text(upload))
+        self.assertEqual(empty.exception.code, "ocr_no_text")

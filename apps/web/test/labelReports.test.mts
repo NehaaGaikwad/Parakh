@@ -25,3 +25,12 @@ test("confirmation retains the original OCR candidate and writes a corrected rev
   assert.equal(stored.reviewerId, "reviewer-1");
   assert.ok(stored.reviewedAt);
 });
+
+test("review request keys persist so a failed batch can be retried idempotently", () => {
+  Object.defineProperty(globalThis, "localStorage", { configurable: true, value: new MemoryStorage() });
+  const repository = new LocalLabelReportRepository();
+  const report = repository.saveExtraction({ barcode: null, originalNutrition: {}, originalIngredients: ["salt"] });
+  const first = repository.prepareReviewKeys(report.id, ["ingredients"]);
+  const retry = repository.prepareReviewKeys(report.id, ["ingredients"]);
+  assert.equal(first.reviewRequestKeys.ingredients, retry.reviewRequestKeys.ingredients);
+});
