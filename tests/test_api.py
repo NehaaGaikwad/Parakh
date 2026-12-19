@@ -122,7 +122,9 @@ class ApiSkeletonTests(unittest.TestCase):
         self.assertIsNotNone(product)
         assert product is not None
         self.assertTrue(product.ingredients)
-        self.assertEqual(product.nutrition["energyKcal100g"], 384.0)
+        energy = next(observation for observation in product.nutrition if observation.nutrient_id == "energy")
+        self.assertEqual(str(energy.value), "384")
+        self.assertEqual(energy.basis.value, "per_100g")
 
     def test_bundled_india_catalogue_searches_ingredient_text(self) -> None:
         matches = run(load_bundled_catalogue().search("humectant"))

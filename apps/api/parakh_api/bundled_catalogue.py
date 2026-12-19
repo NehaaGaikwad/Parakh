@@ -9,6 +9,7 @@ from functools import lru_cache
 from pathlib import Path
 
 from .catalogue import DiscoveryProduct
+from .nutrition import normalize_nutrition
 
 
 @dataclass(frozen=True, slots=True)
@@ -49,7 +50,7 @@ def load_bundled_catalogue() -> BundledCatalogue:
             retrieved_at=retrieved_at,
             catalogue_tier="bundled_india",
             ingredients=tuple(item for item in row.get("ingredients", []) if isinstance(item, str) and item.strip()),
-            nutrition={key: float(value) for key, value in row.get("nutrition", {}).items() if isinstance(value, (int, float))} or None,
+            nutrition=normalize_nutrition(row.get("nutrition"), provider="open_food_facts", retrieved_at=retrieved_at),
         )
         for row in payload["products"]
         if row.get("name") and row.get("barcode")

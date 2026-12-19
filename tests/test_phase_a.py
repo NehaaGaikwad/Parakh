@@ -1,0 +1,65 @@
+from __future__ import annotations
+
+import sys
+import unittest
+from asyncio import run
+from datetime import UTC, datetime
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "apps" / "api"))
+
+from parakh_api.barcodes import BarcodeValidationError, normalize_barcode
+from parakh_api.catalogue import CatalogueUnavailableError, DiscoveryProduct, IndiaFirstCatalogueProvider
+from parakh_api.nutrition import MeasurementBasis, normalize_nutrition
+from parakh_api.image_security import ImageValidationError, validate_image
+
+
+class StaticProvider:
+    def __init__(self, products): self.products = products
+    async def search(self, query, *, limit=8): return self.products[:limit]
+    async def find_by_barcode(self, barcode): return next((item for item in self.products if item.barcode == barcode), None)
+
+
+class FailingProvider(StaticProvider):
+    async def search(self, query, *, limit=8): raise CatalogueUnavailableError("offline")
+
+
+class PhaseATests(unittest.TestCase):
+    def test_nutrition_preserves_zero_and_rejects_negative_or_missing(self):
+        observations = normalize_nutrition({"salt100g": 0, "sugars100g": -1, "proteins100g": None}, provider="test", retrieved_at=datetime.now(UTC))
+        self.assertEqual(len(observations), 1)
+        self.assertEqual(observations[0].nutrient_id, "salt")
+        self.assertEqual(str(observations[0].value), "0")
+
+    def test_canonical_nutrition_has_explicit_basis(self):
+        observation = normalize_nutrition({"energy-kcal_100g": 120}, provider="test", retrieved_at=datetime.now(UTC))[0]
+        self.assertEqual(observation.unit, "kcal")
+        self.assertEqual(observation.basis, MeasurementBasis.PER_100_G)
+
+    def test_barcode_validation_preserves_leading_zero_and_rejects_bad_check_digit(self):
+        self.assertEqual(normalize_barcode("01234565"), "01234565")
+        self.assertEqual(normalize_barcode("04210007"), "04210007")
+        with self.assertRaises(BarcodeValidationError): normalize_barcode("8901058017688")
+        self.assertEqual(normalize_barcode("LOCAL-abc_1"), "LOCALabc_1")
+
+    def test_catalogue_merges_and_deduplicates_barcode(self):
+        now = datetime.now(UTC)
+        local = DiscoveryProduct("Local", "8901058017687", None, None, "l", "https://l", now)
+        duplicate = DiscoveryProduct("Remote duplicate", "8901058017687", None, None, "r", "https://r", now)
+        remote_only = DiscoveryProduct("Remote", "00012345678905", None, None, "r2", "https://r2", now)
+        provider = IndiaFirstCatalogueProvider(StaticProvider([local]), StaticProvider([duplicate, remote_only]))
+        results = run(provider.search("x"))
+        self.assertEqual([item.name for item in results], ["Local", "Remote"])
+
+    def test_catalogue_keeps_local_results_when_remote_fails(self):
+        now = datetime.now(UTC)
+        local = DiscoveryProduct("Local", "8901058017687", None, None, "l", "https://l", now)
+        results = run(IndiaFirstCatalogueProvider(StaticProvider([local]), FailingProvider([])).search("x"))
+        self.assertEqual([item.name for item in results], ["Local"])
+
+    def test_invalid_image_content_is_rejected(self):
+        with self.assertRaises(ImageValidationError): validate_image(b"not an image")
+
+    def test_mislabeled_image_content_is_validated_by_bytes(self):
+        # A JPEG header without a complete image is rejected despite any caller MIME type.
+        with self.assertRaises(ImageValidationError): validate_image(b"\xff\xd8\xff\xe0" + b"x" * 20)

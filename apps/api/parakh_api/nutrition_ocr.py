@@ -13,16 +13,17 @@ from uuid import uuid4
 
 from fastapi import UploadFile
 
+from .image_security import ImageValidationError, validate_image
+
 
 class NutritionOcrError(Exception):
     pass
 
 
-MAX_IMAGE_BYTES = 12 * 1024 * 1024
-ALLOWED_TYPES = {"image/jpeg": ".jpg", "image/png": ".png", "image/webp": ".webp"}
 ROOT = Path(__file__).resolve().parents[3]
 LOCAL_WORKER_PYTHON = ROOT / ".venv-ocr" / "Scripts" / "python.exe"
 WORKER_SCRIPT = ROOT / "scripts" / "nutrition_ocr_worker.py"
+OCR_CONCURRENCY = asyncio.Semaphore(2)
 
 
 def worker_python() -> str:
@@ -36,26 +37,27 @@ def worker_python() -> str:
 
 
 async def run_ocr(upload: UploadFile, *, mode: str = "nutrition") -> dict[str, object]:
-    if upload.content_type not in ALLOWED_TYPES:
-        raise NutritionOcrError("Upload a JPEG, PNG, or WebP label image.")
-    content = await upload.read(MAX_IMAGE_BYTES + 1)
-    if not content or len(content) > MAX_IMAGE_BYTES:
-        raise NutritionOcrError("The image must be between 1 byte and 12 MB.")
+    content = await upload.read(12 * 1024 * 1024 + 1)
+    try:
+        image = validate_image(content)
+    except ImageValidationError as exc:
+        raise NutritionOcrError(str(exc)) from exc
     if not WORKER_SCRIPT.exists():
         raise NutritionOcrError("The nutrition OCR worker is not available.")
     with tempfile.TemporaryDirectory(prefix="parakh-nutrition-") as directory:
-        image_path = Path(directory) / f"upload-{uuid4()}{ALLOWED_TYPES[upload.content_type]}"
-        image_path.write_bytes(content)
+        image_path = Path(directory) / f"upload-{uuid4()}{image.extension}"
+        image_path.write_bytes(image.content)
         try:
-            completed = await asyncio.to_thread(
-                subprocess.run,
-                [worker_python(), str(WORKER_SCRIPT)],
-                input=json.dumps({"image_path": str(image_path), "mode": mode}),
-                text=True,
-                capture_output=True,
-                timeout=45,
-                check=True,
-            )
+            async with OCR_CONCURRENCY:
+                completed = await asyncio.to_thread(
+                    subprocess.run,
+                    [worker_python(), str(WORKER_SCRIPT)],
+                    input=json.dumps({"image_path": str(image_path), "mode": mode}),
+                    text=True,
+                    capture_output=True,
+                    timeout=45,
+                    check=True,
+                )
             result = json.loads(completed.stdout)
         except (subprocess.SubprocessError, json.JSONDecodeError) as exc:
             raise NutritionOcrError("Nutrition extraction could not read this image. Try a sharper, well-lit nutrition panel.") from exc

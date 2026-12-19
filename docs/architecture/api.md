@@ -1,8 +1,15 @@
-# API skeleton
+# API
 
-**Status:** Day 4 baseline
+**Status:** Implemented catalogue discovery and OCR extraction boundary
 
-The API is a FastAPI application. It has no product, OCR, or rule endpoints yet; those arrive in their scheduled roadmap days.
+The API is a FastAPI application for catalogue discovery and unreviewed OCR extraction candidates.
+
+## Implemented Phase A boundaries
+
+- Product nutrition now has a canonical observation representation: nutrient identifier, value, unit, measurement basis, provider, retrieval time, review state, and original provider field/value. The existing compact `nutrition` field remains for frontend compatibility; `nutrition_observations` is the canonical additive response field.
+- Catalogue search merges attributed bundled India results with available live Open Food Facts results, then deduplicates by normalized barcode or a name/brand fallback. A remote outage does not discard local results.
+- Barcode requests preserve leading zeroes and validate EAN-13, EAN-8, UPC-A, and UPC-E check digits where applicable. Other explicitly supported catalogue identifiers remain supported without numeric coercion.
+- OCR accepts decoded JPEG, PNG, and WebP image content only. It enforces upload byte size, dimensions, pixel limits, orientation normalization, a subprocess timeout, temporary-file cleanup, and two concurrent OCR jobs.
 
 ## Run locally
 

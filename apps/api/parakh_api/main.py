@@ -20,6 +20,7 @@ from .bundled_catalogue import load_bundled_catalogue
 from .catalogue import CatalogueProvider, CatalogueUnavailableError, DiscoveryProduct, IndiaFirstCatalogueProvider, OpenFoodFactsProvider
 from .errors import ApiError, ErrorResponse, error_response
 from .nutrition_ocr import NutritionOcrError, extract_ingredient_text, extract_nutrition_candidates
+from .barcodes import BarcodeValidationError, normalize_barcode
 
 logger = logging.getLogger("parakh.api")
 API_VERSION = "0.1.0"
@@ -63,7 +64,8 @@ def discovery_payload(product: DiscoveryProduct) -> dict[str, object]:
         "review_state": "not_evaluated",
         "catalogue_tier": product.catalogue_tier,
         "ingredients": list(product.ingredients),
-        "nutrition": product.nutrition,
+        "nutrition": {observation.original_field or observation.nutrient_id: float(observation.value) for observation in product.nutrition if observation.value is not None},
+        "nutrition_observations": [observation.payload() for observation in product.nutrition],
         "source": {
             "kind": "catalogue_provider",
             "provider": "open_food_facts",
@@ -191,7 +193,11 @@ async def find_product_by_barcode(
 ) -> dict[str, object]:
     """Find a provider record by barcode without claiming label verification."""
     try:
-        product = await catalogue_provider(request).find_by_barcode(barcode)
+        normalized = normalize_barcode(barcode)
+    except BarcodeValidationError as exc:
+        raise ApiError(status_code=422, code="invalid_barcode", message=str(exc)) from exc
+    try:
+        product = await catalogue_provider(request).find_by_barcode(normalized)
     except CatalogueUnavailableError as exc:
         raise ApiError(status_code=503, code="catalogue_unavailable", message=str(exc)) from exc
     if product is None:

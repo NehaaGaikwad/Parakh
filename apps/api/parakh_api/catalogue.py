@@ -15,6 +15,8 @@ from urllib.error import HTTPError, URLError
 from urllib.parse import quote
 from urllib.request import Request, urlopen
 
+from .nutrition import NutritionObservation, normalize_nutrition
+
 
 class CatalogueUnavailableError(Exception):
     """The provider could not be reached or returned an invalid response."""
@@ -32,7 +34,7 @@ class DiscoveryProduct:
     source_title: str = "Open Food Facts catalogue record"
     catalogue_tier: str = "live_fallback"
     ingredients: tuple[str, ...] = ()
-    nutrition: dict[str, float] | None = None
+    nutrition: tuple[NutritionObservation, ...] = ()
 
 
 class CatalogueProvider(Protocol):
@@ -93,28 +95,8 @@ class OpenFoodFactsProvider:
             source_locator=f"{self.base_url}/product/{quote(product_id)}",
             retrieved_at=retrieved_at,
             ingredients=tuple(filter(None, (self._text(raw.get("ingredients_text")),))),
-            nutrition=self._nutrition(raw.get("nutriments")),
+            nutrition=normalize_nutrition(raw.get("nutriments"), provider="open_food_facts", retrieved_at=retrieved_at),
         )
-
-    @staticmethod
-    def _nutrition(value: object) -> dict[str, float] | None:
-        if not isinstance(value, dict):
-            return None
-        keys = {
-            "energy_kcal_100g": ("energy-kcal_100g", "energy-kcal"),
-            "sugars_100g": ("sugars_100g",),
-            "salt_100g": ("salt_100g",),
-            "saturated_fat_100g": ("saturated-fat_100g",),
-            "fiber_100g": ("fiber_100g",),
-            "proteins_100g": ("proteins_100g",),
-        }
-        normalized = {
-            target: float(value[source])
-            for target, sources in keys.items()
-            for source in sources
-            if isinstance(value.get(source), (int, float))
-        }
-        return normalized or None
 
     @staticmethod
     def _text(value: object) -> str | None:
@@ -133,10 +115,24 @@ class IndiaFirstCatalogueProvider:
 
     async def search(self, query: str, *, limit: int = 8) -> list[DiscoveryProduct]:
         local = await self.bundled.search(query, limit=limit)
-        if local:
+        try:
+            remote = await self.remote.search(query, limit=limit)
+        except CatalogueUnavailableError:
             return local
-        return await self.remote.search(query, limit=limit)
+        merged: list[DiscoveryProduct] = []
+        seen: set[str] = set()
+        for product in (*local, *remote):
+            identity = product.barcode.casefold() if product.barcode else f"{product.name.casefold()}|{product.brand or ''}"
+            if identity not in seen:
+                seen.add(identity)
+                merged.append(product)
+        return merged[:limit]
 
     async def find_by_barcode(self, barcode: str) -> DiscoveryProduct | None:
         local = await self.bundled.find_by_barcode(barcode)
-        return local if local is not None else await self.remote.find_by_barcode(barcode)
+        if local is not None:
+            return local
+        try:
+            return await self.remote.find_by_barcode(barcode)
+        except CatalogueUnavailableError:
+            return None
