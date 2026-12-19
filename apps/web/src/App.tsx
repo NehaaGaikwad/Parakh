@@ -1,15 +1,13 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { NavLink, Route, Routes, useNavigate, useParams } from "react-router-dom";
 import { api, type DiscoveryProduct } from "./api/client";
+import { labelReports } from "./lib/labelReports";
 
 type IconName = "home" | "scan" | "compare" | "saved" | "history" | "insights" | "search" | "bell" | "chevron" | "arrow" | "document";
-const SAVED = "parakh-saved-products", HISTORY = "parakh-scan-history", LABEL_REPORTS = "parakh-label-reports";
+const SAVED = "parakh-saved-products", HISTORY = "parakh-scan-history";
 const nav = [{ icon: "home", label: "Home", path: "/" }, { icon: "scan", label: "Scan", path: "/scan" }, { icon: "compare", label: "Compare", path: "/compare" }, { icon: "saved", label: "Saved", path: "/saved" }, { icon: "history", label: "History", path: "/history" }, { icon: "insights", label: "Insights", path: "/insights" }] as { icon: IconName; label: string; path: string }[];
 const getLocal = (key: string) => { try { return (JSON.parse(localStorage.getItem(key) ?? "[]") as DiscoveryProduct[]).map((product) => ({ ...product, ingredients: Array.isArray(product.ingredients) ? product.ingredients : [], nutrition: product.nutrition && !Array.isArray(product.nutrition) ? product.nutrition : null })); } catch { return []; } };
 const saveLocal = (key: string, product: DiscoveryProduct) => localStorage.setItem(key, JSON.stringify([product, ...getLocal(key).filter((entry) => entry.barcode !== product.barcode)].slice(0, 30)));
-type LabelReport = { id: string; createdAt: string; barcode: string | null; nutrition: Record<string, { value: number; unit: string | null; raw: string; confidence: number }>; ingredients: string[] };
-const getReports = () => { try { return JSON.parse(localStorage.getItem(LABEL_REPORTS) ?? "[]") as LabelReport[]; } catch { return []; } };
-const saveReport = (report: LabelReport) => localStorage.setItem(LABEL_REPORTS, JSON.stringify([report, ...getReports().filter((item) => item.id !== report.id)].slice(0, 30)));
 const productVisual = (product: DiscoveryProduct) => {
   const value = `${product.name} ${product.source_category ?? ""}`.toLowerCase();
   if (/(noodle|maggi)/.test(value)) return "/assets/food/instant-noodles.webp";
@@ -47,6 +45,7 @@ function ScanPage() {
   const [nutrition, setNutrition] = useState<Record<string, { value: number; unit: string | null; raw: string; confidence: number }> | null>(null);
   const [ingredients, setIngredients] = useState<string[]>([]);
   const [reportId, setReportId] = useState<string | null>(null);
+  const [reviewSaved, setReviewSaved] = useState(false);
   const additiveCodes = Array.from(new Set(ingredients.flatMap((entry) => Array.from(entry.matchAll(/\b(?:E|INS)\s?\d{3,4}[a-z]?\b/gi), (match) => match[0].toUpperCase()))));
 
   const stopCamera = () => {
@@ -130,6 +129,7 @@ function ScanPage() {
     setNutrition(null);
     setIngredients([]);
     setReportId(null);
+    setReviewSaved(false);
     setMessage("Reading label candidates…");
     void Promise.allSettled([api.extractNutrition(file), api.extractIngredients(file), detectImageBarcode(file)]).then((results) => {
       const [nutritionResult, ingredientResult, barcodeResult] = results;
@@ -149,20 +149,28 @@ function ScanPage() {
         setMessage("OCR candidates extracted. Review them against the package before relying on them.");
       }
       if (extractionCount > 0) {
-        const report: LabelReport = {
-          id: crypto.randomUUID(),
-          createdAt: new Date().toISOString(),
+        const report = labelReports.saveExtraction({
           barcode: (detectedBarcode ?? barcode.trim()) || null,
-          nutrition: nutritionResult.status === "fulfilled" ? nutritionResult.value.nutrients : {},
-          ingredients: ingredientResult.status === "fulfilled" ? ingredientResult.value.tokens : [],
-        };
-        saveReport(report);
+          originalNutrition: nutritionResult.status === "fulfilled" ? nutritionResult.value.nutrients : {},
+          originalIngredients: ingredientResult.status === "fulfilled" ? ingredientResult.value.tokens : [],
+        });
         setReportId(report.id);
       }
     });
   };
 
-  return <section className="scan-page"><span className="eyebrow">Barcode & label scan</span><h1>Find a product from its pack</h1><p>India catalogue first, with nutrition and ingredient candidates shown for review from your uploaded label image.</p><div className="scan-layout"><div className="camera-panel"><video ref={video} autoPlay muted playsInline /><div className="scan-frame">{cameraActive ? "Hold barcode inside frame" : "Start camera to scan"}</div><button className="primary-button" onClick={() => void startCamera()}><Icon name="scan" /> {cameraActive ? "Restart camera" : "Start camera"}</button></div><div className="scan-options"><label className="upload-tile"><input type="file" accept="image/jpeg,image/png,image/webp" capture="environment" onChange={(event) => { const file = event.target.files?.[0]; if (file) upload(file); }} />Upload nutrition or pack image</label>{preview && <img className="scan-preview" src={preview} alt="Selected product label" />}{nutrition && <div className="nutrition-candidates"><b>Extracted nutrition candidates — review against label</b>{Object.entries(nutrition).map(([key, value]) => <span key={key}>{key.replace(/_/g, " ")}: <strong>{value.value} {value.unit ?? ""}</strong></span>)}</div>}{ingredients.length > 0 && <><div className="ingredient-candidates"><b>OCR ingredient text — unreviewed</b><textarea value={ingredients.join(", ")} onChange={(event) => setIngredients(event.target.value.split(",").map((item) => item.trim()).filter(Boolean))} /><small>Correct this text before using it as a label statement.</small></div><section className="ingredient-review"><b>Ingredient review</b><p>These are OCR candidates, grouped to make label checking easier.</p><div className="ingredient-chips">{ingredients.slice(0, 18).map((ingredient, index) => <span key={`${ingredient}-${index}`}>{ingredient}</span>)}</div>{additiveCodes.length > 0 && <div className="additive-detected"><strong>Detected additive codes</strong><span>{additiveCodes.join(" · ")}</span><small>Presence detected from OCR only. Regulatory context needs a verified source.</small></div>}</section></>}<form className="barcode-form" onSubmit={(event) => { event.preventDefault(); lookup(); }}><label>Barcode number</label><div><input value={barcode} onChange={(event) => setBarcode(event.target.value)} inputMode="numeric" placeholder="e.g. 8901058017687" /><button>Find product</button></div></form><p className="scan-status">{message}</p></div></div></section>;
+  const confirmReview = () => {
+    if (!reportId) return;
+    try {
+      labelReports.confirm(reportId, nutrition ?? {}, ingredients);
+      setReviewSaved(true);
+      setMessage("Label review saved. The original OCR extraction remains unchanged.");
+    } catch (error) {
+      setMessage(error instanceof Error ? error.message : "Could not save the label review.");
+    }
+  };
+
+  return <section className="scan-page"><span className="eyebrow">Barcode & label scan</span><h1>Find a product from its pack</h1><p>India catalogue first, with nutrition and ingredient candidates shown for review from your uploaded label image.</p><div className="scan-layout"><div className="camera-panel"><video ref={video} autoPlay muted playsInline /><div className="scan-frame">{cameraActive ? "Hold barcode inside frame" : "Start camera to scan"}</div><button className="primary-button" onClick={() => void startCamera()}><Icon name="scan" /> {cameraActive ? "Restart camera" : "Start camera"}</button></div><div className="scan-options"><label className="upload-tile"><input type="file" accept="image/jpeg,image/png,image/webp" capture="environment" onChange={(event) => { const file = event.target.files?.[0]; if (file) upload(file); }} />Upload nutrition or pack image</label>{preview && <img className="scan-preview" src={preview} alt="Selected product label" />}{nutrition && <div className="nutrition-candidates"><b>Extracted nutrition candidates — review against label</b>{Object.entries(nutrition).map(([key, value]) => <span key={key}>{key.replace(/_/g, " ")}: <strong>{value.value} {value.unit ?? ""}</strong></span>)}</div>}{ingredients.length > 0 && <><div className="ingredient-candidates"><b>OCR ingredient text — unreviewed</b><textarea value={ingredients.join(", ")} onChange={(event) => setIngredients(event.target.value.split(",").map((item) => item.trim()).filter(Boolean))} /><small>Correct this text before using it as a label statement.</small></div><section className="ingredient-review"><b>Ingredient review</b><p>These are OCR candidates, grouped to make label checking easier.</p><div className="ingredient-chips">{ingredients.slice(0, 18).map((ingredient, index) => <span key={`${ingredient}-${index}`}>{ingredient}</span>)}</div>{additiveCodes.length > 0 && <div className="additive-detected"><strong>Detected additive codes</strong><span>{additiveCodes.join(" · ")}</span><small>Presence detected from OCR only. Regulatory context needs a verified source.</small></div>}</section></>}{reportId && <div className="review-actions"><button type="button" className="save-product" onClick={confirmReview}>{reviewSaved ? "Review saved" : "Confirm label review"}</button><button type="button" className="report-link" onClick={() => navigate(`/reports/${reportId}`)}>View report <Icon name="arrow" size={14} /></button><small>Confirmation stores reviewed values separately; the original OCR remains unchanged.</small></div>}<form className="barcode-form" onSubmit={(event) => { event.preventDefault(); lookup(); }}><label>Barcode number</label><div><input value={barcode} onChange={(event) => setBarcode(event.target.value)} inputMode="numeric" placeholder="e.g. 8901058017687" /><button>Find product</button></div></form><p className="scan-status">{message}</p></div></div></section>;
 }
 
 function ProductPage() {
@@ -181,10 +189,12 @@ function Collection({ kind }: { kind: "saved" | "history" }) { const navigate = 
 function LabelReportPage() {
   const { reportId = "" } = useParams();
   const navigate = useNavigate();
-  const report = getReports().find((item) => item.id === reportId);
+  const report = labelReports.list().find((item) => item.id === reportId);
   if (!report) return <Empty title="Label report unavailable" message="This report is stored only in this browser and may have been cleared." />;
-  const values = Object.entries(report.nutrition);
-  return <article className="product-page label-report"><span className="eyebrow">Saved label report</span><h1>OCR extraction review</h1><p className="product-subtitle">Saved {new Date(report.createdAt).toLocaleString()} · private to this browser</p>{report.barcode && <button className="save-product" onClick={() => navigate(`/products/${report.barcode}`)}>Find matched product</button>}<section className="catalogue-facts"><h2>Nutrition candidates</h2><p>{values.length ? "Extracted from the uploaded image. Check values against the package." : "No nutrition values were found in this image."}</p>{values.length > 0 && <div>{values.map(([key, value]) => <span key={key}><small>{key.replace(/_/g, " ")}</small><b>{value.value} {value.unit ?? ""}</b></span>)}</div>}</section><section className="catalogue-ingredients"><h2>Ingredient candidates</h2><p>{report.ingredients.length ? report.ingredients.join(" · ") : "No readable ingredient text was found. Try a closer image of the ingredient panel."}</p></section><p className="product-disclaimer">This is an OCR candidate report, not a verified product record or nutrition assessment.</p></article>;
+  const nutrition = report.reviewedNutrition ?? report.originalNutrition;
+  const ingredients = report.reviewedIngredients ?? report.originalIngredients;
+  const values = Object.entries(nutrition);
+  return <article className="product-page label-report"><span className="eyebrow">Saved label report</span><h1>OCR extraction review</h1><p className="product-subtitle">Saved {new Date(report.createdAt).toLocaleString()} · {report.state} · private to this browser</p>{report.barcode && <button className="save-product" onClick={() => navigate(`/products/${report.barcode}`)}>Find matched product</button>}<section className="catalogue-facts"><h2>Nutrition candidates</h2><p>{values.length ? "Extracted from the uploaded image. Check values against the package." : "No nutrition values were found in this image."}</p>{values.length > 0 && <div>{values.map(([key, value]) => <span key={key}><small>{key.replace(/_/g, " ")}</small><b>{value.value} {value.unit ?? ""}</b></span>)}</div>}</section><section className="catalogue-ingredients"><h2>Ingredient candidates</h2><p>{ingredients.length ? ingredients.join(" · ") : "No readable ingredient text was found. Try a closer image of the ingredient panel."}</p></section><p className="product-disclaimer">This is an OCR candidate report, not a verified product record or nutrition assessment.</p></article>;
 }
 
 function ComparePage() {

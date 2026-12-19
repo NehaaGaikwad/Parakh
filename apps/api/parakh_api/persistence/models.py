@@ -125,6 +125,23 @@ class ProductSourceModel(Base):
     )
 
 
+class ExtractionRunModel(Base):
+    __tablename__ = "extraction_runs"
+    __table_args__ = (
+        CheckConstraint("status IN ('running', 'succeeded', 'empty', 'failed')", name="ck_extraction_runs_status"),
+        CheckConstraint("length(trim(engine)) > 0", name="ck_extraction_runs_engine_not_blank"),
+    )
+
+    id: Mapped[UUID] = mapped_column(Uuid, primary_key=True, default=uuid4)
+    source_id: Mapped[UUID] = mapped_column(ForeignKey("source_references.id", ondelete="RESTRICT"), nullable=False, index=True)
+    engine: Mapped[str] = mapped_column(String(100), nullable=False)
+    mode: Mapped[str] = mapped_column(String(50), nullable=False)
+    status: Mapped[str] = mapped_column(String(32), nullable=False, default="running", server_default="running")
+    result_json: Mapped[object | None] = mapped_column(JSON_VALUE)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False, server_default=func.now())
+    completed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+
+
 class FieldRecordModel(Base):
     __tablename__ = "field_records"
     __table_args__ = (
@@ -167,8 +184,39 @@ class FieldRecordModel(Base):
     analysis_kind: Mapped[str] = mapped_column(String(32), nullable=False)
     value_json: Mapped[object | None] = mapped_column(JSON_VALUE)
     source_region: Mapped[object | None] = mapped_column(JSON_VALUE)
-    extraction_run_id: Mapped[UUID | None] = mapped_column(Uuid)
+    extraction_run_id: Mapped[UUID | None] = mapped_column(ForeignKey("extraction_runs.id", ondelete="RESTRICT"), index=True)
     confidence: Mapped[float | None] = mapped_column()
     reviewer_id: Mapped[str | None] = mapped_column(String(256))
     replaces_field_id: Mapped[UUID | None] = mapped_column(ForeignKey("field_records.id", ondelete="RESTRICT"))
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False, server_default=func.now())
+
+
+class ReviewEventModel(Base):
+    __tablename__ = "review_events"
+    __table_args__ = (CheckConstraint("event_type IN ('reviewed', 'corrected')", name="ck_review_events_type"),)
+
+    id: Mapped[UUID] = mapped_column(Uuid, primary_key=True, default=uuid4)
+    extraction_run_id: Mapped[UUID] = mapped_column(ForeignKey("extraction_runs.id", ondelete="RESTRICT"), nullable=False, index=True)
+    original_field_id: Mapped[UUID] = mapped_column(ForeignKey("field_records.id", ondelete="RESTRICT"), nullable=False, index=True)
+    resulting_field_id: Mapped[UUID] = mapped_column(ForeignKey("field_records.id", ondelete="RESTRICT"), nullable=False, index=True)
+    reviewer_id: Mapped[str] = mapped_column(String(256), nullable=False)
+    event_type: Mapped[str] = mapped_column(String(32), nullable=False)
+    original_value_json: Mapped[object | None] = mapped_column(JSON_VALUE)
+    corrected_value_json: Mapped[object | None] = mapped_column(JSON_VALUE)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False, server_default=func.now())
+
+
+class FieldConflictModel(Base):
+    __tablename__ = "field_conflicts"
+    __table_args__ = (
+        CheckConstraint("status IN ('not_evaluated', 'no_conflict_detected', 'conflict_detected', 'reviewed', 'resolved')", name="ck_field_conflicts_status"),
+        UniqueConstraint("left_field_id", "right_field_id", name="uq_field_conflicts_pair"),
+    )
+
+    id: Mapped[UUID] = mapped_column(Uuid, primary_key=True, default=uuid4)
+    left_field_id: Mapped[UUID] = mapped_column(ForeignKey("field_records.id", ondelete="RESTRICT"), nullable=False, index=True)
+    right_field_id: Mapped[UUID] = mapped_column(ForeignKey("field_records.id", ondelete="RESTRICT"), nullable=False, index=True)
+    status: Mapped[str] = mapped_column(String(32), nullable=False, default="not_evaluated", server_default="not_evaluated")
+    resolution_note: Mapped[str | None] = mapped_column(Text)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False, server_default=func.now())
+    reviewed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))

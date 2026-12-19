@@ -1,7 +1,6 @@
 # Domain model
 
-**Status:** Day 2 baseline  
-**Persistence:** Not yet implemented; database mapping is Day 3.
+**Status:** Implemented domain and persistence semantics.
 
 ## Design rule
 
@@ -30,6 +29,9 @@ Product ──< ProductSource >── SourceReference
 | SourceReference | Source type, locator, timestamps, and title | Every fact-shaped record has a non-empty source locator. |
 | CategorySet | Source, normalized, and legal category values | Category vocabularies are distinct. An FSSAI legal category requires a reviewed/corrected mapping. |
 | FieldRecord | A label field, extracted candidate, calculation, reference, or assessment | State, source, and review/extraction context travel with the value. |
+| ExtractionRun | One OCR/model execution and its original result | Raw extraction output remains available after a correction. |
+| ReviewEvent | One human confirmation or correction | Links original candidate and reviewed successor with reviewer identity. |
+| FieldConflict | A pair of conflicting field claims | Disagreement is visible and can be resolved without deleting either claim. |
 
 ## Field states
 
@@ -52,8 +54,10 @@ Product ──< ProductSource >── SourceReference
 - Confidence is a number in the inclusive range 0–1 when supplied.
 - Reviewed and corrected values name a reviewer.
 - A correction must reference the field it replaced; it does not erase it.
+- Human confirmation produces a new reviewed/corrected record and an append-only review event; it never mutates the original OCR candidate.
+- Source disagreements are stored as `FieldConflict` records until reviewed or resolved.
 - No value may be attached to absence/uncertainty states (`not_declared`, `not_detected`, `unknown`, `not_evaluated`, `not_applicable`).
 
 ## Deliberately deferred
 
-Database primary keys/constraints, migrations, images, OCR run storage, nutrition rows, ingredients, allergens, additives, regulatory rules, and evidence tables are intentionally deferred to their scheduled roadmap days. This baseline defines their common semantics now.
+Nutrition rows, ingredients, allergens, additives, regulatory rules, and evidence tables are delivered only when their specific source and review requirements are met. The implemented persistence layer deliberately does not infer them from OCR output alone.

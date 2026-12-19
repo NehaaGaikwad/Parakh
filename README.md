@@ -12,6 +12,7 @@ It keeps catalogue data and machine-extracted text clearly separate from informa
 - Upload JPEG, PNG, or WebP package images to extract nutrition and ingredient-text candidates.
 - Detect a barcode from an uploaded image on supported browsers.
 - Review editable ingredient candidates and detected `E`/`INS`-style codes.
+- Retain the original OCR candidate separately from reviewer-confirmed or corrected label values, with review history and source-conflict records in the persistence model.
 - View available catalogue nutrition and ingredient data with source, retrieval date, and an explicit unreviewed status.
 - Compare two products by brand, category, and available nutrition values.
 - Save products and scan history in browser-local storage.
