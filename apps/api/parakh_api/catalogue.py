@@ -35,6 +35,8 @@ class DiscoveryProduct:
     catalogue_tier: str = "live_fallback"
     ingredients: tuple[str, ...] = ()
     nutrition: tuple[NutritionObservation, ...] = ()
+    allergens: tuple[str, ...] = ()
+    image_url: str | None = None
 
 
 class CatalogueProvider(Protocol):
@@ -96,6 +98,12 @@ class OpenFoodFactsProvider:
             retrieved_at=retrieved_at,
             ingredients=tuple(filter(None, (self._text(raw.get("ingredients_text")),))),
             nutrition=normalize_nutrition(raw.get("nutriments"), provider="open_food_facts", retrieved_at=retrieved_at),
+            allergens=tuple(
+                tag.removeprefix("en:").replace("-", " ")
+                for tag in raw.get("allergens_hierarchy", [])
+                if isinstance(tag, str) and tag.strip()
+            ),
+            image_url=self._text(raw.get("image_front_url") or raw.get("image_url")),
         )
 
     @staticmethod

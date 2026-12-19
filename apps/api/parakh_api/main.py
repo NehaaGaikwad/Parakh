@@ -69,6 +69,8 @@ def discovery_payload(product: DiscoveryProduct) -> dict[str, object]:
         "review_state": "not_evaluated",
         "catalogue_tier": product.catalogue_tier,
         "ingredients": list(product.ingredients),
+        "allergens": list(product.allergens),
+        "image_url": product.image_url,
         "nutrition": {observation.original_field or observation.nutrient_id: float(observation.value) for observation in product.nutrition if observation.value is not None},
         "nutrition_observations": [observation.payload() for observation in product.nutrition],
         "source": {

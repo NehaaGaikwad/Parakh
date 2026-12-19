@@ -51,6 +51,8 @@ def load_bundled_catalogue() -> BundledCatalogue:
             catalogue_tier="bundled_india",
             ingredients=tuple(item for item in row.get("ingredients", []) if isinstance(item, str) and item.strip()),
             nutrition=normalize_nutrition(row.get("nutrition"), provider="open_food_facts", retrieved_at=retrieved_at),
+            allergens=tuple(item for item in row.get("allergens", []) if isinstance(item, str) and item.strip()),
+            image_url=row.get("image_url") if isinstance(row.get("image_url"), str) else None,
         )
         for row in payload["products"]
         if row.get("name") and row.get("barcode")

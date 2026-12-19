@@ -12,7 +12,7 @@ from httpx import ASGITransport, AsyncClient
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "apps" / "api"))
 
 from parakh_api.main import app  # noqa: E402
-from parakh_api.catalogue import DiscoveryProduct  # noqa: E402
+from parakh_api.catalogue import CatalogueUnavailableError, DiscoveryProduct  # noqa: E402
 from parakh_api.bundled_catalogue import load_bundled_catalogue  # noqa: E402
 
 
@@ -34,6 +34,14 @@ class FakeCatalogueProvider:
         if barcode == "000":
             return None
         return (await self.search("Example"))[0]
+
+
+class UnavailableCatalogueProvider:
+    async def search(self, query: str, *, limit: int = 8) -> list[DiscoveryProduct]:
+        raise CatalogueUnavailableError("The catalogue provider is currently unavailable.")
+
+    async def find_by_barcode(self, barcode: str) -> DiscoveryProduct | None:
+        raise CatalogueUnavailableError("The catalogue provider is currently unavailable.")
 
 
 class ApiSkeletonTests(unittest.TestCase):
@@ -110,6 +118,22 @@ class ApiSkeletonTests(unittest.TestCase):
         response = self.get("/products/barcode/000")
         self.assertEqual(response.status_code, 404)
         self.assertEqual(response.json()["error"]["code"], "product_not_found")
+
+    def test_catalogue_timeout_or_provider_error_is_a_structured_503(self) -> None:
+        app.state.catalogue_provider = UnavailableCatalogueProvider()
+        self.assertEqual(self.get("/products/search?q=noodles").status_code, 503)
+        barcode_response = self.get("/products/barcode/8901058017687")
+        self.assertEqual(barcode_response.status_code, 503)
+        self.assertEqual(barcode_response.json()["error"]["code"], "catalogue_unavailable")
+
+    def test_empty_search_response_is_not_an_error(self) -> None:
+        class EmptyCatalogueProvider(FakeCatalogueProvider):
+            async def search(self, query: str, *, limit: int = 8) -> list[DiscoveryProduct]:
+                return []
+        app.state.catalogue_provider = EmptyCatalogueProvider()
+        response = self.get("/products/search?q=missing")
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.json()["results"], [])
 
     def test_bundled_india_catalogue_finds_maggi(self) -> None:
         matches = run(load_bundled_catalogue().search("maggi"))

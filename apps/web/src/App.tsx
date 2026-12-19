@@ -2,11 +2,12 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { NavLink, Route, Routes, useNavigate, useParams } from "react-router-dom";
 import { api, type DiscoveryProduct } from "./api/client";
 import { labelReports } from "./lib/labelReports";
+import { addSelection, canCompareMeasurements, removeSelection } from "./lib/comparison";
 
 type IconName = "home" | "scan" | "compare" | "saved" | "history" | "insights" | "search" | "bell" | "chevron" | "arrow" | "document";
 const SAVED = "parakh-saved-products", HISTORY = "parakh-scan-history";
 const nav = [{ icon: "home", label: "Home", path: "/" }, { icon: "scan", label: "Scan", path: "/scan" }, { icon: "compare", label: "Compare", path: "/compare" }, { icon: "saved", label: "Saved", path: "/saved" }, { icon: "history", label: "History", path: "/history" }, { icon: "insights", label: "Insights", path: "/insights" }] as { icon: IconName; label: string; path: string }[];
-const getLocal = (key: string) => { try { return (JSON.parse(localStorage.getItem(key) ?? "[]") as DiscoveryProduct[]).map((product) => ({ ...product, ingredients: Array.isArray(product.ingredients) ? product.ingredients : [], nutrition: product.nutrition && !Array.isArray(product.nutrition) ? product.nutrition : null })); } catch { return []; } };
+const getLocal = (key: string) => { try { return (JSON.parse(localStorage.getItem(key) ?? "[]") as DiscoveryProduct[]).map((product) => ({ ...product, ingredients: Array.isArray(product.ingredients) ? product.ingredients : [], allergens: Array.isArray(product.allergens) ? product.allergens : [], nutrition: product.nutrition && !Array.isArray(product.nutrition) ? product.nutrition : null, image_url: product.image_url?.startsWith("blob:") ? null : product.image_url })); } catch { return []; } };
 const saveLocal = (key: string, product: DiscoveryProduct) => localStorage.setItem(key, JSON.stringify([product, ...getLocal(key).filter((entry) => entry.barcode !== product.barcode)].slice(0, 30)));
 const productVisual = (product: DiscoveryProduct) => {
   const value = `${product.name} ${product.source_category ?? ""}`.toLowerCase();
@@ -17,6 +18,7 @@ const productVisual = (product: DiscoveryProduct) => {
   return "/assets/food/potato-chips.webp";
 };
 const productImage = (product: DiscoveryProduct) => {
+  if (product.image_url && /^https?:\/\//i.test(product.image_url)) return product.image_url;
   const barcode = product.barcode?.replace(/\D/g, "") ?? "";
   if (barcode.length < 8) return productVisual(product);
   const groups = barcode.length > 9 ? [barcode.slice(0, 3), barcode.slice(3, 6), barcode.slice(6, 9), barcode.slice(9)].filter(Boolean).join("/") : barcode;
@@ -40,6 +42,8 @@ function ScanPage() {
   const findingProduct = useRef(false);
   const [barcode, setBarcode] = useState("");
   const [preview, setPreview] = useState("");
+  const [selectedFile, setSelectedFile] = useState<File | null>(null);
+  const [analysing, setAnalysing] = useState(false);
   const [cameraActive, setCameraActive] = useState(false);
   const [message, setMessage] = useState("Use the camera, upload a barcode image, or enter a barcode manually.");
   const [nutrition, setNutrition] = useState<Record<string, { value: number; unit: string | null; raw: string; confidence: number }> | null>(null);
@@ -48,7 +52,36 @@ function ScanPage() {
   const [reviewSaved, setReviewSaved] = useState(false);
   const [reviewing, setReviewing] = useState(false);
   const uploadInFlight = useRef(false);
+  const uploadedFile = useRef<File | null>(null);
   const additiveCodes = Array.from(new Set(ingredients.flatMap((entry) => Array.from(entry.matchAll(/\b(?:E|INS)\s?\d{3,4}[a-z]?\b/gi), (match) => match[0].toUpperCase()))));
+
+  useEffect(() => {
+    const options = document.querySelector(".scan-options");
+    const uploadInput = options?.querySelector<HTMLInputElement>(".upload-tile input[type=file]");
+    if (!options || !uploadInput) return;
+    const actions = document.createElement("div");
+    actions.className = "upload-actions";
+    actions.hidden = true;
+    const status = document.createElement("span");
+    const retry = document.createElement("button");
+    retry.type = "button";
+    retry.textContent = "Retry";
+    retry.onclick = () => { if (uploadedFile.current && !uploadInFlight.current) upload(uploadedFile.current); };
+    const replace = document.createElement("button");
+    replace.type = "button";
+    replace.textContent = "Replace image";
+    replace.onclick = () => uploadInput.click();
+    actions.append(status, retry, replace);
+    options.prepend(actions);
+    const observer = new MutationObserver(() => {
+      const hasPreview = Boolean(options.querySelector(".scan-preview"));
+      actions.hidden = !hasPreview;
+      status.textContent = uploadInFlight.current ? "Analysing image…" : "Image selected";
+      retry.disabled = uploadInFlight.current;
+    });
+    observer.observe(options, { childList: true, subtree: true });
+    return () => { observer.disconnect(); actions.remove(); };
+  }, []);
 
   const stopCamera = () => {
     if (scanner.current !== null) window.clearInterval(scanner.current);
@@ -129,6 +162,9 @@ function ScanPage() {
   const upload = (file: File) => {
     if (uploadInFlight.current) return;
     uploadInFlight.current = true;
+    uploadedFile.current = file;
+    setSelectedFile(file);
+    setAnalysing(true);
     setPreview(URL.createObjectURL(file));
     setNutrition(null);
     setIngredients([]);
@@ -170,7 +206,7 @@ function ScanPage() {
           setMessage("OCR candidates saved to the review service. Confirm them against the package before relying on them.");
         }).catch((error: Error) => { labelReports.markPersistenceFailed(report.id); setMessage(`${error.message} Your extraction remains a local draft; it has not been saved to the review service.`); });
       }
-    }).finally(() => { uploadInFlight.current = false; });
+    }).finally(() => { uploadInFlight.current = false; setAnalysing(false); });
   };
 
   const confirmReview = async () => {
@@ -223,7 +259,7 @@ function LabelReportPage() {
   return <article className="product-page label-report"><span className="eyebrow">Saved label report</span><h1>OCR extraction review</h1><p className="product-subtitle">Saved {new Date(report.createdAt).toLocaleString()} · {report.state} · private to this browser</p>{report.barcode && <button className="save-product" onClick={() => navigate(`/products/${report.barcode}`)}>Find matched product</button>}<section className="catalogue-facts"><h2>Nutrition candidates</h2><p>{values.length ? "Extracted from the uploaded image. Check values against the package." : "No nutrition values were found in this image."}</p>{values.length > 0 && <div>{values.map(([key, value]) => <span key={key}><small>{key.replace(/_/g, " ")}</small><b>{value.value} {value.unit ?? ""}</b></span>)}</div>}</section><section className="catalogue-ingredients"><h2>Ingredient candidates</h2><p>{ingredients.length ? ingredients.join(" · ") : "No readable ingredient text was found. Try a closer image of the ingredient panel."}</p></section><p className="product-disclaimer">This is an OCR candidate report, not a verified product record or nutrition assessment.</p></article>;
 }
 
-function ComparePage() {
+function LegacyComparePage() {
   const [products, setProducts] = useState<DiscoveryProduct[]>([]);
   const [selected, setSelected] = useState<string[]>([]);
   const [query, setQuery] = useState("");
@@ -235,6 +271,7 @@ function ComparePage() {
   const observations = (product: DiscoveryProduct) => new Map((product.nutrition_observations ?? []).filter((item) => item.value !== null).map((item) => [item.nutrient_id, item]));
   const nutritionKeys = pair.length === 2 ? Object.keys(nutritionNames).filter((key) => observations(pair[0]).has(key) || observations(pair[1]).has(key)) : [];
   const nutritionValue = (product: DiscoveryProduct, key: string) => { const value = observations(product).get(key); return value ? `${value.value} ${value.unit ?? ""} (${value.basis.replace("per_", "per ")})` : "Not supplied"; };
+  const compatibleBasis = (key: string) => { const first = observations(pair[0]).get(key); const second = observations(pair[1]).get(key); return !first || !second || first.basis === second.basis; };
   const addToCompare = (product: DiscoveryProduct) => {
     if (!product.barcode) return;
     setProducts((current) => current.some((item) => item.barcode === product.barcode) ? current : [...current, product]);
@@ -250,6 +287,34 @@ function ComparePage() {
   return <section className="collection-page"><span className="eyebrow">Compare products</span><h1>Compare catalogue records</h1><p>Select up to two products. Fields are not label reviewed.</p><form className="compare-search" onSubmit={(event) => { event.preventDefault(); search(); }}><input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search by product, brand or ingredient" /><button>Search</button></form>{searchMessage && <p className="compare-search-message">{searchMessage}</p>}{matches.length > 0 && <div className="compare-matches">{matches.map((item) => <button type="button" key={item.barcode} onClick={() => addToCompare(item)}><span><b>{item.name}</b><small>{[item.brand, item.source_category].filter(Boolean).join(" · ")}</small></span><em>Add</em></button>)}</div>}{products.length ? <>{products.map((item) => <label className="compare-choice" key={item.barcode}><input type="checkbox" checked={selected.includes(item.barcode ?? "")} onChange={() => setSelected((all) => all.includes(item.barcode ?? "") ? all.filter((x) => x !== item.barcode) : all.length < 2 ? [...all, item.barcode ?? ""] : all)} />{item.name}</label>)}{pair.length === 2 && <div className="compare-table"><div><b>Field</b><b>{pair[0].name}</b><b>{pair[1].name}</b></div><div><span>Brand</span><span>{pair[0].brand ?? "Not supplied"}</span><span>{pair[1].brand ?? "Not supplied"}</span></div><div><span>Category</span><span>{pair[0].source_category ?? "Not supplied"}</span><span>{pair[1].source_category ?? "Not supplied"}</span></div>{nutritionKeys.map((key) => <div key={key}><span>{nutritionNames[key] ?? key} <small>per 100 g</small></span><span>{nutritionValue(pair[0], key)}</span><span>{nutritionValue(pair[1], key)}</span></div>)}</div>}</> : <div className="empty-state">Search for two products above, or scan a product to begin.</div>}</section>;
 }
 type Insight = { id: string; topic: "Labels" | "Nutrition" | "Ingredients"; title: string; summary: string; source: string; sourceLabel: string; updated: string; image: string };
+
+function ComparePage() {
+  const [products, setProducts] = useState<DiscoveryProduct[]>([]);
+  const [selected, setSelected] = useState<string[]>([]);
+  const [query, setQuery] = useState("");
+  const [matches, setMatches] = useState<DiscoveryProduct[]>([]);
+  const [message, setMessage] = useState("");
+  const names: Record<string, string> = { energy: "Energy", protein: "Protein", carbohydrates: "Total carbohydrates", sugars: "Total sugars", added_sugars: "Added sugars", fat: "Total fat", saturated_fat: "Saturated fat", trans_fat: "Trans fat", fiber: "Dietary fibre", sodium: "Sodium", salt: "Salt" };
+  useEffect(() => setProducts([...getLocal(HISTORY), ...getLocal(SAVED)].filter((item, index, all) => item.barcode && all.findIndex((other) => other.barcode === item.barcode) === index)), []);
+  const pair = products.filter((item) => selected.includes(item.barcode ?? ""));
+  const observations = (product: DiscoveryProduct) => new Map((product.nutrition_observations ?? []).filter((item) => item.value !== null).map((item) => [item.nutrient_id, item]));
+  const keys = pair.length === 2 ? Object.keys(names).filter((key) => observations(pair[0]).has(key) || observations(pair[1]).has(key)) : [];
+  const select = (product: DiscoveryProduct) => {
+    if (!product.barcode) return;
+    if (selected.includes(product.barcode)) return setMessage("That product is already selected.");
+    if (selected.length === 2) return setMessage("Remove one selected product before adding another.");
+    setProducts((current) => current.some((item) => item.barcode === product.barcode) ? current : [...current, product]);
+    setSelected((current) => [...current, product.barcode!]);
+    setMessage("");
+  };
+  const search = () => {
+    if (query.trim().length < 2) return setMessage("Enter at least two characters.");
+    setMessage("Searching the India-first catalogue…");
+    void api.searchProducts(query.trim()).then(({ results }) => { setMatches(results); setMessage(results.length ? "Choose a product to compare." : "No catalogue records found."); }).catch(() => setMessage("Product search is unavailable right now."));
+  };
+  const value = (product: DiscoveryProduct, key: string) => { const item = observations(product).get(key); return item ? `${item.value} ${item.unit ?? ""} (${item.basis.replace("per_", "per ")})` : "Not supplied"; };
+  return <section className="collection-page"><span className="eyebrow">Compare products</span><h1>Compare catalogue records</h1><p>Select up to two products. Nutrition is only directly comparable when the basis matches.</p><form className="compare-search" onSubmit={(event) => { event.preventDefault(); search(); }}><input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search by product, brand or ingredient" /><button>Search</button></form>{message && <p className="compare-search-message">{message}</p>}{matches.length > 0 && <div className="compare-matches">{matches.map((item) => <button type="button" key={item.barcode} disabled={selected.includes(item.barcode ?? "")} onClick={() => select(item)}><span><b>{item.name}</b><small>{[item.brand, item.source_category].filter(Boolean).join(" · ")}</small></span><em>{selected.includes(item.barcode ?? "") ? "Added" : "Add"}</em></button>)}</div>}{products.length > 0 && <div className="compare-selected">{products.map((item) => <article key={item.barcode}><img src={productImage(item)} onError={(event) => { event.currentTarget.onerror = null; event.currentTarget.src = productVisual(item); }} alt="" /><div><b>{item.name}</b><small>{[item.brand, item.source_category].filter(Boolean).join(" · ") || "Catalogue record"}</small></div><button type="button" onClick={() => selected.includes(item.barcode ?? "") ? setSelected((current) => current.filter((barcode) => barcode !== item.barcode)) : select(item)}>{selected.includes(item.barcode ?? "") ? "Remove" : "Select"}</button></article>)}</div>}{pair.length === 2 && <div className="compare-table"><div><b>Field</b><b>{pair[0].name}</b><b>{pair[1].name}</b></div><div><span>Ingredients</span><span>{pair[0].ingredients.length ? pair[0].ingredients.join(" · ") : "Not supplied"}</span><span>{pair[1].ingredients.length ? pair[1].ingredients.join(" · ") : "Not supplied"}</span></div><div><span>Allergens</span><span>{pair[0].allergens?.length ? pair[0].allergens.join(", ") : "Not supplied"}</span><span>{pair[1].allergens?.length ? pair[1].allergens.join(", ") : "Not supplied"}</span></div>{keys.map((key) => { const first = observations(pair[0]).get(key); const second = observations(pair[1]).get(key); const compatible = !first || !second || first.basis === second.basis; return <div key={key}><span>{names[key]} {!compatible && <small>Different bases — do not compare directly</small>}</span><span>{value(pair[0], key)}</span><span>{value(pair[1], key)}</span></div>; })}</div>}</section>;
+}
 const INSIGHTS: Insight[] = [
   { id: "ingredient-order", topic: "Labels", title: "Why ingredient order matters", summary: "For most packaged foods, ingredients are listed in descending order by weight or volume at the time of manufacture. Read the first few items first, then check the full list.", source: "https://fssai.gov.in/docs/food-law/regulations/Comp_Labelling_Display_Version_IX_04_12_2026.pdf", sourceLabel: "FSSAI Labelling and Display Regulations", updated: "2026-12-04", image: "/assets/insights/ingredients.webp" },
   { id: "nutrition-basis", topic: "Labels", title: "Check the nutrition basis before comparing", summary: "A nutrition panel can be declared per 100 g, per 100 ml, per single-consumption pack, and may also show a serving. Compare like with like.", source: "https://fssai.gov.in/docs/food-law/regulations/Comp_Labelling_Display_Version_IX_04_12_2026.pdf", sourceLabel: "FSSAI Labelling and Display Regulations", updated: "2026-12-04", image: "/assets/insights/nutrition-label.webp" },

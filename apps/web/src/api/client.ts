@@ -7,6 +7,8 @@ export type DiscoveryProduct = {
   review_state: "not_evaluated";
   catalogue_tier: "bundled_india" | "live_fallback";
   ingredients: string[];
+  allergens?: string[];
+  image_url?: string | null;
   nutrition: Record<string, number> | null;
   nutrition_observations?: { nutrient_id: string; value: string | null; unit: string | null; basis: "per_100g" | "per_100ml" | "per_serving" | "per_package" | "unknown"; original_field: string | null }[];
   source: { kind: "catalogue_provider"; provider: "open_food_facts"; provider_product_id: string; locator: string; title: string; retrieved_at: string };
