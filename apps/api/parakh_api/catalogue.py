@@ -143,11 +143,7 @@ class OpenFoodFactsProvider:
             retrieved_at=retrieved_at,
             ingredients=tuple(filter(None, (self._text(raw.get("ingredients_text")),))),
             nutrition=normalize_nutrition(raw.get("nutriments"), provider="open_food_facts", retrieved_at=retrieved_at),
-            allergens=tuple(
-                tag.removeprefix("en:").replace("-", " ")
-                for tag in raw.get("allergens_hierarchy", [])
-                if isinstance(tag, str) and tag.strip()
-            ),
+            allergens=self._allergens(raw),
             image_url=self._image_url(raw),
         )
 
@@ -167,6 +163,16 @@ class OpenFoodFactsProvider:
             if parsed and parsed.scheme in {"http", "https"} and parsed.netloc:
                 return url
         return None
+
+    @staticmethod
+    def _allergens(raw: dict[str, Any]) -> tuple[str, ...]:
+        declared = raw.get("allergens_hierarchy") or raw.get("allergens_tags")
+        if isinstance(declared, list):
+            values = [tag.removeprefix("en:").replace("-", " ").strip() for tag in declared if isinstance(tag, str)]
+        else:
+            text = raw.get("allergens")
+            values = [item.strip() for item in text.split(",")] if isinstance(text, str) else []
+        return tuple(dict.fromkeys(value for value in values if value))
 
     @staticmethod
     def _text(value: object) -> str | None:

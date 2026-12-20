@@ -16,7 +16,7 @@ from parakh_api.barcodes import BarcodeValidationError, normalize_barcode
 from parakh_api.catalogue import CatalogueUnavailableError, DiscoveryProduct, IndiaFirstCatalogueProvider, OpenFoodFactsProvider
 from parakh_api.nutrition import MeasurementBasis, normalize_nutrition
 from parakh_api.image_security import ImageValidationError, validate_image
-from audit_india_catalogue import valid_gtin
+from audit_india_catalogue import classify_barcode, nutrition_review_status, valid_gtin
 
 
 class StaticProvider:
@@ -57,6 +57,15 @@ class PhaseATests(unittest.TestCase):
         self.assertTrue(valid_gtin("00012345678905"))
         self.assertFalse(valid_gtin("8901058017688"))
         self.assertFalse(valid_gtin("not-a-barcode"))
+
+    def test_audit_classifies_barcode_and_nutrition_review_states_without_correction(self):
+        self.assertEqual(classify_barcode("01234565"), "valid_gtin_8")
+        self.assertEqual(classify_barcode("123"), "invalid_length")
+        self.assertEqual(classify_barcode("internal-1"), "non_gtin_internal_identifier")
+        self.assertEqual(nutrition_review_status("salt100g", None), "missing")
+        self.assertEqual(nutrition_review_status("salt100g", "unknown"), "structurally_invalid")
+        self.assertEqual(nutrition_review_status("salt100g", 355942.5), "suspected_anomaly")
+        self.assertEqual(nutrition_review_status("proteins100g", 75), "valid")
 
     def test_catalogue_merges_bundled_matches_before_remote_fallback(self):
         now = datetime.now(UTC)
@@ -124,6 +133,11 @@ class PhaseATests(unittest.TestCase):
         provider = OpenFoodFactsProvider()
         self.assertEqual(provider._image_url({"selected_images": {"front": {"display": "https://images.example/front.jpg"}}}), "https://images.example/front.jpg")
         self.assertIsNone(provider._image_url({"image_front_url": "javascript:alert(1)", "selected_images": {"front": {"small": "blob:bad"}}}))
+
+    def test_provider_preserves_allergen_tag_or_text_metadata(self):
+        provider = OpenFoodFactsProvider()
+        self.assertEqual(provider._allergens({"allergens_tags": ["en:milk", "en:tree-nuts"]}), ("milk", "tree nuts"))
+        self.assertEqual(provider._allergens({"allergens": "Milk, Soy"}), ("Milk", "Soy"))
 
     def test_catalogue_keeps_local_results_when_remote_fails(self):
         now = datetime.now(UTC)
