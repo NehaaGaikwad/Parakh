@@ -18,20 +18,52 @@ export type NutritionExtraction = { state: "extracted"; analysis_kind: "extracti
 export type IngredientExtraction = { state: "extracted"; analysis_kind: "extraction_candidate"; engine: string; text: string; tokens: string[]; warnings: string[] };
 export type PersistedCandidate = { id: string; field_name: string; state: "extracted" | "reviewed" | "corrected"; value: unknown; confidence: number | null };
 export type PersistedExtraction = { id: string; status: "succeeded" | "empty" | "failed"; engine: string; mode: string; result: unknown; candidates: PersistedCandidate[] };
-export type ExtractionInput = { source: { kind: "label_image"; locator: string }; engine: string; mode: string; status: "succeeded" | "empty" | "failed"; result: unknown; candidates: { field_name: string; value: unknown; confidence?: number }[] };
+export type ExtractionInput = { source: { kind: "label_image"; locator: string }; scan_id?: string; engine: string; mode: string; status: "succeeded" | "empty" | "failed"; result: unknown; candidates: { field_name: string; value: unknown; confidence?: number }[] };
 
-type ApiFailure = { error?: { message?: string } };
+export type ScanImage = { id: string; kind: string; panel: string | null; status: "active" | "deleted"; content_type: string; size_bytes: number; width: number | null; height: number | null; created_at: string | null; retention_expires_at: string | null; deleted_at: string | null; deletion_reason: string | null; deduplicated?: boolean };
+export type ScanSummary = { id: string; barcode: string | null; product_id: string | null; created_at: string | null; image_count: number; extraction_runs: { id: string; status: string; engine: string; mode: string; created_at: string | null }[]; images?: ScanImage[] };
+export type ProductMark = { kind: "saved" | "history"; barcode: string; snapshot: unknown; updated_at: string | null };
+export type DeletionStatus = { id: string; status: "pending" | "in_progress" | "completed" | "failed"; requested_at: string; completed_at: string | null; backup_purge_due_at: string | null; note: string };
+export type RetentionPolicy = { status: string; original_images_days: number; derived_images_days: number; temporary_files_hours: number; abandoned_scans_hours: number; audit_events_days: number; ocr_text_and_corrections: string; account_deletion_backup_expiry_days: number };
+
+export type AuthUser = { id: string; email: string; role: "user" | "reviewer" | "admin" };
+export type AuthSession = { user: AuthUser; csrf_token: string };
+
+type ApiFailure = { error?: { message?: string; code?: string } };
+
+/** Carries the HTTP status and stable error code so callers can react (e.g. 401 -> sign in). */
+export class ApiRequestError extends Error {
+  readonly status: number;
+  readonly code: string | null;
+  constructor(message: string, status: number, code: string | null = null) { super(message); this.name = "ApiRequestError"; this.status = status; this.code = code; }
+}
+
+const SAFE_METHODS = new Set(["GET", "HEAD", "OPTIONS"]);
 
 export class ApiClient {
   private readonly baseUrl: string;
-  constructor(baseUrl = (import.meta as ImportMeta & { env?: Record<string, string> }).env?.VITE_API_URL ?? "http://127.0.0.1:8000") { this.baseUrl = baseUrl; }
+  // Held in memory only. The session itself lives in an HttpOnly cookie that scripts cannot read.
+  private csrfToken: string | null = null;
+  // Use localhost (not 127.0.0.1) so the web app and API share a site and the session cookie is sent.
+  constructor(baseUrl = (import.meta as ImportMeta & { env?: Record<string, string> }).env?.VITE_API_URL ?? "http://localhost:8000") { this.baseUrl = baseUrl; }
+  setCsrfToken(token: string | null): void { this.csrfToken = token; }
+  /** Credentialed request: always sends the session cookie, and the CSRF token on mutating methods. */
+  private privateInit(init: RequestInit = {}): RequestInit {
+    const headers: Record<string, string> = { ...((init.headers as Record<string, string> | undefined) ?? {}) };
+    if (!SAFE_METHODS.has((init.method ?? "GET").toUpperCase()) && this.csrfToken) headers["X-CSRF-Token"] = this.csrfToken;
+    return { ...init, headers, credentials: "include" };
+  }
+  private async failure(response: Response, fallback: string): Promise<ApiRequestError> {
+    const body = await response.json().catch(() => ({})) as ApiFailure;
+    return new ApiRequestError(body.error?.message ?? fallback, response.status, body.error?.code ?? null);
+  }
   private async upload(path: string, image: File): Promise<Response> {
     const body = new FormData();
     body.append("image", image);
     const controller = new AbortController();
     const timeout = window.setTimeout(() => controller.abort(), 55_000);
     try {
-      return await fetch(`${this.baseUrl}${path}`, { method: "POST", body, headers: { Accept: "application/json" }, signal: controller.signal });
+      return await fetch(`${this.baseUrl}${path}`, { ...this.privateInit({ method: "POST", headers: { Accept: "application/json" } }), body, signal: controller.signal });
     } catch (error) {
       if (error instanceof DOMException && error.name === "AbortError") throw new Error("Label reading took too long. Try a close, sharp photo of the ingredients or nutrition panel.");
       throw error;
@@ -40,9 +72,59 @@ export class ApiClient {
     }
   }
   private async json<T>(path: string, init?: RequestInit): Promise<T> {
-    const response = await fetch(`${this.baseUrl}${path}`, { ...init, headers: { Accept: "application/json", "Content-Type": "application/json", ...(init?.headers ?? {}) } });
-    if (!response.ok) { const body = await response.json().catch(() => ({})) as ApiFailure; throw new Error(body.error?.message ?? "The persisted label review request failed."); }
+    const response = await fetch(`${this.baseUrl}${path}`, this.privateInit({ ...init, headers: { Accept: "application/json", "Content-Type": "application/json", ...((init?.headers as Record<string, string> | undefined) ?? {}) } }));
+    if (!response.ok) throw await this.failure(response, "The request failed.");
+    if (response.status === 204) return undefined as T;
     return response.json() as Promise<T>;
+  }
+  private async startSession(path: string, credentials: { email: string; password: string }): Promise<AuthUser> {
+    const session = await this.json<AuthSession>(path, { method: "POST", body: JSON.stringify(credentials) });
+    this.csrfToken = session.csrf_token;
+    return session.user;
+  }
+  register(email: string, password: string): Promise<AuthUser> { return this.startSession("/auth/register", { email, password }); }
+  login(email: string, password: string): Promise<AuthUser> { return this.startSession("/auth/login", { email, password }); }
+  /** Restores the session after a page reload; resolves null when signed out. */
+  async currentUser(): Promise<AuthUser | null> {
+    try {
+      const session = await this.json<AuthSession>("/auth/me");
+      this.csrfToken = session.csrf_token;
+      return session.user;
+    } catch (error) {
+      if (error instanceof ApiRequestError && error.status === 401) { this.csrfToken = null; return null; }
+      throw error;
+    }
+  }
+  async logout(): Promise<void> { try { await this.json<void>("/auth/logout", { method: "POST" }); } finally { this.csrfToken = null; } }
+  changePassword(currentPassword: string, newPassword: string): Promise<void> { return this.json<void>("/auth/password", { method: "POST", body: JSON.stringify({ current_password: currentPassword, new_password: newPassword }) }); }
+  // --- scans, private images, saved/history, privacy (all require a session) ---
+  createScan(barcode: string | null): Promise<ScanSummary> { return this.json<ScanSummary>("/scans", { method: "POST", body: JSON.stringify({ barcode: barcode || null }) }); }
+  listScans(limit = 25, offset = 0): Promise<{ total: number; scans: ScanSummary[] }> { return this.json(`/scans?limit=${limit}&offset=${offset}`); }
+  getScan(scanId: string): Promise<ScanSummary> { return this.json<ScanSummary>(`/scans/${encodeURIComponent(scanId)}`); }
+  deleteScan(scanId: string): Promise<void> { return this.json<void>(`/scans/${encodeURIComponent(scanId)}`, { method: "DELETE" }); }
+  deleteScanImage(scanId: string, imageId: string): Promise<void> { return this.json<void>(`/scans/${encodeURIComponent(scanId)}/images/${encodeURIComponent(imageId)}`, { method: "DELETE" }); }
+  async uploadScanImage(scanId: string, image: File, panel = "other"): Promise<ScanImage> {
+    const body = new FormData(); body.append("image", image); body.append("panel", panel);
+    const response = await fetch(`${this.baseUrl}/scans/${encodeURIComponent(scanId)}/images`, this.privateInit({ method: "POST", headers: { Accept: "application/json" }, body }));
+    if (!response.ok) throw await this.failure(response, "The image could not be stored.");
+    return response.json() as Promise<ScanImage>;
+  }
+  /** Fetch a stored image with the session cookie and return it as a blob. Caller revokes the object URL. */
+  async scanImageBlob(scanId: string, imageId: string): Promise<Blob> {
+    const response = await fetch(`${this.baseUrl}/scans/${encodeURIComponent(scanId)}/images/${encodeURIComponent(imageId)}/content`, this.privateInit({ headers: { Accept: "image/*" } }));
+    if (!response.ok) throw await this.failure(response, "The image is not available.");
+    return response.blob();
+  }
+  async listProducts(kind: "saved" | "history"): Promise<ProductMark[]> { return (await this.json<{ items: ProductMark[] }>(`/me/products?kind=${kind}&limit=200`)).items; }
+  putProduct(kind: "saved" | "history", barcode: string, snapshot: unknown): Promise<ProductMark> { return this.json<ProductMark>(`/me/products/${kind}/${encodeURIComponent(barcode)}`, { method: "PUT", body: JSON.stringify({ snapshot }) }); }
+  removeProduct(kind: "saved" | "history", barcode: string): Promise<void> { return this.json<void>(`/me/products/${kind}/${encodeURIComponent(barcode)}`, { method: "DELETE" }); }
+  importProducts(kind: "saved" | "history", items: unknown[]): Promise<{ imported: number }> { return this.json("/me/products/import", { method: "POST", body: JSON.stringify({ kind, items }) }); }
+  retentionPolicy(): Promise<RetentionPolicy> { return this.json<RetentionPolicy>("/privacy/retention"); }
+  /** Irreversible. The server re-checks the password; on success the session is already revoked. */
+  async deleteAccount(password: string): Promise<DeletionStatus> {
+    const status = await this.json<DeletionStatus>("/me", { method: "DELETE", body: JSON.stringify({ password }) });
+    this.csrfToken = null;
+    return status;
   }
   async health(): Promise<ApiHealth> {
     const response = await fetch(`${this.baseUrl}/health`, { headers: { Accept: "application/json" } });
@@ -67,12 +149,12 @@ export class ApiClient {
   }
   async extractNutrition(image: File): Promise<NutritionExtraction> {
     const response = await this.upload("/extractions/nutrition", image);
-    if (!response.ok) { const data = await response.json().catch(() => ({})) as ApiFailure; throw new Error(data.error?.message ?? "Nutrition extraction could not read this image."); }
+    if (!response.ok) throw await this.failure(response, "Nutrition extraction could not read this image.");
     return response.json() as Promise<NutritionExtraction>;
   }
   async extractIngredients(image: File): Promise<IngredientExtraction> {
     const response = await this.upload("/extractions/ingredients", image);
-    if (!response.ok) { const data = await response.json().catch(() => ({})) as ApiFailure; throw new Error(data.error?.message ?? "Ingredient extraction could not read this image."); }
+    if (!response.ok) throw await this.failure(response, "Ingredient extraction could not read this image.");
     return response.json() as Promise<IngredientExtraction>;
   }
   async createExtraction(input: ExtractionInput): Promise<PersistedExtraction> { return this.json<PersistedExtraction>("/extraction-runs", { method: "POST", body: JSON.stringify(input) }); }

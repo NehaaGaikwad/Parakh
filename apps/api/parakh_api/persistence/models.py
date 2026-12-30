@@ -10,7 +10,7 @@ from __future__ import annotations
 from datetime import datetime
 from uuid import UUID, uuid4
 
-from sqlalchemy import CheckConstraint, DateTime, ForeignKey, JSON, String, Text, UniqueConstraint, Uuid
+from sqlalchemy import Boolean, CheckConstraint, DateTime, ForeignKey, Index, Integer, JSON, String, Text, UniqueConstraint, Uuid, true
 from sqlalchemy.dialects.postgresql import JSONB
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
 from sqlalchemy.sql import func
@@ -46,8 +46,68 @@ SOURCE_KINDS = (
 )
 
 
+OBJECT_KINDS = ("original", "derived", "temp")
+OBJECT_STATUSES = ("active", "deleted")
+IMAGE_PANELS = ("nutrition", "ingredients", "allergens", "front", "other")
+MARK_KINDS = ("saved", "history")
+DELETION_STATUSES = ("pending", "in_progress", "completed", "failed")
+USER_ROLES = ("user", "reviewer", "admin")
+PRIVILEGED_ROLES = ("reviewer", "admin")
+
+
 class Base(DeclarativeBase):
     pass
+
+
+class UserModel(Base):
+    __tablename__ = "users"
+    __table_args__ = (
+        CheckConstraint("role IN ('user', 'reviewer', 'admin')", name="ck_users_role"),
+        CheckConstraint("email = lower(email) AND length(trim(email)) > 3", name="ck_users_email_normalised"),
+        CheckConstraint("failed_login_count >= 0", name="ck_users_failed_logins"),
+    )
+
+    id: Mapped[UUID] = mapped_column(Uuid, primary_key=True, default=uuid4)
+    email: Mapped[str] = mapped_column(String(254), nullable=False, unique=True)
+    password_hash: Mapped[str] = mapped_column(String(255), nullable=False)
+    role: Mapped[str] = mapped_column(String(16), nullable=False, default="user", server_default="user")
+    is_active: Mapped[bool] = mapped_column(Boolean, nullable=False, default=True, server_default=true())
+    failed_login_count: Mapped[int] = mapped_column(Integer, nullable=False, default=0, server_default="0")
+    locked_until: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False, server_default=func.now())
+    password_changed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    last_login_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+
+
+class AuthSessionModel(Base):
+    """Server-side session. Only the SHA-256 of the cookie token is stored."""
+
+    __tablename__ = "auth_sessions"
+
+    id: Mapped[UUID] = mapped_column(Uuid, primary_key=True, default=uuid4)
+    user_id: Mapped[UUID] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), nullable=False, index=True)
+    token_hash: Mapped[str] = mapped_column(String(64), nullable=False, unique=True)
+    csrf_token: Mapped[str] = mapped_column(String(64), nullable=False)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
+    last_seen_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
+    expires_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
+    revoked_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    user_agent: Mapped[str | None] = mapped_column(String(300))
+
+
+class AuditEventModel(Base):
+    """Append-only record of security-relevant and privileged actions. Never stores secrets."""
+
+    __tablename__ = "audit_events"
+    __table_args__ = (Index("ix_audit_events_type_created", "event_type", "created_at"),)
+
+    id: Mapped[UUID] = mapped_column(Uuid, primary_key=True, default=uuid4)
+    actor_user_id: Mapped[UUID | None] = mapped_column(ForeignKey("users.id", ondelete="SET NULL"), index=True)
+    event_type: Mapped[str] = mapped_column(String(64), nullable=False)
+    target_type: Mapped[str | None] = mapped_column(String(64))
+    target_id: Mapped[str | None] = mapped_column(String(64))
+    detail: Mapped[object | None] = mapped_column(JSON_VALUE)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False, server_default=func.now())
 
 
 class ProductModel(Base):
@@ -101,6 +161,99 @@ class SourceReferenceModel(Base):
     title: Mapped[str | None] = mapped_column(String(500))
     retrieved_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
     published_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    # Set for private, user-supplied sources (label images, corrections); NULL for shared reference sources.
+    owner_user_id: Mapped[UUID | None] = mapped_column(ForeignKey("users.id", ondelete="RESTRICT"), index=True)
+
+
+class ScanModel(Base):
+    """A user's label-scan session: one or more label images, plus the extraction runs made from them."""
+
+    __tablename__ = "scans"
+
+    id: Mapped[UUID] = mapped_column(Uuid, primary_key=True, default=uuid4)
+    owner_user_id: Mapped[UUID] = mapped_column(ForeignKey("users.id", ondelete="RESTRICT"), nullable=False, index=True)
+    barcode: Mapped[str | None] = mapped_column(String(64))
+    product_id: Mapped[UUID | None] = mapped_column(ForeignKey("products.id", ondelete="RESTRICT"), index=True)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False, server_default=func.now())
+
+
+class StoredObjectModel(Base):
+    """Metadata for a file in private object storage. The bytes live in the store; only the key lives here.
+
+    Rows are tombstoned (status='deleted', key kept for audit but file removed) when an image is deleted
+    for retention or by request, so scan provenance survives while the pixels do not.
+    """
+
+    __tablename__ = "stored_objects"
+    __table_args__ = (
+        CheckConstraint("kind IN ('original', 'derived', 'temp')", name="ck_stored_objects_kind"),
+        CheckConstraint("status IN ('active', 'deleted')", name="ck_stored_objects_status"),
+        CheckConstraint("panel IS NULL OR panel IN ('nutrition', 'ingredients', 'allergens', 'front', 'other')", name="ck_stored_objects_panel"),
+        CheckConstraint("size_bytes >= 0", name="ck_stored_objects_size"),
+        CheckConstraint("status != 'deleted' OR deleted_at IS NOT NULL", name="ck_stored_objects_deleted_at"),
+        Index("ix_stored_objects_status_created", "status", "created_at"),
+    )
+
+    id: Mapped[UUID] = mapped_column(Uuid, primary_key=True, default=uuid4)
+    owner_user_id: Mapped[UUID] = mapped_column(ForeignKey("users.id", ondelete="RESTRICT"), nullable=False, index=True)
+    scan_id: Mapped[UUID | None] = mapped_column(ForeignKey("scans.id", ondelete="RESTRICT"), index=True)
+    parent_object_id: Mapped[UUID | None] = mapped_column(ForeignKey("stored_objects.id", ondelete="RESTRICT"), index=True)
+    kind: Mapped[str] = mapped_column(String(16), nullable=False)
+    panel: Mapped[str | None] = mapped_column(String(24))
+    storage_key: Mapped[str] = mapped_column(String(64), nullable=False, unique=True)
+    content_type: Mapped[str] = mapped_column(String(64), nullable=False)
+    size_bytes: Mapped[int] = mapped_column(Integer, nullable=False)
+    sha256: Mapped[str] = mapped_column(String(64), nullable=False)
+    width: Mapped[int | None] = mapped_column(Integer)
+    height: Mapped[int | None] = mapped_column(Integer)
+    # Processing history: what the upload went through before storage (no user text, no secrets).
+    processing: Mapped[object | None] = mapped_column(JSON_VALUE)
+    status: Mapped[str] = mapped_column(String(16), nullable=False, default="active", server_default="active")
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False, server_default=func.now())
+    deleted_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    deletion_reason: Mapped[str | None] = mapped_column(String(32))
+
+
+class UserProductMarkModel(Base):
+    """Server-side replacement for the browser's saved-products and scan-history lists."""
+
+    __tablename__ = "user_product_marks"
+    __table_args__ = (
+        UniqueConstraint("user_id", "kind", "barcode", name="uq_user_product_marks_identity"),
+        CheckConstraint("kind IN ('saved', 'history')", name="ck_user_product_marks_kind"),
+        CheckConstraint("length(trim(barcode)) > 0", name="ck_user_product_marks_barcode"),
+    )
+
+    id: Mapped[UUID] = mapped_column(Uuid, primary_key=True, default=uuid4)
+    user_id: Mapped[UUID] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), nullable=False, index=True)
+    kind: Mapped[str] = mapped_column(String(16), nullable=False)
+    barcode: Mapped[str] = mapped_column(String(64), nullable=False)
+    # What the user saw, with the provider's own provenance; catalogue data stays unverified.
+    snapshot: Mapped[object | None] = mapped_column(JSON_VALUE)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False, server_default=func.now())
+    updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False, server_default=func.now(), onupdate=func.now())
+
+
+class AccountDeletionModel(Base):
+    """Progress record for an account-deletion request.
+
+    `user_id` is deliberately NOT a foreign key and is cleared on completion, so a finished record
+    cannot be linked back to a person. The random `id` is the only handle the requester keeps.
+    """
+
+    __tablename__ = "account_deletions"
+    __table_args__ = (CheckConstraint("status IN ('pending', 'in_progress', 'completed', 'failed')", name="ck_account_deletions_status"),)
+
+    id: Mapped[UUID] = mapped_column(Uuid, primary_key=True, default=uuid4)
+    user_id: Mapped[UUID | None] = mapped_column(Uuid, index=True)
+    status: Mapped[str] = mapped_column(String(16), nullable=False, default="pending", server_default="pending")
+    attempts: Mapped[int] = mapped_column(Integer, nullable=False, default=0, server_default="0")
+    steps: Mapped[object | None] = mapped_column(JSON_VALUE)
+    last_error: Mapped[str | None] = mapped_column(String(300))
+    requested_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
+    updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
+    completed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    backup_purge_due_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
 
 
 class ProductSourceModel(Base):
@@ -140,6 +293,9 @@ class ExtractionRunModel(Base):
     result_json: Mapped[object | None] = mapped_column(JSON_VALUE)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False, server_default=func.now())
     completed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    # NULL only for rows created before authentication existed; those are visible to reviewers/admins only.
+    owner_user_id: Mapped[UUID | None] = mapped_column(ForeignKey("users.id", ondelete="RESTRICT"), index=True)
+    scan_id: Mapped[UUID | None] = mapped_column(ForeignKey("scans.id", ondelete="RESTRICT"), index=True)
 
 
 class FieldRecordModel(Base):
@@ -188,6 +344,7 @@ class FieldRecordModel(Base):
     confidence: Mapped[float | None] = mapped_column()
     reviewer_id: Mapped[str | None] = mapped_column(String(256))
     replaces_field_id: Mapped[UUID | None] = mapped_column(ForeignKey("field_records.id", ondelete="RESTRICT"))
+    reviewer_user_id: Mapped[UUID | None] = mapped_column(ForeignKey("users.id", ondelete="RESTRICT"))
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False, server_default=func.now())
 
 
@@ -202,6 +359,9 @@ class ReviewEventModel(Base):
     resulting_field_id: Mapped[UUID] = mapped_column(ForeignKey("field_records.id", ondelete="RESTRICT"), nullable=False, index=True)
     reviewer_id: Mapped[str] = mapped_column(String(256), nullable=False)
     event_type: Mapped[str] = mapped_column(String(32), nullable=False)
+    reviewer_user_id: Mapped[UUID | None] = mapped_column(ForeignKey("users.id", ondelete="RESTRICT"), index=True)
+    # Role held when the review was made, so a later promotion cannot retroactively upgrade old reviews.
+    reviewer_role: Mapped[str | None] = mapped_column(String(16))
     original_value_json: Mapped[object | None] = mapped_column(JSON_VALUE)
     corrected_value_json: Mapped[object | None] = mapped_column(JSON_VALUE)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False, server_default=func.now())

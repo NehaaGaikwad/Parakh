@@ -18,11 +18,11 @@ jobs:
           node-version: "22"
           cache: npm
       - name: Install Python dependencies
-        run: pip install .
+        run: pip install ".[dev]"
       - name: Install JavaScript dependencies
         run: npm ci
       - name: Backend tests
-        run: npm test
+        run: python -m pytest -q
       - name: Frontend tests and type-check
         run: npm run check && npm run test --workspace @parakh/web
       - name: Production build

@@ -58,3 +58,29 @@ The local PostgreSQL 17 service uses port `5432`. The API connects through the d
 `data/seeds/development-catalogue.json` contains only an explicitly fictional development record. It proves the import shape without presenting community, manufacturer, or label-derived data as true. The source-aware provider adapter preserves source payloads, retrieval timestamps, conflicts, and freshness.
 
 Raw downloads, user uploads, production exports, and licensed datasets remain untracked under the paths in `.gitignore`.
+
+## Authentication tables (migration `20261230_0006`)
+
+| Table | Purpose |
+| --- | --- |
+| `users` | Email (lowercased, unique), argon2id `password_hash`, `role` (`user`/`reviewer`/`admin`, check-constrained), `is_active`, failed-login count and lock time. |
+| `auth_sessions` | One row per sign-in: SHA-256 `token_hash` (unique, the raw token is never stored), per-session `csrf_token`, creation, last-seen, absolute expiry, revocation time. Cascade-deleted with the user. |
+| `audit_events` | Append-only security and privileged-access log; `actor_user_id` is set to `NULL` if the user is removed. No secrets or IP addresses. |
+
+Ownership columns added: `extraction_runs.owner_user_id`, `source_references.owner_user_id`, `field_records.reviewer_user_id`, `review_events.reviewer_user_id` and `review_events.reviewer_role`. All are nullable so existing rows migrate untouched; `NULL` owner means "created before accounts existed" and is visible to reviewers/admins only. Foreign keys use `RESTRICT`: deleting an account will be handled by the retention and deletion work in Phase 2, not by cascade.
+
+Migration `20261230_0005` added two foreign-key indexes that the ORM already declared. Both migrations were verified on PostgreSQL 17: upgrade, downgrade and upgrade again on an empty schema, upgrade over pre-existing legacy rows (rows and the historical reviewer string preserved), and an ORM-versus-migration drift check (none).
+
+## Storage, scans and deletion tables (migration `20261230_0007`)
+
+Additive only: four new tables and one nullable column. Downgrade drops exactly those.
+
+| Table | Purpose |
+| --- | --- |
+| `scans` | a user's label-scan session (owner RESTRICT) |
+| `stored_objects` | metadata for files in private storage: unique `storage_key`, kind (`original|derived|temp`), panel, size, SHA-256, dimensions, processing history, `status` (`active|deleted`), deletion reason. Deleted rows are tombstones. `parent_object_id` links derived crops (RESTRICT) |
+| `user_product_marks` | saved products and history (`UNIQUE(user, kind, barcode)`, user CASCADE) |
+| `account_deletions` | deletion progress. `user_id` is intentionally **not** a foreign key and is NULLed on completion |
+| `extraction_runs.scan_id` | nullable link from a run to its scan (RESTRICT) |
+
+Foreign keys to `users` remain RESTRICT on purpose, so a bug cannot silently cascade-delete data; erasure goes through `privacy/deletion.py`, which orders deletes leaf-first (a correction references what it replaced). Verified on PostgreSQL 17: upgrade, downgrade to `0006`, upgrade, and no ORM drift.

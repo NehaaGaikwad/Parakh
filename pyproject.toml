@@ -1,3 +1,7 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
 [project]
 name = "parakh"
 version = "0.1.0"
@@ -11,7 +15,22 @@ dependencies = [
   "uvicorn[standard]>=0.34,<1",
   "python-multipart>=0.0.20,<1",
   "Pillow>=10,<12",
+  "argon2-cffi>=23.1,<26",
 ]
+
+[project.optional-dependencies]
+# Test-only tooling. The API tests drive the ASGI app through httpx.
+dev = [
+  "httpx>=0.27,<1",
+  "pytest>=8,<9",
+]
+
+# The repository is an application monorepo, not an installable library: the
+# code lives in apps/api and packages/domain and is put on PYTHONPATH by the
+# Dockerfile and the tests. An empty package list stops setuptools' flat-layout
+# auto-discovery (apps/, data/, docs/, ...) from aborting `pip install .`.
+[tool.setuptools]
+packages = []
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

@@ -1,4 +1,4 @@
-"""Day 4 FastAPI application skeleton."""
+"""Parakh FastAPI application."""
 
 from __future__ import annotations
 
@@ -7,7 +7,7 @@ import time
 from contextlib import asynccontextmanager
 from uuid import uuid4
 
-from fastapi import FastAPI, File, Path, Query, Request, UploadFile
+from fastapi import Depends, FastAPI, File, Path, Query, Request, UploadFile
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 from fastapi.middleware.cors import CORSMiddleware
@@ -22,10 +22,16 @@ from .errors import ApiError, ErrorResponse, error_response
 from .nutrition_ocr import NutritionOcrError, extract_ingredient_text, extract_nutrition_candidates
 from .barcodes import BarcodeValidationError, normalize_barcode
 from .persistence.database import session_factory_for
-from .review_api import router as review_router
+from .review_api import reviewer_router, router as review_router
+from .scans_api import router as scans_router
+from .storage import build_store
+from .auth.deps import AuthContext, require_auth
+from .auth.ratelimit import RateLimiter
+from .auth.router import router as auth_router
 
 logger = logging.getLogger("parakh.api")
 API_VERSION = "0.1.0"
+PRIVATE_PATH_PREFIXES = ("/auth", "/admin", "/reviewer", "/extraction-runs", "/extractions", "/scans", "/me", "/media", "/account")
 
 
 @asynccontextmanager
@@ -33,6 +39,7 @@ async def lifespan(_: FastAPI):
     logger.info("api.starting version=%s", API_VERSION)
     if settings.database_url:
         app.state.session_factory = session_factory_for(settings.database_url)
+    app.state.object_store = build_store(settings)
     yield
     logger.info("api.stopping")
 
@@ -47,12 +54,18 @@ settings = Settings.from_environment()
 app.add_middleware(
     CORSMiddleware,
     allow_origins=list(settings.web_origins),
-    allow_credentials=False,
-    allow_methods=["GET", "POST"],
-    allow_headers=["Accept", "Content-Type", "X-Request-ID"],
+    allow_credentials=True,  # the session cookie; origins above are an explicit allow-list, never "*"
+    allow_methods=["GET", "POST", "PUT", "DELETE"],
+    allow_headers=["Accept", "Content-Type", "X-Request-ID", "X-CSRF-Token"],
+    expose_headers=["X-Request-ID"],
 )
+app.state.settings = settings
+app.state.rate_limiter = RateLimiter()
 app.state.catalogue_provider = IndiaFirstCatalogueProvider(load_bundled_catalogue(), OpenFoodFactsProvider(base_url=settings.off_base_url, username=settings.off_username, password=settings.off_password, user_agent=settings.off_user_agent, timeout=settings.off_timeout))
+app.include_router(auth_router)
 app.include_router(review_router)
+app.include_router(reviewer_router)
+app.include_router(scans_router)
 
 
 def catalogue_provider(request: Request) -> CatalogueProvider:
@@ -91,6 +104,11 @@ async def request_context(request: Request, call_next):
     started = time.perf_counter()
     response = await call_next(request)
     response.headers["X-Request-ID"] = request.state.request_id
+    response.headers["X-Content-Type-Options"] = "nosniff"
+    response.headers["Referrer-Policy"] = "no-referrer"
+    response.headers["X-Frame-Options"] = "DENY"
+    if request.url.path.startswith(PRIVATE_PATH_PREFIXES):
+        response.headers["Cache-Control"] = "no-store"
     logger.info(
         "request.complete id=%s method=%s path=%s status=%s duration_ms=%.2f",
         request.state.request_id,
@@ -120,7 +138,8 @@ async def handle_validation_error(request: Request, exc: RequestValidationError)
         status_code=422,
         code="validation_error",
         message="The request contains invalid input.",
-        details=exc.errors(),
+        # Drop the submitted value ("input") so passwords and other secrets are never echoed back.
+        details=[{key: value for key, value in error.items() if key not in {"input", "ctx"}} for error in exc.errors()],
     )
 
 
@@ -212,9 +231,16 @@ async def find_product_by_barcode(
     return discovery_payload(product)
 
 
+def enforce_ocr_limit(request: Request, context: AuthContext) -> None:
+    """OCR is the most expensive operation; bound it per signed-in user."""
+    if not request.app.state.rate_limiter.allow(f"ocr:{context.user.id}", limit=request.app.state.settings.ocr_rate_limit):
+        raise ApiError(status_code=429, code="rate_limited", message="Too many label scans. Wait a minute and try again.")
+
+
 @app.post("/extractions/nutrition", tags=["extractions"])
-async def extract_nutrition(image: UploadFile = File(...)) -> dict[str, object]:
+async def extract_nutrition(request: Request, image: UploadFile = File(...), context: AuthContext = Depends(require_auth)) -> dict[str, object]:
     """Return OCR candidates only; clients must present them for review."""
+    enforce_ocr_limit(request, context)
     try:
         return await extract_nutrition_candidates(image)
     except NutritionOcrError as exc:
@@ -222,8 +248,9 @@ async def extract_nutrition(image: UploadFile = File(...)) -> dict[str, object]:
 
 
 @app.post("/extractions/ingredients", tags=["extractions"])
-async def extract_ingredients(image: UploadFile = File(...)) -> dict[str, object]:
+async def extract_ingredients(request: Request, image: UploadFile = File(...), context: AuthContext = Depends(require_auth)) -> dict[str, object]:
     """Return unreviewed OCR text/tokens from a label image."""
+    enforce_ocr_limit(request, context)
     try:
         return await extract_ingredient_text(image)
     except NutritionOcrError as exc:

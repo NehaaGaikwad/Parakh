@@ -1,0 +1,43 @@
+/* Authentication UI. Kept separate from the legacy minified stylesheet. */
+.auth-page{max-width:420px;margin:32px auto}
+.auth-page h1{margin:6px 0 10px}
+.auth-page>p{color:#526055;font-size:14px;line-height:1.5}
+.auth-form{display:flex;flex-direction:column;gap:6px;margin:22px 0 14px}
+.auth-form label{font-size:13px;font-weight:700;color:#324235;margin-top:8px}
+.auth-form input{padding:12px 14px;border:1px solid #cfc7b6;border-radius:10px;font-size:15px;background:#fffefa;color:#263b2c}
+.auth-form input:focus-visible,.auth-switch:focus-visible,.sign-in-link:focus-visible,.profile-popover button:focus-visible{outline:3px solid #2f6b3c;outline-offset:2px}
+.auth-form small{color:#526055;font-size:12px}
+.auth-form .primary-button{margin-top:14px;justify-content:center}
+.auth-form .primary-button:disabled{opacity:.6;cursor:not-allowed}
+.auth-error{margin:8px 0 0;padding:10px 12px;border:1px solid #c85f43;border-radius:8px;background:#fdf1ed;color:#8a2f18;font-size:13px}
+.auth-switch{border:0;background:transparent;color:#2f6b3c;font-size:14px;text-decoration:underline;cursor:pointer;padding:6px 0}
+.auth-required{display:flex;flex-direction:column;gap:8px;align-items:flex-start;padding:18px;border:1px dashed #cfc7b6;border-radius:12px;background:#fffefa;color:#324235}
+.auth-required p{margin:0;font-size:13px;color:#526055}
+.sign-in-link{padding:8px 14px;border:1px solid #2f6b3c;border-radius:18px;color:#2f6b3c;font-size:13px;font-weight:700;text-decoration:none}
+.profile-menu{position:relative}
+.profile-popover{position:absolute;z-index:9;top:38px;right:0;display:flex;flex-direction:column;gap:4px;min-width:200px;padding:12px;border:1px solid #e8e2d7;border-radius:10px;background:#fffefa;box-shadow:0 8px 20px #3c32161f;color:#324235;font-size:13px}
+.profile-popover b{overflow-wrap:anywhere}
+.profile-popover small{color:#526055}
+.profile-popover button{margin-top:6px;padding:8px 10px;border:1px solid #cfc7b6;border-radius:8px;background:#fff;color:#324235;font-size:13px;text-align:left;cursor:pointer}
+
+/* Scans, account and privacy pages */
+.scan-list{list-style:none;margin:18px 0 0;padding:0;display:flex;flex-direction:column;gap:14px}
+.scan-card{padding:16px;border:1px solid #e8e2d7;border-radius:12px;background:#fffefa}
+.scan-card-head{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.scan-card-head small{display:block;color:#526055;font-size:12px;margin-top:3px}
+.scan-images{display:flex;flex-wrap:wrap;gap:12px;margin-top:12px}
+.scan-images figure{margin:0;width:150px;font-size:11px;color:#526055}
+.scan-thumb{display:block;width:150px;height:110px;object-fit:cover;border-radius:8px;border:1px solid #e8e2d7;background:#f3efe4}
+.scan-thumb-empty{display:flex;align-items:center;justify-content:center;font-size:12px;color:#7a8578}
+.scan-images figcaption{margin-top:4px;line-height:1.35}
+.danger-button{padding:8px 14px;border:1px solid #b8452a;border-radius:8px;background:#fff;color:#8a2f18;font-size:13px;font-weight:700;cursor:pointer}
+.danger-button:hover:not(:disabled){background:#fdf1ed}
+.danger-button:disabled{opacity:.5;cursor:not-allowed}
+.danger-button:focus-visible,.link-button:focus-visible{outline:3px solid #2f6b3c;outline-offset:2px}
+.link-button{display:block;margin-top:2px;padding:0;border:0;background:transparent;color:#8a2f18;font-size:11px;text-decoration:underline;cursor:pointer}
+.account-page{max-width:640px}
+.account-page h2{margin:26px 0 8px;font-size:17px}
+.policy-list{padding-left:18px;line-height:1.7;font-size:14px;color:#324235}
+.policy-note{font-size:12px;color:#7a5a1c}
+.check-row{display:flex;align-items:center;gap:8px;font-weight:400!important;margin-top:12px!important}
+.check-row input{width:auto}

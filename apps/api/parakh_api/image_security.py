@@ -21,6 +21,8 @@ class ImageValidationError(ValueError):
 class ValidatedImage:
     content: bytes
     extension: str
+    width: int | None = None
+    height: int | None = None
 
 
 def validate_image(content: bytes) -> ValidatedImage:
@@ -38,7 +40,7 @@ def validate_image(content: bytes) -> ValidatedImage:
             normalized = ImageOps.exif_transpose(source).convert("RGB")
             target = io.BytesIO()
             normalized.save(target, format="JPEG", quality=95, optimize=True)
-            return ValidatedImage(target.getvalue(), ".jpg")
+            return ValidatedImage(target.getvalue(), ".jpg", normalized.width, normalized.height)
     except Image.DecompressionBombError as exc:
         raise ImageValidationError("The image contains too many pixels for safe processing.") from exc
     except (UnidentifiedImageError, OSError) as exc:

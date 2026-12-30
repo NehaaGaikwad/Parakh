@@ -14,13 +14,7 @@ RUN apt-get update \
     && rm -rf /var/lib/apt/lists/*
 
 COPY pyproject.toml /app/pyproject.toml
-RUN pip install --no-cache-dir \
-    "SQLAlchemy>=2.0,<2.1" \
-    "alembic>=1.15,<2" \
-    "psycopg[binary]>=3.2,<4" \
-    "fastapi>=0.115,<1" \
-    "uvicorn[standard]>=0.34,<1" \
-    "python-multipart>=0.0.20,<1" \
+RUN pip install --no-cache-dir . \
     && git clone https://github.com/karemdm/nutrilabel-ocr.git /tmp/nutrilabel \
     && git -C /tmp/nutrilabel checkout 4c978ac6805b106cd4b845964b1ca002e90a766b \
     && pip install --no-cache-dir "/tmp/nutrilabel[rapidocr]" \

@@ -7,37 +7,25 @@ from datetime import UTC, datetime
 from pathlib import Path
 from uuid import UUID
 
-from httpx import ASGITransport, AsyncClient
-from sqlalchemy import create_engine, event
-from sqlalchemy.orm import Session, sessionmaker
-from sqlalchemy.pool import StaticPool
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "apps" / "api"))
 
-from parakh_api.main import app  # noqa: E402
+from auth_helpers import call, create_actor, install, make_database  # noqa: E402
 from parakh_api.persistence.models import Base, FieldRecordModel, SourceReferenceModel  # noqa: E402
 from parakh_api.persistence.reviews import ReviewRepository  # noqa: E402
 
 
 class PersistedReviewApiTests(unittest.TestCase):
     def setUp(self) -> None:
-        engine = create_engine("sqlite+pysqlite://", connect_args={"check_same_thread": False}, poolclass=StaticPool)
-        event.listen(engine, "connect", lambda connection, _: connection.execute("PRAGMA foreign_keys=ON"))
-        Base.metadata.create_all(engine)
-        self.factory = sessionmaker(bind=engine, expire_on_commit=False)
-        self.engine = engine
-        app.state.session_factory = self.factory
+        self.engine, self.factory = make_database()
+        install(self.factory)
+        self.alice = create_actor(self.factory, "alice@example.test")
 
     def tearDown(self) -> None:
         self.engine.dispose()
 
-    def request(self, method: str, path: str, **kwargs):
-        async def send_request():
-            transport = ASGITransport(app=app)
-            async with AsyncClient(transport=transport, base_url="http://testserver") as client:
-                return await client.request(method, path, **kwargs)
-
-        return run(send_request())
+    def request(self, method: str, path: str, actor=None, **kwargs):
+        return call(method, path, actor=actor or self.alice, **kwargs)
 
     def create_run(self) -> dict[str, object]:
         response = self.request("POST", "/extraction-runs", json={

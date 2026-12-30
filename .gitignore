@@ -39,3 +39,7 @@ storage/
 uploads/
 data/enrichment/
 docs/research/image-enrichment-report.json
+
+# Python packaging
+*.egg-info/
+build/

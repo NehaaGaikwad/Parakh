@@ -19,6 +19,14 @@ It keeps catalogue data and machine-extracted text clearly separate from informa
 - Browse source-linked label insights, filter by topic, bookmark articles locally, and see deterministic daily insight picks.
 - Display Open Food Facts package images when supplied, with a local category-image fallback.
 
+## Accounts and roles
+
+Browsing products and barcode lookup need no account. Reading a label photo, saving extractions and reviewing them need one. Users see only their own scans; reviewers and administrators are granted by an administrator. Create the first administrator on your machine with `python scripts/manage_users.py create --email you@example.com --role admin`. Use `http://localhost:5173` for the web app (not `127.0.0.1`) so the session cookie is sent. Details: [security model](docs/architecture/security.md).
+
+## Private images, retention and deletion
+
+Signed-in users' label photos are stored privately (not in any served directory), viewable only by their owner (reviewers/admins read-only, audited), and removed automatically after a configurable retention period (default 90 days, **provisional and pending legal review**). Users can delete a photo, a scan, or their whole account (`Account & privacy` in the web app). Run `python scripts/run_maintenance.py` on a schedule to enforce retention and retry deletions. See [storage and retention](docs/architecture/storage-and-retention.md).
+
 ## Trust boundaries
 
 - OCR output is an extraction candidate and must be checked against the physical package.
@@ -32,12 +40,12 @@ It keeps catalogue data and machine-extracted text clearly separate from informa
 | Area | Implementation |
 | --- | --- |
 | Web | React, TypeScript, Vite, React Router, CSS/Tailwind tooling |
-| API | Python, FastAPI, Uvicorn |
+| API | Python, FastAPI, Uvicorn, argon2id password hashing, server-side sessions |
 | Data | PostgreSQL, SQLAlchemy, Alembic |
 | Catalogue | Bundled, attributed Open Food Facts India snapshot with live fallback |
 | OCR | NutriLabel OCR with RapidOCR in an isolated worker process |
 | Deployment | Docker and Render Blueprint configuration |
-| Tests | Python `unittest` API suite and TypeScript checks |
+| Tests | pytest backend suite, Node test runner and TypeScript checks |
 
 ## Repository layout
 
@@ -59,7 +67,7 @@ Prerequisites: Node.js 22+, Python 3.12+, and PostgreSQL only when you need data
 
 ```powershell
 npm ci
-python -m pip install "SQLAlchemy>=2.0,<2.1" "alembic>=1.15,<2" "psycopg[binary]>=3.2,<4" "fastapi>=0.115,<1" "uvicorn[standard]>=0.34,<1" "python-multipart>=0.0.20,<1"
+python -m pip install ".[dev]"
 Copy-Item .env.example .env
 python -m uvicorn parakh_api.main:app --app-dir apps/api --reload
 ```
@@ -79,7 +87,7 @@ Production Docker installs the OCR runtime automatically. For local image extrac
 ## Validation
 
 ```powershell
-python -m unittest discover -s tests -p test_*.py
+python -m pytest -q
 npm.cmd run check --workspace @parakh/web
 npm.cmd run build --workspace @parakh/web
 ```

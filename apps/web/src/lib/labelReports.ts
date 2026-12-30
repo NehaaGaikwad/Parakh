@@ -16,11 +16,20 @@ export type LabelReport = {
   reviewRequestKeys: Record<string, string>;
 };
 
-const KEY = "parakh-label-reports";
+const LEGACY_KEY = "parakh-label-reports";
 
 export class LocalLabelReportRepository {
+  // Reports are cached per signed-in user so a shared browser never shows one person's OCR text to another.
+  // Without a scope the pre-authentication key is used (kept for compatibility; the app always sets a scope).
+  private scope: string | null = null;
+  setScope(scope: string | null): void { this.scope = scope; }
+  private get key(): string { return this.scope === null ? LEGACY_KEY : `${LEGACY_KEY}:${this.scope}`; }
+
+  /** Remove this user's cached reports (used when the account is deleted). */
+  clearScope(): void { localStorage.removeItem(this.key); }
+
   list(): LabelReport[] {
-    try { return JSON.parse(localStorage.getItem(KEY) ?? "[]") as LabelReport[]; } catch { return []; }
+    try { return JSON.parse(localStorage.getItem(this.key) ?? "[]") as LabelReport[]; } catch { return []; }
   }
 
   saveExtraction(input: Omit<LabelReport, "id" | "createdAt" | "reviewedAt" | "reviewerId" | "reviewedNutrition" | "reviewedIngredients" | "state" | "serverRunId" | "serverCandidateIds" | "persistenceState" | "reviewRequestKeys">): LabelReport {
@@ -57,7 +66,7 @@ export class LocalLabelReportRepository {
     return confirmed;
   }
 
-  private write(reports: LabelReport[]): void { localStorage.setItem(KEY, JSON.stringify(reports)); }
+  private write(reports: LabelReport[]): void { localStorage.setItem(this.key, JSON.stringify(reports)); }
 }
 
 export const labelReports = new LocalLabelReportRepository();
