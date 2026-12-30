@@ -1,6 +1,6 @@
 # Parakh – current status
 
-Verified on 2026-12-30 against commit `cf4346c` plus the uncommitted changes listed under "This session" (nothing has been committed or pushed). Roadmap: FoodLens Engineering Roadmap v4.1 (the file predates the project rename; the product name is Parakh). Nothing below is carried over from earlier audits unless stated.
+Verified on 2026-12-30 against `main` at `11fb6a3`, which contains everything under "This session" (commit `eec9a8b`) plus the packaging fix below. Both are pushed to `origin/main`; nothing is uncommitted. Roadmap: FoodLens Engineering Roadmap v4.1 (the file predates the project rename; the product name is Parakh). Nothing below is carried over from earlier audits unless stated.
 
 ## 1. Verified repository state
 
@@ -12,7 +12,7 @@ Modular monolith, ~3.5k lines of source: FastAPI API (`apps/api/parakh_api`), Re
 | Frontend types | `npm run check --workspace @parakh/web` | clean |
 | Frontend tests | `npm run test --workspace @parakh/web` | 29 passed |
 | Production build | `npm run build --workspace @parakh/web` | succeeds |
-| Clean-venv install | `pip install ".[dev]"` then `pytest` (fresh venv) | 53 passed (run before auth and intelligence code existed; not repeated since) |
+| Clean-clone install | `git clone` of `11fb6a3`, fresh venv, `pip install ".[dev]"`, `pytest`, then `npm ci`, check, test, build | 204 backend tests passed; frontend check clean, 29 tests passed, build succeeds (mirrors the CI steps) |
 | Migrations | alembic up / down / up on a scratch PostgreSQL schema, ORM-vs-migration diff, and `0006` applied over legacy rows | succeeds; no drift; legacy rows preserved |
 | Live server | uvicorn against a scratch schema, real HTTP: cookie flags, CORS preflight, CSRF/origin, 401s | behaves as documented (one earlier run of the script timed out on a request I did not diagnose) |
 | Auth controls | 6 controls removed one at a time (ownership, CSRF, origin, role gate, idempotency scope, revocation) | each removal made the suite fail |
@@ -24,7 +24,15 @@ Modular monolith, ~3.5k lines of source: FastAPI API (`apps/api/parakh_api`), Re
 Not run: the new Account, Scans and sign-in pages in a real browser (type-checked, built and unit-tested only), the maintenance script on a real schedule, Docker image build (no Docker on this machine), Playwright / a real-browser check of the new sign-in screens (the UI is type-checked, built and unit-tested only), a hosted CI run, the OCR worker end to end, a load test of argon2 cost on the target host.
 
 ### CI
-The only run on record (`50577952867`, commit `cf4346c`) failed at "Install Python dependencies": `pip install .` aborted in setuptools flat-layout discovery (several top-level dirs, no `[build-system]`/package list). Reproduced locally. Separately, `httpx` (used by the API tests) was never declared, so the tests would have failed next. Both fixed (see below); a green hosted run is still unconfirmed.
+GitHub Actions history for `NehaaGaikwad/Parakh` (checked via the public API on 2026-12-30):
+
+| Run | Commit | Result | Cause |
+| --- | --- | --- | --- |
+| #1 (`50577952867`) | `cf4346c` | failed | `pip install .` aborted in setuptools flat-layout discovery; `httpx` was also undeclared. Fixed in `eec9a8b` |
+| #2, #3 | `8093cbe`, `eec9a8b` | failed | `ModuleNotFoundError: No module named 'parakh_api.storage'`: the package was excluded by `.gitignore` and never committed. Fixed in `11fb6a3` |
+| **#4** (`52711974318`) | `11fb6a3` | **success** | install, backend tests, frontend check and tests, production build all passed on the hosted runner |
+
+The runner executes `pip install ".[dev]"`, `npm ci`, `python -m pytest -q`, `npm run check` plus the web tests, and the production build (see `.github/workflows/ci.yml`). Green means those steps only: it does not cover Docker, the OCR worker, a real browser, or `npm audit` (see defect 11).
 
 ## 2. Catalogue statistics (recomputed from `data/seeds/openfoodfacts-india.json`)
 
@@ -76,8 +84,18 @@ Quality caveats, none of which are fixed: all of it is unreviewed Open Food Fact
 7. **Dead code**: roughly 300 lines of `RemovedLegacy*` components in `App.tsx`, and the whole UI is in one 416-line file.
 8. `.env` is untracked and ignored (good); `.venv-ocr` and `.npm-cache` are local and ignored.
 9. Ingredient fragments are stored as a list of unordered text pieces, so the original single declaration cannot be reconstructed for most products.
+10. **Commit `eec9a8b` broke CI: the `parakh_api/storage/` package was never committed.** The unanchored `storage/` rule in `.gitignore` matched the source package, so every test run on a clean checkout failed with `ModuleNotFoundError: No module named 'parakh_api.storage'` (six test modules). It passed locally only because the folder existed on disk. Fixed in `11fb6a3` by anchoring the runtime-folder ignores (`/storage/`, `/uploads/`). The only other ignored files present locally are deliberate (`.env`, `.npm-cache/`, `data/enrichment/`, one research report). Lesson: always verify from a clean clone, which is now how the clean-clone row above was produced.
+11. **`npm audit`: 4 vulnerabilities (1 critical, 1 high, 2 moderate), none fixable without a major upgrade** (checked 2026-12-30):
 
-## 5. This session's changes (uncommitted)
+| Package | Severity | Direct? | Issue | Fix offered |
+| --- | --- | --- | --- | --- |
+| `vite` (<= 6.4.5) | critical | yes (dev) | dev-server advisories | `vite@8.4.6` (major) |
+| `esbuild` (<= 0.24.2) | moderate | via vite (dev) | any website can send requests to the dev server and read the response | via the vite upgrade |
+| `react-router-dom` / `react-router` (6.x to 7.18.x) | moderate / high | yes (runtime) | open redirects via backslash or tab characters in `Link`/`navigate`/`redirect()`, SSR-only deserialization issue, ReDoS in `matchPath` | `react-router-dom@7.18.8` (major) |
+
+   My reading, not yet verified by a test: the vite/esbuild issues affect only the local dev server, not the production bundle. Parakh has no SSR and static routes, and navigates to server-built paths, but the open-redirect class is relevant to any navigation built from user input, so the router upgrade should be done deliberately with the app's routes re-tested. Neither upgrade has been attempted; `npm audit fix --force` was not run.
+
+## 5. This session's changes (committed in `eec9a8b`, fix in `11fb6a3`)
 
 ### Phase 1: authentication and authorisation
 - Server-side sessions in an HttpOnly cookie, per-session CSRF token, Origin allow-list, argon2id, lockout, rate limits, audit log; roles `user` / `reviewer` / `admin`; per-user ownership of extraction runs and label sources; reviewer queue; admin role endpoint; `scripts/manage_users.py`. Migration `20261230_0006`. Decision: [ADR 0002](../adr/0002-session-authentication.md).
