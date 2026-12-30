@@ -35,8 +35,10 @@ Thumbs.db
 data/raw/
 data/processed/
 data/annotations/
-storage/
-uploads/
+# Runtime upload folders at the repo root only. Unanchored patterns also match source packages
+# such as apps/api/parakh_api/storage/, which broke CI once.
+/storage/
+/uploads/
 data/enrichment/
 docs/research/image-enrichment-report.json
 
