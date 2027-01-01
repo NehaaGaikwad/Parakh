@@ -6,7 +6,9 @@ It keeps catalogue data and machine-extracted text clearly separate from informa
 
 ## Features
 
-- Search an India-focused product catalogue by product name, brand, category, or ingredient text.
+- Search an India-focused product catalogue by product name, brand, category, barcode, or ingredient text, with live Open Food Facts results when local matches are few.
+- Browse the catalogue by aisle, with paging and sorting.
+- View front, ingredient and nutrition-panel photos, pack size, allergens and identified additives where the provider supplies them.
 - Look up products by barcode, with an Open Food Facts fallback when a product is not in the bundled India catalogue.
 - Scan supported barcodes through the browser camera, with manual entry as a fallback.
 - Upload JPEG, PNG, or WebP package images to extract nutrition and ingredient-text candidates.
@@ -16,7 +18,8 @@ It keeps catalogue data and machine-extracted text clearly separate from informa
 - View available catalogue nutrition and ingredient data with source, retrieval date, and an explicit unreviewed status.
 - Compare two products by brand, category, and available nutrition values.
 - Save products and scan history in browser-local storage.
-- Browse source-linked label insights, filter by topic, bookmark articles locally, and see deterministic daily insight picks.
+- Read food headlines from publisher feeds (refreshed every few hours; headline and link only) and source-linked label guides with a guide of the day.
+- Aisle and guide photographs are openly licensed; credits are in `apps/web/src/lib/photoCredits.json` and on the Insights page.
 - Display Open Food Facts package images when supplied, with a local category-image fallback.
 
 ## Accounts and roles
@@ -69,6 +72,9 @@ Prerequisites: Node.js 22+, Python 3.12+, and PostgreSQL only when you need data
 npm ci
 python -m pip install ".[dev]"
 Copy-Item .env.example .env
+# The API reads settings from the environment, not from .env, so load it first:
+Get-Content .env | Where-Object { $_ -match '^\s*[^#].*=' } | ForEach-Object { $k, $v = $_ -split '=', 2; Set-Item "env:$($k.Trim())" $v.Trim() }
+python -m alembic upgrade head
 python -m uvicorn parakh_api.main:app --app-dir apps/api --reload
 ```
 
@@ -78,7 +84,7 @@ In another terminal:
 npm.cmd run dev --workspace @parakh/web
 ```
 
-Open `http://127.0.0.1:5173`. The API health check is at `http://127.0.0.1:8000/health`.
+Open `http://localhost:5173`. The API health check is at `http://127.0.0.1:8000/health`.
 
 ### Local OCR
 
@@ -94,6 +100,6 @@ npm.cmd run build --workspace @parakh/web
 
 ## Data and deployment
 
-The bundled catalogue is derived from an India-focused Open Food Facts snapshot and is used for discovery only. See [data licences](docs/data-licenses.md) and [third-party notices](docs/third-party-notices.md).
+The bundled catalogue is derived from an India-focused Open Food Facts snapshot and is used for discovery only. Photos and label details are stored in `data/seeds/openfoodfacts-india-details.json.gz`; refresh them with `python scripts/fetch_catalogue_details.py --refresh`. See [data licences](docs/data-licenses.md) and [third-party notices](docs/third-party-notices.md).
 
 For the Docker/Render configuration and required environment variables, see [Render deployment](docs/deployment-render.md).

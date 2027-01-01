@@ -34,7 +34,7 @@ The initial labelled evaluation set will contain at least 60 hand-checked images
 ## Non-goals
 
 - A universal health score
-- Medical, disease-risk, or personalised clinical nutrition advice
+- Medical or personalised clinical nutrition advice, and any per-person or per-product disease probability (general, source-cited health effects of excess intake **are** shown; see "Health watch" below)
 - A claim that undeclared or undetected allergens are absent
 - Universal category coverage, universal legal compliance, or perfect OCR
 - Numeric legal-limit compliance from label presence without a known concentration
@@ -57,3 +57,8 @@ The initial labelled evaluation set will contain at least 60 hand-checked images
 - [x] Issue board created
 - [x] Coding standards and environment template created
 - [x] ADR log started
+
+## Health watch (added 2027-01-01)
+
+Product pages flag nutrients and ingredients worth limiting and name the conditions that official bodies link to regularly consuming too much of them. Rules and sources live in `apps/api/parakh_api/intelligence/health.py`. "High"/"moderate" bands are UK front-of-pack criteria, not Indian law. Missing values are reported as not checked. The wording and rules have not had expert or legal review; that is required before commercial release.
+

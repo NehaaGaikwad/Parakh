@@ -10,6 +10,7 @@ import asyncio
 import base64
 import json
 import logging
+import re
 from dataclasses import dataclass, replace
 from datetime import UTC, datetime
 from typing import Any, Protocol
@@ -46,6 +47,14 @@ class DiscoveryProduct:
     nutrition: tuple[NutritionObservation, ...] = ()
     allergens: tuple[str, ...] = ()
     image_url: str | None = None
+    thumbnail_url: str | None = None
+    ingredients_image_url: str | None = None
+    nutrition_image_url: str | None = None
+    quantity: str | None = None
+    serving_size: str | None = None
+    additives: tuple[str, ...] = ()
+    aisle: str | None = None
+    popularity: int = 0
 
 
 class CatalogueProvider(Protocol):
@@ -58,6 +67,7 @@ class OpenFoodFactsProvider:
     """Minimal HTTP adapter with a small, stable response surface."""
 
     base_url = "https://world.openfoodfacts.org"
+    search_url = "https://search.openfoodfacts.org/search"
     user_agent = "Parakh/0.1 (food-label-intelligence; contact: local-development)"
 
     def __init__(self, *, base_url: str | None = None, username: str | None = None, password: str | None = None, user_agent: str | None = None, timeout: float = 8) -> None:
@@ -80,12 +90,38 @@ class OpenFoodFactsProvider:
         return headers
 
     async def search(self, query: str, *, limit: int = 8) -> list[DiscoveryProduct]:
-        payload = await self._get_json(f"/cgi/search.pl?search_terms={quote(query)}&search_simple=1&json=1&page_size={limit}")
-        products = payload.get("products")
+        if self.base_url == OpenFoodFactsProvider.base_url:
+            products = await self._search_service(query, limit)
+        else:
+            payload = await self._get_json(f"/cgi/search.pl?search_terms={quote(query)}&search_simple=1&json=1&page_size={limit}")
+            products = payload.get("products")
         if not isinstance(products, list):
             raise CatalogueUnavailableError("The catalogue returned an unexpected search response.")
         retrieved_at = datetime.now(UTC)
         return [product for raw in products if (product := self._to_product(raw, retrieved_at)) is not None]
+
+    async def _search_service(self, query: str, limit: int) -> list[dict[str, Any]]:
+        """Open Food Facts full-text service, restricted to products sold in India."""
+        terms = " ".join(re.findall(r"\w+", query))
+        if not terms:
+            return []
+        lucene = f'{terms} countries_tags:"en:india"'
+        url = f"{self.search_url}?q={quote(lucene)}&page_size={limit}&langs=en"
+        hits = (await self._get_json(url, absolute=True)).get("hits")
+        if not isinstance(hits, list):
+            raise CatalogueUnavailableError("The catalogue returned an unexpected search response.")
+        return [self._from_search_hit(hit) for hit in hits if isinstance(hit, dict)]
+
+    @staticmethod
+    def _from_search_hit(hit: dict[str, Any]) -> dict[str, Any]:
+        """The search service returns lists where the product API returns strings."""
+        row = dict(hit)
+        for key in ("brands", "categories"):
+            if isinstance(row.get(key), list):
+                row[key] = ", ".join(str(item).split(":", 1)[-1] for item in row[key]) or None
+        if isinstance(row.get("allergens"), str):
+            row["allergens_tags"] = [item for item in row["allergens"].split(",") if item]
+        return row
 
     async def find_by_barcode(self, barcode: str) -> DiscoveryProduct | None:
         try:
@@ -96,8 +132,8 @@ class OpenFoodFactsProvider:
             return None
         return self._to_product(payload.get("product"), datetime.now(UTC))
 
-    async def _get_json(self, path: str) -> dict[str, Any]:
-        url = f"{self.base_url}{path}"
+    async def _get_json(self, path: str, *, absolute: bool = False) -> dict[str, Any]:
+        url = path if absolute else f"{self.base_url}{path}"
         try:
             return await asyncio.to_thread(self._request_json, url)
         except HTTPError as exc:
@@ -145,7 +181,20 @@ class OpenFoodFactsProvider:
             nutrition=normalize_nutrition(raw.get("nutriments"), provider="open_food_facts", retrieved_at=retrieved_at),
             allergens=self._allergens(raw),
             image_url=self._image_url(raw),
+            thumbnail_url=self._text(raw.get("image_front_small_url")),
+            ingredients_image_url=self._text(raw.get("image_ingredients_url")),
+            nutrition_image_url=self._text(raw.get("image_nutrition_url")),
+            quantity=self._text(raw.get("quantity")),
+            serving_size=self._text(raw.get("serving_size")),
+            additives=self._additives(raw),
         )
+
+    @staticmethod
+    def _additives(raw: dict[str, Any]) -> tuple[str, ...]:
+        tags = raw.get("additives_tags") or raw.get("additives")
+        if not isinstance(tags, list):
+            return ()
+        return tuple(dict.fromkeys(str(tag).split(":", 1)[-1].upper() for tag in tags if tag))
 
     @classmethod
     def _image_url(cls, raw: dict[str, Any]) -> str | None:
@@ -191,6 +240,8 @@ class IndiaFirstCatalogueProvider:
 
     async def search(self, query: str, *, limit: int = 8) -> list[DiscoveryProduct]:
         local = await self.bundled.search(query, limit=limit)
+        if len(local) >= limit:
+            return local  # the bundled catalogue filled the page; skip the slow network round trip
         try:
             remote = await self.remote.search(query, limit=limit)
         except CatalogueUnavailableError:

@@ -64,6 +64,8 @@ def normalize_nutrition(raw: object, *, provider: str, retrieved_at: datetime) -
         if value is None or value < 0:
             continue
         nutrient_id, unit = alias
+        if provider == "open_food_facts" and nutrient_id == "sodium":
+            value *= 1000  # Open Food Facts supplies sodium in grams; Parakh reports milligrams
         observations.append(NutritionObservation(nutrient_id, value, unit, MeasurementBasis.PER_100_G, provider, retrieved_at, original_field=field, original_value=str(raw_value)))
     return tuple(observations)
 

@@ -55,6 +55,6 @@ export const EVIDENCE_SOURCES: EvidenceSource[] = [
     threshold: null,
     unit: null,
     context: "India-specific public-health guidance for dietary patterns. It is not a packaged-food regulatory threshold.",
-    url: "https://www.nin.res.in/dietaryguidelines/pdfjs/locale/DGI07052024P.pdf",
+    url: "https://www.nin.res.in/downloads/DietaryGuidelinesforNINwebsite.pdf",
   },
 ];

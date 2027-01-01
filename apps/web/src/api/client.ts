@@ -1,5 +1,8 @@
 export type ApiHealth = { status: "ok" | "ready"; service: string; version?: string };
+export type Concern = { id: string; component: string; level: "high" | "moderate" | "note"; detail: string; daily_percent: number | null; effect: string; conditions: string[]; source_label: string; source_url: string };
+export type HealthSummary = { concerns: Concern[]; not_supplied: string[]; threshold_source: { label: string; url: string } };
 export type DiscoveryProduct = {
+  health?: HealthSummary;
   name: string;
   barcode: string | null;
   brand: string | null;
@@ -9,10 +12,23 @@ export type DiscoveryProduct = {
   ingredients: string[];
   allergens?: string[];
   image_url?: string | null;
+  thumbnail_url?: string | null;
+  ingredients_image_url?: string | null;
+  nutrition_image_url?: string | null;
+  quantity?: string | null;
+  serving_size?: string | null;
+  additives?: string[];
+  aisle?: string | null;
   nutrition: Record<string, number> | null;
   nutrition_observations?: { nutrient_id: string; value: string | null; unit: string | null; basis: "per_100g" | "per_100ml" | "per_serving" | "per_package" | "unknown"; original_field: string | null }[];
   source: { kind: "catalogue_provider"; provider: "open_food_facts"; provider_product_id: string; locator: string; title: string; retrieved_at: string };
 };
+export type Aisle = { slug: string; label: string; count: number; image_url: string | null };
+export type AisleList = { total: number; with_image: number; aisles: Aisle[] };
+export type BrowseResponse = { total: number; page: number; page_size: number; results: DiscoveryProduct[] };
+export type BrowseParams = { q?: string; aisle?: string; sort?: "popular" | "name" | "relevance"; page?: number; pageSize?: number };
+export type NewsItem = { title: string; url: string; source: string; published: string };
+export type NewsResponse = { updated_at: string | null; items: NewsItem[] };
 export type ProductSearchResponse = { query: string; results: DiscoveryProduct[] };
 export type NutritionExtraction = { state: "extracted"; analysis_kind: "extraction_candidate"; engine: string; nutrients: Record<string, { value: number; unit: string | null; raw: string; confidence: number }>; warnings: string[] };
 export type IngredientExtraction = { state: "extracted"; analysis_kind: "extraction_candidate"; engine: string; text: string; tokens: string[]; warnings: string[] };
@@ -131,8 +147,15 @@ export class ApiClient {
     if (!response.ok) throw new Error("Parakh API is unavailable.");
     return response.json() as Promise<ApiHealth>;
   }
+  /** Pages through the bundled India catalogue. */
+  browseProducts({ q = "", aisle = "", sort = "popular", page = 1, pageSize = 24 }: BrowseParams = {}): Promise<BrowseResponse> {
+    const params = new URLSearchParams({ q, aisle, sort, page: String(page), page_size: String(pageSize) });
+    return this.json<BrowseResponse>(`/products?${params}`);
+  }
+  latestNews(): Promise<NewsResponse> { return this.json<NewsResponse>("/insights/news"); }
+  listAisles(): Promise<AisleList> { return this.json<AisleList>("/products/aisles"); }
   async searchProducts(query: string): Promise<ProductSearchResponse> {
-    const response = await fetch(`${this.baseUrl}/products/search?q=${encodeURIComponent(query)}`, { headers: { Accept: "application/json" } });
+    const response = await fetch(`${this.baseUrl}/products/search?q=${encodeURIComponent(query)}&limit=24`, { headers: { Accept: "application/json" } });
     if (!response.ok) {
       const body = await response.json().catch(() => ({})) as ApiFailure;
       throw new Error(body.error?.message ?? "We couldn’t reach product search. Please try again shortly.");

@@ -19,6 +19,8 @@ from .config import Settings
 from .bundled_catalogue import load_bundled_catalogue
 from .catalogue import CatalogueProvider, CatalogueUnavailableError, DiscoveryProduct, IndiaFirstCatalogueProvider, OpenFoodFactsProvider
 from .errors import ApiError, ErrorResponse, error_response
+from .news import NewsService
+from .intelligence.health import assess
 from .nutrition_ocr import NutritionOcrError, extract_ingredient_text, extract_nutrition_candidates
 from .barcodes import BarcodeValidationError, normalize_barcode
 from .persistence.database import session_factory_for
@@ -62,6 +64,7 @@ app.add_middleware(
 app.state.settings = settings
 app.state.rate_limiter = RateLimiter()
 app.state.catalogue_provider = IndiaFirstCatalogueProvider(load_bundled_catalogue(), OpenFoodFactsProvider(base_url=settings.off_base_url, username=settings.off_username, password=settings.off_password, user_agent=settings.off_user_agent, timeout=settings.off_timeout))
+app.state.news = NewsService()
 app.include_router(auth_router)
 app.include_router(review_router)
 app.include_router(reviewer_router)
@@ -84,6 +87,18 @@ def discovery_payload(product: DiscoveryProduct) -> dict[str, object]:
         "ingredients": list(product.ingredients),
         "allergens": list(product.allergens),
         "image_url": product.image_url,
+        "thumbnail_url": product.thumbnail_url,
+        "ingredients_image_url": product.ingredients_image_url,
+        "nutrition_image_url": product.nutrition_image_url,
+        "quantity": product.quantity,
+        "serving_size": product.serving_size,
+        "additives": list(product.additives),
+        "aisle": product.aisle,
+        "health": assess(
+            name=product.name, category=product.source_category, quantity=product.quantity,
+            ingredients=product.ingredients, additives=product.additives,
+            nutrients={observation.nutrient_id: observation.value for observation in product.nutrition if observation.value is not None},
+        ),
         "nutrition": {observation.original_field or observation.nutrient_id: float(observation.value) for observation in product.nutrition if observation.value is not None},
         "nutrition_observations": [observation.payload() for observation in product.nutrition],
         "source": {
@@ -198,11 +213,17 @@ async def readiness() -> dict[str, object]:
     return {"status": "ready", "service": "parakh-api", "checks": {"database": "ok"}}
 
 
+@app.get("/insights/news", tags=["insights"])
+def latest_news(request: Request) -> dict[str, object]:
+    """Publisher headlines about food and labelling; refreshed every few hours."""
+    return request.app.state.news.latest()
+
+
 @app.get("/products/search", tags=["products"])
 async def search_products(
     request: Request,
     q: str = Query(min_length=2, max_length=120, description="Product name or brand query."),
-    limit: int = Query(default=8, ge=1, le=20),
+    limit: int = Query(default=8, ge=1, le=48),
 ) -> dict[str, object]:
     """Discover catalogue records; results are not verified food-label facts."""
     try:
@@ -210,6 +231,25 @@ async def search_products(
     except CatalogueUnavailableError as exc:
         raise ApiError(status_code=503, code="catalogue_unavailable", message=str(exc)) from exc
     return {"query": q.strip(), "results": [discovery_payload(product) for product in products]}
+
+
+@app.get("/products", tags=["products"])
+async def browse_products(
+    q: str = Query(default="", max_length=120),
+    aisle: str = Query(default="", max_length=40),
+    sort: str = Query(default="popular", pattern="^(popular|name|relevance)$"),
+    page: int = Query(default=1, ge=1, le=1000),
+    page_size: int = Query(default=24, ge=1, le=48),
+) -> dict[str, object]:
+    """Page through the bundled India catalogue; no network calls."""
+    total, products = load_bundled_catalogue().browse(q.strip(), aisle=aisle or None, sort=sort, offset=(page - 1) * page_size, limit=page_size)
+    return {"total": total, "page": page, "page_size": page_size, "results": [discovery_payload(product) for product in products]}
+
+
+@app.get("/products/aisles", tags=["products"])
+async def list_aisles() -> dict[str, object]:
+    catalogue = load_bundled_catalogue()
+    return {"total": len(catalogue.products), "with_image": sum(1 for product in catalogue.products if product.image_url), "aisles": catalogue.aisles()}
 
 
 @app.get("/products/barcode/{barcode}", tags=["products"])
