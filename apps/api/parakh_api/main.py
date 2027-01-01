@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from decimal import Decimal
+
 import logging
 import time
 from contextlib import asynccontextmanager
@@ -20,7 +22,10 @@ from .bundled_catalogue import load_bundled_catalogue
 from .catalogue import CatalogueProvider, CatalogueUnavailableError, DiscoveryProduct, IndiaFirstCatalogueProvider, OpenFoodFactsProvider
 from .errors import ApiError, ErrorResponse, error_response
 from .news import NewsService
-from .intelligence.health import assess
+from .intelligence.additive_codes import consolidate
+from .intelligence.health import assess, measurement_unit
+from .label_checks import label_check
+from .nutrition import MeasurementBasis, parse_amount
 from .nutrition_ocr import NutritionOcrError, extract_ingredient_text, extract_nutrition_candidates
 from .barcodes import BarcodeValidationError, normalize_barcode
 from .persistence.database import session_factory_for
@@ -75,9 +80,32 @@ def catalogue_provider(request: Request) -> CatalogueProvider:
     return request.app.state.catalogue_provider
 
 
+def _size(amount: tuple[Decimal, str] | None) -> dict[str, object] | None:
+    return None if amount is None else {"value": float(amount[0]), "unit": amount[1]}
+
+
+def _valid_barcode(barcode: str | None) -> bool:
+    if not barcode or not barcode.isdigit() or len(barcode) not in (8, 12, 13):
+        return False
+    try:
+        normalize_barcode(barcode)
+    except BarcodeValidationError:
+        return False
+    return True
+
+
 def discovery_payload(product: DiscoveryProduct) -> dict[str, object]:
     """Keep provider provenance attached to every discovery result."""
+    basis = next((observation.basis for observation in product.nutrition), None)
+    unit = "ml" if basis is MeasurementBasis.PER_100_ML else measurement_unit(product.quantity)
+    serving, pack = parse_amount(product.serving_size), parse_amount(product.quantity)
+    # A size in the other unit cannot be used: converting g to ml would need the density.
+    serving = serving if serving and serving[1] == unit else None
+    pack = pack if pack and pack[1] == unit else None
     return {
+        "nutrition_unit": unit,
+        "serving_amount": _size(serving),
+        "pack_amount": _size(pack),
         "name": product.name,
         "barcode": product.barcode,
         "brand": product.brand,
@@ -92,14 +120,18 @@ def discovery_payload(product: DiscoveryProduct) -> dict[str, object]:
         "nutrition_image_url": product.nutrition_image_url,
         "quantity": product.quantity,
         "serving_size": product.serving_size,
-        "additives": list(product.additives),
+        "additives": list(consolidate(product.additives)),
+        "additives_listed": list(product.additives),
+        "barcode_valid": _valid_barcode(product.barcode),
+        "label_check": label_check(product.barcode),
         "aisle": product.aisle,
         "health": assess(
             name=product.name, category=product.source_category, quantity=product.quantity,
             ingredients=product.ingredients, additives=product.additives,
-            nutrients={observation.nutrient_id: observation.value for observation in product.nutrition if observation.value is not None},
+            nutrients={observation.nutrient_id: observation.value for observation in product.nutrition if observation.usable},
+            unit=unit, serving=serving[0] if serving else None,
         ),
-        "nutrition": {observation.original_field or observation.nutrient_id: float(observation.value) for observation in product.nutrition if observation.value is not None},
+        "nutrition": {observation.original_field: float(observation.value) for observation in product.nutrition if observation.original_field and observation.value is not None},
         "nutrition_observations": [observation.payload() for observation in product.nutrition],
         "source": {
             "kind": "catalogue_provider",

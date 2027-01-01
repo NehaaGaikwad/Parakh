@@ -26,7 +26,6 @@ h3 { font-size: 17px; }
 /* header */
 .site-header { position: sticky; top: 0; z-index: 30; background: #fffdf9f2; backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
 .header-row { display: flex; align-items: center; gap: 24px; padding-block: 12px; }
-.brand img { display: block; width: 150px; height: 52px; object-fit: contain; object-position: left center; mix-blend-mode: multiply; }
 .search { position: relative; flex: 1; max-width: 620px; margin-inline: auto; }
 .search form { display: flex; align-items: center; gap: 10px; padding: 11px 18px; border: 1px solid var(--line); border-radius: 999px; background: #fff; color: var(--muted); box-shadow: var(--shadow); }
 .search form:focus-within { border-color: var(--forest-2); }
@@ -246,8 +245,7 @@ tbody tr:last-child > * { border-bottom: 0; }
 @media (max-width: 620px) {
   .wrap { width: min(1200px, 100% - 28px); }
   .header-row { flex-wrap: wrap; gap: 10px; justify-content: space-between; }
-  .brand img { width: 118px; height: 40px; }
-  .search { order: 3; flex-basis: 100%; }
+    .search { order: 3; flex-basis: 100%; }
   .product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 11px; }
   .card-photo { height: 150px; padding: 10px; }
   .aisle-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -325,3 +323,73 @@ tbody tr:last-child > * { border-bottom: 0; }
 .flags { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 7px; }
 .flags i { padding: 2px 8px; border-radius: 999px; background: #fcebe6; color: #a3321a; font-size: 11px; font-style: normal; font-weight: 700; }
 @keyframes grow { from { width: 0; } }
+
+/* Nutrition table: quantity switch, provenance and uncertainty */
+.panels.single { grid-template-columns: minmax(0, 1fr); }
+.basis-switch { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+.basis-switch button { border: 1px solid rgba(0, 0, 0, .18); background: transparent; color: inherit; border-radius: 999px; padding: 8px 14px; font: inherit; font-size: .88rem; cursor: pointer; }
+.basis-switch button.active { background: #173f2f; border-color: #173f2f; color: #fff; }
+.basis-switch button:disabled { opacity: .4; cursor: not-allowed; }
+.basis-custom { display: inline-flex; align-items: center; gap: 8px; margin: 4px 0; }
+.basis-custom input { width: 110px; padding: 8px 10px; border-radius: 8px; border: 1px solid rgba(0, 0, 0, .2); font: inherit; }
+.table-scroll { overflow-x: auto; }
+.nutrition-panel td small { display: block; opacity: .7; font-size: .76rem; }
+.nutrition-panel td small.issue { opacity: 1; color: #a4361c; }
+.muted { opacity: .55; }
+.shares { display: grid; gap: 3px; margin: 8px 0; }
+.shares > small { opacity: .7; }
+.shares div { display: flex; justify-content: space-between; gap: 12px; }
+
+/* Brand lockup */
+.brand { text-decoration: none; }
+.brand-lockup { display: flex; align-items: center; gap: 12px; }
+.brand-art { position: relative; display: block; flex: none; }
+.brand-art img { display: block; width: 100%; height: auto; }
+.brand-mark { width: 76px; filter: drop-shadow(0 6px 10px #17251d2e); transition: transform .35s ease; }
+.brand:hover .brand-mark { transform: translateY(-2px) rotate(-4deg) scale(1.05); }
+.brand-text { display: grid; justify-items: center; gap: 2px; }
+.brand-word { width: 108px; }
+.brand-text small { font-family: var(--serif); font-weight: 700; font-size: 12px; letter-spacing: .02em; white-space: nowrap; color: var(--forest); }
+/* The sweep is masked by the artwork, so light only falls on the logo itself. */
+.brand-art::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(110deg, transparent 38%, #ffffffb3 50%, transparent 62%) 150% 0 / 260% 100% no-repeat; -webkit-mask: var(--art) center / 100% 100% no-repeat; mask: var(--art) center / 100% 100% no-repeat; animation: brand-shine 5s ease-in-out infinite; }
+.brand-mark { --art: url("/assets/branding/parakh-mark.webp"); }
+.brand-word { --art: url("/assets/branding/parakh-word.webp"); }
+@keyframes brand-shine { 0%, 55% { background-position: 150% 0; } 90%, 100% { background-position: -50% 0; } }
+.footer-grid .footer-brand { display: inline-block; padding: 10px 16px; background: #fffdf8; border-radius: 16px; }
+@media (max-width: 760px) {
+  .brand-lockup { gap: 7px; }
+  .brand-mark { width: 50px; }
+  .brand-word { width: 70px; }
+  .brand-text small { font-size: 8.5px; }
+}
+@media (prefers-reduced-motion: reduce) { .brand-art::after { display: none; } }
+
+/* Provenance, ingredient notes and narrow screens */
+.panel { min-width: 0; }
+.ingredient-text { max-width: 78ch; font-size: 15.5px; overflow-wrap: break-word; }
+.additive-list li > span { min-width: 0; overflow-wrap: anywhere; }
+.verify { display: inline-block; margin: 0 0 14px; padding: 5px 12px; border-radius: 999px; background: #efeade; font-size: 12px; font-weight: 600; color: var(--muted); }
+.verify.warn { background: #fcebe6; color: #a4361c; }
+.allergens .notice { margin-bottom: 10px; }
+.badge { display: inline-block; padding: 2px 9px; border-radius: 999px; background: var(--leaf); font-size: 11.5px; font-weight: 600; }
+.badge.calculated { background: #e8f1f7; color: #2d5873; }
+.nutrition-panel th small { display: block; font-weight: 500; font-size: .76rem; opacity: .75; }
+.health-sub { margin: 28px 0 6px; }
+.conditions-label { display: block; margin-bottom: 6px; color: var(--muted); }
+.label-check ul { margin: 0; padding-left: 18px; line-height: 1.7; }
+@media (max-width: 680px) {
+  .nutrition-table table, .nutrition-table tbody, .nutrition-table tr, .nutrition-table th, .nutrition-table td { display: block; }
+  .nutrition-table thead { display: none; }
+  .nutrition-table tr { padding: 10px 0; border-bottom: 1px solid var(--line); }
+  .nutrition-table th, .nutrition-table td { border: 0; padding: 2px 0; }
+  .nutrition-table td { display: flex; justify-content: space-between; align-items: baseline; gap: 14px; text-align: right; }
+  .nutrition-table td::before { content: attr(data-label); flex: none; font-weight: 500; color: var(--muted); }
+  .nutrition-table td small { text-align: right; }
+}
+.nutrition-panel th small, .nutrition-panel td small { text-transform: none; letter-spacing: 0; }
+.highlights small + small { display: block; }
+
+/* Aisle cards: artwork runs to the card edge; its subjects sit to the right. */
+.aisle-photo { height: auto; aspect-ratio: 4 / 3; margin: -12px -12px 12px; overflow: hidden; border-radius: calc(var(--radius) - 1px) calc(var(--radius) - 1px) 0 0; background: #e9dfd0; }
+.aisle-photo img { display: block; object-position: right center; border-radius: 0; filter: none; }
+.aisle-grid a:hover .aisle-photo img { scale: 1.07; translate: 0 0; }

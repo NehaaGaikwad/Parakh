@@ -35,8 +35,9 @@ class CatalogueBrowseTests(unittest.TestCase):
         self.assertEqual(aisle_for("Peanut butters", "Crunchy"), "spreads-sauces")
 
     def test_open_food_facts_sodium_grams_become_milligrams(self) -> None:
-        (sodium,) = normalize_nutrition({"sodium_100g": 1.2}, provider="open_food_facts", retrieved_at=datetime.now(UTC))
+        sodium, salt = normalize_nutrition({"sodium_100g": 1.2}, provider="open_food_facts", retrieved_at=datetime.now(UTC))
         self.assertEqual((float(sodium.value), sodium.unit), (1200.0, "mg"))
+        self.assertEqual((float(salt.value), salt.unit), (3.0, "g"))
 
     def test_live_search_reads_the_search_service_shape(self) -> None:
         provider = OpenFoodFactsProvider()

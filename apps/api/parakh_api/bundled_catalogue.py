@@ -7,14 +7,15 @@ import html
 import json
 import unicodedata
 from collections import Counter
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from datetime import datetime
 from functools import lru_cache
 from pathlib import Path
 
 from .aisles import AISLES, aisle_for
 from .catalogue import DiscoveryProduct
-from .nutrition import normalize_nutrition
+from .intelligence.health import measurement_unit
+from .nutrition import MeasurementBasis, NutritionObservation, normalize_nutrition
 
 
 @dataclass(frozen=True, slots=True)
@@ -105,7 +106,19 @@ def _load_json(path: Path) -> dict:
     return payload if isinstance(payload, dict) else {}
 
 
-def _product(row: dict, detail: dict, fallback_image: str | None, source: dict, retrieved_at: datetime) -> DiscoveryProduct:
+def _nutrition(nutriments: dict, detail: dict, added: dict, retrieved_at: datetime) -> tuple[NutritionObservation, ...]:
+    basis = MeasurementBasis.PER_100_ML if measurement_unit(detail.get("quantity"), detail.get("nutrition_data_per")) == "ml" else MeasurementBasis.PER_100_G
+    extra = added.get("nutriments", {})
+    nutriments = {**nutriments, **extra}
+    estimated = tuple(f"{key}" for key in added.get("estimated", ()))
+    observations = normalize_nutrition(nutriments, provider="open_food_facts", retrieved_at=retrieved_at, basis=basis, estimated=estimated)
+    if not extra:
+        return observations
+    fetched = datetime.fromisoformat(added["retrieved_at"])
+    return tuple(replace(item, retrieved_at=fetched) if item.original_field in extra else item for item in observations)
+
+
+def _product(row: dict, detail: dict, fallback_image: str | None, source: dict, retrieved_at: datetime, added: dict) -> DiscoveryProduct:
     barcode = row["barcode"]
     # The seed cannot tell "zero" from "not supplied", so its zeros are dropped; detailed values keep real zeros.
     nutriments = detail.get("nutriments") or {key: value for key, value in (row.get("nutrition") or {}).items() if value != 0}
@@ -125,7 +138,7 @@ def _product(row: dict, detail: dict, fallback_image: str | None, source: dict, 
         retrieved_at=retrieved_at,
         catalogue_tier="bundled_india",
         ingredients=ingredients,
-        nutrition=normalize_nutrition(nutriments, provider="open_food_facts", retrieved_at=retrieved_at),
+        nutrition=_nutrition(nutriments, detail, added, retrieved_at),
         allergens=tuple(detail.get("allergens") or (item for item in row.get("allergens", []) if isinstance(item, str) and item.strip())),
         image_url=detail.get("image_url") or fallback_image or row.get("image_url"),
         thumbnail_url=detail.get("thumbnail_url"),
@@ -146,6 +159,7 @@ def load_bundled_catalogue() -> BundledCatalogue:
     details = _load_json(path.with_name("openfoodfacts-india-details.json.gz"))
     detailed = details.get("products", {})
     images = _load_json(path.parents[1] / "enrichment" / "openfoodfacts-india-images.json").get("images", {})
+    added = _load_json(path.with_name("openfoodfacts-india-product-extras.json.gz")).get("products", {})
     source = payload["source"]
     seeded_at = datetime.fromisoformat(source["retrieved_at"])
     detailed_at = datetime.fromisoformat(details["retrieved_at"]) if details.get("retrieved_at") else seeded_at
@@ -156,6 +170,7 @@ def load_bundled_catalogue() -> BundledCatalogue:
             (images.get(row["barcode"]) or {}).get("image_url"),
             source,
             detailed_at if row["barcode"] in detailed else seeded_at,
+            added.get(row["barcode"], {}),
         )
         for row in payload["products"]
         if row.get("name") and row.get("barcode")

@@ -2,14 +2,15 @@ import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { api, type DiscoveryProduct } from "../api/client";
 import { HealthWatch } from "../components/HealthWatch";
+import { NutritionPanel } from "../components/NutritionPanel";
 import { Icon } from "../components/Icon";
 import { ProductCard, ProductGrid } from "../components/ProductCard";
 import { ProductImage } from "../components/ProductImage";
 import { describeAdditive } from "../lib/additives";
-import { formatValue, NUTRIENT_LABELS } from "../lib/nutrition";
+import { formatValue, NUTRIENT_LABELS, observation } from "../lib/nutrition";
 import { getLocal, HISTORY, removeLocal, SAVED, saveLocal } from "../lib/recent";
 
-const HIGHLIGHTS = ["energy", "protein", "sugars", "fat", "salt"];
+const HIGHLIGHTS = ["energy", "sugars", "added_sugars", "sodium"];
 
 function Gallery({ product }: { product: DiscoveryProduct }) {
   const shots = [
@@ -46,7 +47,6 @@ function ProductView({ product }: { product: DiscoveryProduct }) {
     if (saved) removeLocal(SAVED, product.barcode ?? ""); else saveLocal(SAVED, product);
     setSaved(!saved);
   };
-  const rows = Object.keys(NUTRIENT_LABELS).filter((key) => formatValue(product, key));
   const highlights = HIGHLIGHTS.filter((key) => formatValue(product, key));
 
   return (
@@ -58,26 +58,34 @@ function ProductView({ product }: { product: DiscoveryProduct }) {
           <span className="eyebrow">{product.brand ?? "Brand not listed"}</span>
           <h1>{product.name}</h1>
           <p className="product-subtitle">{[product.quantity, product.source_category].filter(Boolean).join(" · ")}</p>
+          <p className={`verify ${product.label_check?.differences.length ? "warn" : ""}`}>{product.label_check ? (product.label_check.differences.length ? "Compared with the pack photo: differences found" : "Compared with the pack photo") : "Community record · not verified against a pack"}{product.barcode_valid === false && " · barcode fails its check digit"}</p>
           <div className="actions">
             <button type="button" className="primary-button" aria-pressed={saved} onClick={toggleSaved}><Icon name={saved ? "check" : "bookmark"} /> {saved ? "Saved" : "Save product"}</button>
             <Link className="ghost-button" to={`/compare?ids=${product.barcode}`}><Icon name="compare" /> Compare</Link>
           </div>
-          {highlights.length > 0 && <><div className="highlights">{highlights.map((key) => <div key={key}><b>{formatValue(product, key)}</b><small>{NUTRIENT_LABELS[key]}</small></div>)}</div><p className="fineprint">Per 100 g or 100 ml, as supplied by the catalogue.</p></>}
+          {highlights.length > 0 && <><div className="highlights">{highlights.map((key) => <div key={key}><b>{formatValue(product, key)}</b><small>{NUTRIENT_LABELS[key]}</small>{key === "sodium" && observation(product, "salt") && <small>= {formatValue(product, "salt")} salt</small>}</div>)}</div><p className="fineprint">Per 100 {product.nutrition_unit ?? "g"}, from Open Food Facts; see the table below for sources and calculated values.</p></>}
           <div className="allergens">
             <h2>Allergens listed</h2>
+            {product.label_check?.allergen_warning && <div className="notice" role="alert"><b>{product.label_check.allergen_warning}</b> The catalogue record does not list these.</div>}
             {product.allergens?.length ? <div className="tags warn">{product.allergens.map((item) => <span key={item}>{item}</span>)}</div> : <p>None listed in this record. That does not mean the product is allergen-free — check the pack.</p>}
           </div>
         </div>
       </div>
 
+      <NutritionPanel product={product} />
+
+      {product.label_check && (
+        <section className="block panel label-check">
+          <h2>Pack photo check</h2>
+          {product.label_check.differences.length > 0 && <><h3>Where the record and the pack differ</h3><ul>{product.label_check.differences.map((text) => <li key={text}>{text}</li>)}</ul></>}
+          <h3>What matched</h3><ul>{product.label_check.confirmed.map((text) => <li key={text}>{text}</li>)}</ul>
+          <p className="fineprint">{product.label_check.method} Pack dated {product.label_check.pack_dated}; checked {product.label_check.checked_on}. Recipes change. <a href={product.label_check.photo_url} target="_blank" rel="noreferrer">Open the photo</a></p>
+        </section>
+      )}
+
       <HealthWatch product={product} />
 
-      <div className="panels">
-        <section className="panel">
-          <h2>Nutrition</h2>
-          {rows.length ? <table><thead><tr><th>Nutrient</th><th>Per 100 g / ml</th></tr></thead><tbody>{rows.map((key) => <tr key={key}><th scope="row">{NUTRIENT_LABELS[key]}</th><td>{formatValue(product, key)}</td></tr>)}</tbody></table> : <p>Nutrition values have not been supplied for this product.</p>}
-          {product.serving_size && <p className="fineprint">Declared serving size: {product.serving_size}</p>}
-        </section>
+      <div className="panels single">
         <section className="panel">
           <h2>Ingredients</h2>
           <p className="ingredient-text">{product.ingredients.length ? product.ingredients.join(", ") : "The ingredient list has not been supplied for this product."}</p>
@@ -85,7 +93,7 @@ function ProductView({ product }: { product: DiscoveryProduct }) {
             <>
               <h3>Additives identified</h3>
               <ul className="additive-list">{product.additives.map((code) => { const item = describeAdditive(code); return <li key={code}><b>{item.code}</b><span>{item.name ?? "Name not in our list"}{item.role && <small>{item.role}</small>}</span></li>; })}</ul>
-              <p className="fineprint">Identifying an additive says nothing by itself about safety for any individual.</p>
+              <p className="fineprint">Identified by Open Food Facts from the ingredient text; names and typical roles are from Parakh’s list. A class and its sub-type are shown once. This says nothing by itself about safety.</p>
             </>
           )}
         </section>

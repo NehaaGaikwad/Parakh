@@ -1,8 +1,18 @@
 export type ApiHealth = { status: "ok" | "ready"; service: string; version?: string };
-export type Concern = { id: string; component: string; level: "high" | "moderate" | "note"; detail: string; daily_percent: number | null; effect: string; conditions: string[]; source_label: string; source_url: string };
-export type HealthSummary = { concerns: Concern[]; not_supplied: string[]; threshold_source: { label: string; url: string } };
+export type Concern = { kind: "nutrient" | "ingredient"; conditions_label: string; also_linked: string[]; id: string; component: string; level: "high" | "moderate" | "note"; detail: string; daily_percent: number | null; daily_nutrient: string | null; threshold: string | null; effect: string; conditions: string[]; source_label: string; source_url: string };
+export type DailyReference = { authority: string; title: string; url: string; notified: string; edition: string; population: string; definition: string; values: Record<string, { amount: number; unit: string }> };
+export type HealthSummary = { concerns: Concern[]; not_supplied: string[]; unclassified_reason: string | null; threshold_source: { label: string; url: string }; reference: DailyReference };
+export type LabelCheck = { checked_on: string; method: string; photo_url: string; pack_dated: string; confirmed: string[]; differences: string[]; allergen_warning?: string };
+export type SizeAmount = { value: number; unit: "g" | "ml" };
+export type NutritionIssue = "salt_sodium_conflict" | "implausible_value" | "exceeds_parent_nutrient" | "provider_estimate";
 export type DiscoveryProduct = {
   health?: HealthSummary;
+  barcode_valid?: boolean;
+  additives_listed?: string[];
+  label_check?: LabelCheck | null;
+  nutrition_unit?: "g" | "ml";
+  serving_amount?: SizeAmount | null;
+  pack_amount?: SizeAmount | null;
   name: string;
   barcode: string | null;
   brand: string | null;
@@ -20,7 +30,7 @@ export type DiscoveryProduct = {
   additives?: string[];
   aisle?: string | null;
   nutrition: Record<string, number> | null;
-  nutrition_observations?: { nutrient_id: string; value: string | null; unit: string | null; basis: "per_100g" | "per_100ml" | "per_serving" | "per_package" | "unknown"; original_field: string | null }[];
+  nutrition_observations?: { nutrient_id: string; value: string | null; unit: string | null; basis: "per_100g" | "per_100ml" | "per_serving" | "per_package" | "unknown"; original_field: string | null; original_value?: string | null; original_unit?: string | null; derivation?: string | null; issues?: NutritionIssue[]; source_provider?: string; retrieved_at?: string; review_state?: string }[];
   source: { kind: "catalogue_provider"; provider: "open_food_facts"; provider_product_id: string; locator: string; title: string; retrieved_at: string };
 };
 export type Aisle = { slug: string; label: string; count: number; image_url: string | null };

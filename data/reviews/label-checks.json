@@ -1,0 +1,17 @@
+{
+  "8901058005233": {
+    "checked_on": "2027-01-01",
+    "method": "Catalogue record compared with the pack photos uploaded to Open Food Facts, read by an AI assistant. Not checked against a physical pack, and the photos do not show the barcode.",
+    "photo_url": "https://images.openfoodfacts.org/images/products/890/105/800/5233/ingredients_en.17.full.jpg",
+    "pack_dated": "June 2025",
+    "confirmed": [
+      "One serving is 11.9 g and the pack holds one serving.",
+      "Energy, protein, carbohydrate, total sugars, added sugars, total, saturated and trans fat, and sodium per 100 g match the record."
+    ],
+    "differences": [
+      "The pack's allergen note also names sesame, and says it may contain nuts. The record lists neither.",
+      "The pack lists raising agent 500(ii). The record's ingredient text leaves the number out."
+    ],
+    "allergen_warning": "The pack photo also shows: contains sesame; may contain nuts."
+  }
+}

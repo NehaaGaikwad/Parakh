@@ -1,10 +1,10 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { api, type AisleList, type DiscoveryProduct } from "../api/client";
+import { api, type AisleList } from "../api/client";
 import { Icon } from "../components/Icon";
-import { CardSkeletons, ProductCard, ProductGrid } from "../components/ProductCard";
+import { ProductCard, ProductGrid } from "../components/ProductCard";
 import { NewsList } from "../components/News";
-import { hasPhoto, photo } from "../lib/photos";
+import { aisleImage } from "../lib/photos";
 import { useCountUp } from "../lib/motion";
 import { getLocal, HISTORY } from "../lib/recent";
 
@@ -15,17 +15,11 @@ function Stat({ value, label }: { value: number; label: string }) {
 
 export function HomePage() {
   const [catalogue, setCatalogue] = useState<AisleList | null>(null);
-  const [popular, setPopular] = useState<DiscoveryProduct[] | null>(null);
   const [failed, setFailed] = useState(false);
   const recent = getLocal(HISTORY).slice(0, 4);
 
   useEffect(() => {
     api.listAisles().then(setCatalogue).catch(() => setFailed(true));
-    api.browseProducts({ pageSize: 48 }).then((found) => {
-      // Several pack sizes of one product are separate records; show each product once here.
-      const unique = new Map(found.results.map((item) => [`${item.brand} ${item.name}`.toLowerCase(), item]));
-      setPopular([...unique.values()].slice(0, 10));
-    }).catch(() => setFailed(true));
   }, []);
 
   return (
@@ -56,17 +50,12 @@ export function HomePage() {
         <div className="aisle-grid">
           {catalogue?.aisles.map((aisle) => (
             <Link key={aisle.slug} to={`/products?aisle=${aisle.slug}`}>
-              <span className="aisle-photo">{(hasPhoto(aisle.slug) || aisle.image_url) && <img src={hasPhoto(aisle.slug) ? photo(aisle.slug) : aisle.image_url!} alt="" loading="lazy" />}</span>
+              <span className="aisle-photo">{(aisleImage(aisle.slug) ?? aisle.image_url) && <img src={(aisleImage(aisle.slug) ?? aisle.image_url)!} alt="" loading="lazy" />}</span>
               <b>{aisle.label}</b><small>{aisle.count.toLocaleString("en-IN")} products</small>
             </Link>
           ))}
           {catalogue && <Link className="aisle-all" to="/products"><b>All products</b><small>{catalogue.total.toLocaleString("en-IN")} in the catalogue</small><Icon name="arrow" /></Link>}
         </div>
-      </section>
-
-      <section className="block">
-        <div className="block-head"><h2>Popular right now</h2><Link to="/products">See more <Icon name="arrow" size={15} /></Link></div>
-        {popular ? <ProductGrid>{popular.map((product) => <ProductCard key={product.barcode} product={product} />)}</ProductGrid> : !failed && <CardSkeletons />}
       </section>
 
       <section className="block">

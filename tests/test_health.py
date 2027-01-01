@@ -24,7 +24,8 @@ class HealthTests(unittest.TestCase):
     def test_bands_and_share_of_daily_value(self) -> None:
         result = run(sugars="30", sodium="200", saturated_fat="1")
         self.assertEqual(levels(result), {"sugars": "high", "sodium": "moderate"})
-        self.assertEqual(result["concerns"][0]["daily_percent"], 60)
+        # Total sugars have no reference value; sodium 200 mg is 10 % of 2000 mg.
+        self.assertEqual([item["daily_percent"] for item in result["concerns"]], [None, 10])
 
     def test_drinks_use_halved_thresholds(self) -> None:
         self.assertEqual(levels(run("Cola", quantity="250 ml", sugars="12"))["sugars"], "high")
@@ -36,14 +37,14 @@ class HealthTests(unittest.TestCase):
     def test_missing_values_are_reported_not_treated_as_zero(self) -> None:
         result = run()
         self.assertEqual(result["concerns"], [])
-        self.assertIn("sugar", result["not_supplied"])
+        self.assertIn("total sugars", result["not_supplied"])
 
     def test_impossible_values_are_ignored(self) -> None:
         self.assertEqual(run(sugars="450")["concerns"], [])
 
     def test_ingredient_flags(self) -> None:
         found = levels(run(ingredients="hydrogenated vegetable fat, colour (INS 102)", additives=("E951",)))
-        self.assertEqual(set(found), {"hydrogenated", "colours", "aspartame", "sweeteners"})
+        self.assertEqual(found, {"hydrogenated": "note", "colours": "note", "sweeteners": "note"})
         self.assertNotIn("hydrogenated", levels(run(ingredients="non-hydrogenated fat")))
 
 

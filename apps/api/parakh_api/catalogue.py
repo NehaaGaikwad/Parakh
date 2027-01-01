@@ -19,7 +19,7 @@ from urllib.parse import quote
 from urllib.parse import urlparse
 from urllib.request import Request, urlopen
 
-from .nutrition import NutritionObservation, normalize_nutrition
+from .nutrition import MeasurementBasis, NutritionObservation, normalize_nutrition
 
 logger = logging.getLogger("parakh.catalogue")
 
@@ -130,7 +130,11 @@ class OpenFoodFactsProvider:
             return None
         if payload.get("status") == 0:
             return None
-        return self._to_product(payload.get("product"), datetime.now(UTC))
+        product = self._to_product(payload.get("product"), datetime.now(UTC))
+        if product and (product.barcode or "").lstrip("0") != barcode.lstrip("0"):
+            logger.warning("catalogue.barcode_mismatch")
+            return None
+        return product
 
     async def _get_json(self, path: str, *, absolute: bool = False) -> dict[str, Any]:
         url = path if absolute else f"{self.base_url}{path}"
@@ -178,7 +182,11 @@ class OpenFoodFactsProvider:
             source_locator=f"{self.base_url}/product/{quote(product_id)}",
             retrieved_at=retrieved_at,
             ingredients=tuple(filter(None, (self._text(raw.get("ingredients_text")),))),
-            nutrition=normalize_nutrition(raw.get("nutriments"), provider="open_food_facts", retrieved_at=retrieved_at),
+            nutrition=normalize_nutrition(
+                raw.get("nutriments"), provider="open_food_facts", retrieved_at=retrieved_at,
+                basis=MeasurementBasis.PER_100_ML if raw.get("nutrition_data_per") == "100ml" else MeasurementBasis.PER_100_G,
+                estimated=("added-sugars_100g",) if (raw.get("nutriments") or {}).get("added-sugars_modifier") else (),
+            ),
             allergens=self._allergens(raw),
             image_url=self._image_url(raw),
             thumbnail_url=self._text(raw.get("image_front_small_url")),

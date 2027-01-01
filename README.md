@@ -100,6 +100,6 @@ npm.cmd run build --workspace @parakh/web
 
 ## Data and deployment
 
-The bundled catalogue is derived from an India-focused Open Food Facts snapshot and is used for discovery only. Photos and label details are stored in `data/seeds/openfoodfacts-india-details.json.gz`; refresh them with `python scripts/fetch_catalogue_details.py --refresh`. See [data licences](docs/data-licenses.md) and [third-party notices](docs/third-party-notices.md).
+The bundled catalogue is derived from an India-focused Open Food Facts snapshot and is used for discovery only. Photos and label details are stored in `data/seeds/openfoodfacts-india-details.json.gz`; refresh them with `python scripts/fetch_catalogue_details.py --refresh`. Added sugars and trans fat are fetched separately with `python scripts/fetch_product_extras.py` (resumable). Nutrition rules are in [nutrition](docs/architecture/nutrition.md). See [data licences](docs/data-licenses.md) and [third-party notices](docs/third-party-notices.md).
 
 For the Docker/Render configuration and required environment variables, see [Render deployment](docs/deployment-render.md).

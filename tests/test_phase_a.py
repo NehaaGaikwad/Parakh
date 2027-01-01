@@ -33,8 +33,9 @@ class FailingProvider(StaticProvider):
 class PhaseATests(unittest.TestCase):
     def test_nutrition_preserves_zero_and_rejects_negative_or_missing(self):
         observations = normalize_nutrition({"salt100g": 0, "sugars100g": -1, "proteins100g": None}, provider="test", retrieved_at=datetime.now(UTC))
-        self.assertEqual(len(observations), 1)
-        self.assertEqual(observations[0].nutrient_id, "salt")
+        # Sodium is derived from the supplied zero salt; negative and missing values stay absent.
+        self.assertEqual([item.nutrient_id for item in observations], ["salt", "sodium"])
+        self.assertIsNotNone(observations[1].derivation)
         self.assertEqual(str(observations[0].value), "0")
 
     def test_canonical_nutrition_has_explicit_basis(self):
@@ -44,7 +45,7 @@ class PhaseATests(unittest.TestCase):
 
     def test_nutrition_normalizes_extended_comparison_fields_without_inventing_missing_values(self):
         observations = normalize_nutrition({"fat_100g": 4, "carbohydrates_100g": 18, "sodium_100g": 210, "added_sugars_100g": None}, provider="test", retrieved_at=datetime.now(UTC))
-        self.assertEqual([(item.nutrient_id, item.unit) for item in observations], [("fat", "g"), ("carbohydrates", "g"), ("sodium", "mg")])
+        self.assertEqual([(item.nutrient_id, item.unit) for item in observations], [("fat", "g"), ("carbohydrates", "g"), ("sodium", "mg"), ("salt", "g")])
 
     def test_barcode_validation_preserves_leading_zero_and_rejects_bad_check_digit(self):
         self.assertEqual(normalize_barcode("01234565"), "01234565")

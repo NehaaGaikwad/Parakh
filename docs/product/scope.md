@@ -60,5 +60,4 @@ The initial labelled evaluation set will contain at least 60 hand-checked images
 
 ## Health watch (added 2027-01-01)
 
-Product pages flag nutrients and ingredients worth limiting and name the conditions that official bodies link to regularly consuming too much of them. Rules and sources live in `apps/api/parakh_api/intelligence/health.py`. "High"/"moderate" bands are UK front-of-pack criteria, not Indian law. Missing values are reported as not checked. The wording and rules have not had expert or legal review; that is required before commercial release.
-
+Product pages flag nutrients and ingredients worth limiting and name the conditions that official bodies link to regularly consuming too much of them. Calculations, reference values and bands are described in [nutrition](../architecture/nutrition.md). The wording and rules have not had expert or legal review; that is required before commercial release.

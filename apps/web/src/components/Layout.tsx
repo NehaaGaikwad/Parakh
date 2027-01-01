@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Link, NavLink, useLocation, useNavigate } from "react-router-dom";
 import { api, type DiscoveryProduct } from "../api/client";
 import { useAuth } from "../auth/AuthContext";
+import { Brand } from "./Brand";
 import { usePointerTilt } from "../lib/motion";
 import { Icon, type IconName } from "./Icon";
 import { ProductImage } from "./ProductImage";
@@ -99,7 +100,7 @@ export function Layout({ children }: { children: ReactNode }) {
     <>
       <header className="site-header">
         <div className="wrap header-row">
-          <Link className="brand" to="/"><img src="/assets/branding/parakh-logo.webp" alt="Parakh — Know Your Food" /></Link>
+          <Link className="brand" to="/" aria-label="Parakh — Know Your Food, home"><Brand /></Link>
           <SearchBar />
           <ProfileMenu />
         </div>
@@ -110,7 +111,7 @@ export function Layout({ children }: { children: ReactNode }) {
       <main className="wrap page"><div className="page-enter" key={pathname}>{children}</div></main>
       <footer className="site-footer">
         <div className="wrap footer-grid">
-          <div><b>Parakh</b><p>Evidence-led label information for packaged food in India.</p></div>
+          <div><Link className="brand footer-brand" to="/"><Brand /></Link><p>Evidence-led label information for packaged food in India.</p></div>
           <div><b>Explore</b><Link to="/products">All products</Link><Link to="/compare">Compare</Link><Link to="/insights">Label insights</Link></div>
           <div><b>Good to know</b><p>Catalogue records are community data and have not been checked against the pack. Always read the label; this is not medical advice.</p></div>
         </div>

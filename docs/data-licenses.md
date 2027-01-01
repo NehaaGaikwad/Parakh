@@ -14,3 +14,5 @@ This catalogue is not a Parakh-reviewed label dataset. Every result remains `not
 ## Product details and photographs
 
 `data/seeds/openfoodfacts-india-details.json.gz` holds names, label details and image links fetched from the Open Food Facts search service by `scripts/fetch_catalogue_details.py`. The data is ODbL v1.0. Product photographs are hotlinked from `images.openfoodfacts.org` and are licensed CC BY-SA 3.0 by their contributors; keep the on-site attribution wherever they are shown. Packaging artwork and brand marks in those photographs remain the property of their owners.
+
+`data/seeds/openfoodfacts-india-product-extras.json.gz` holds added-sugar and trans-fat values read from individual Open Food Facts product records by `scripts/fetch_product_extras.py` (ODbL v1.0).

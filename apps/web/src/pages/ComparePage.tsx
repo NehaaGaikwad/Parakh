@@ -40,7 +40,7 @@ export function ComparePage() {
 
   const select = (next: string[]) => { setError(""); setParams(next.length ? { ids: next.join(",") } : {}); };
   const pair = ids.map((id) => products[id]).filter(Boolean);
-  const nutrients = pair.length === 2 ? Object.keys(NUTRIENT_LABELS).filter((nutrient) => observation(pair[0], nutrient) || observation(pair[1], nutrient)) : [];
+  const nutrients = pair.length === 2 ? Object.keys(NUTRIENT_LABELS).filter((nutrient) => !(nutrient === "salt" && pair.every((item) => observation(item, "sodium") && !observation(item, "sodium")?.issues?.length))).filter((nutrient) => observation(pair[0], nutrient) || observation(pair[1], nutrient)) : [];
   const text = (values: string[] | undefined) => (values?.length ? values.join(", ") : "Not supplied");
 
   return (
@@ -62,12 +62,12 @@ export function ComparePage() {
       {pair.length === 2 && (
         <div className="panel compare-scroll">
           <table className="compare-table">
-            <thead><tr><th>Per 100 g / ml</th><th>{pair[0].name}</th><th>{pair[1].name}</th></tr></thead>
+            <thead><tr><th>Per 100 g or ml</th><th>{pair[0].name}</th><th>{pair[1].name}</th></tr></thead>
             <tbody>
               {nutrients.map((nutrient) => {
                 const left = observation(pair[0], nutrient);
                 const right = observation(pair[1], nutrient);
-                return <tr key={nutrient}><th scope="row">{NUTRIENT_LABELS[nutrient]}<small>{canCompareMeasurements(left, right) ? "Directly comparable" : left && right ? "Different basis — do not compare" : "Incomplete data"}</small></th><td>{formatValue(pair[0], nutrient) ?? "Not supplied"}</td><td>{formatValue(pair[1], nutrient) ?? "Not supplied"}</td></tr>;
+                return <tr key={nutrient}><th scope="row">{NUTRIENT_LABELS[nutrient]}<small>{left?.issues?.length || right?.issues?.length ? "Value needs checking" : canCompareMeasurements(left, right) ? "Directly comparable" : left && right ? "Different basis — do not compare" : "Incomplete data"}</small></th>{pair.map((item) => <td key={item.barcode}>{formatValue(item, nutrient) ?? "Not supplied"}{nutrient === "sodium" && observation(item, "salt") && <small className="muted"> (= {formatValue(item, "salt")} salt)</small>}</td>)}</tr>;
               })}
               <tr><th scope="row">Health watch</th>{pair.map((item) => <td key={item.barcode}>{item.health?.concerns.length ? item.health.concerns.map((concern) => `${concern.level === "high" ? "High: " : ""}${concern.component}`).join(", ") : "Nothing flagged in supplied data"}</td>)}</tr>
               <tr><th scope="row">Allergens</th>{pair.map((item) => <td key={item.barcode}>{text(item.allergens)}</td>)}</tr>
