@@ -30,11 +30,38 @@ FEEDS: tuple[tuple[str, str], ...] = (
 )
 RELEVANT = re.compile(
     r"\b(fssai|foods?|nutrition\w*|diets?|dietary|sugar\w*|salt|sodium|trans[- ]?fats?|palm oil|labels?|labelling|additives?|"
-    r"adulterat\w+|packaged|beverages?|soft drinks?|obesity|allerg\w+|protein|contaminat\w+|sweeteners?|preservatives?|junk)\b",
+    r"adulterat\w+|foodborne|food poisoning|pesticide residue\w*|bromate|packaged|beverages?|soft drinks?|obesity|allerg\w+|protein|contaminat\w+|sweeteners?|preservatives?|junk)\b",
     re.IGNORECASE,
 )
 # Commodity-market stories mention food words but say nothing about what people eat.
 MARKET = re.compile(r"\b(prices?|exports?|imports?|tonnes?|futures|stocks|shares|output|harvest|mandi)\b", re.IGNORECASE)
+# "Blood sugar" is a clinical measure, not something in food, so it does not make a story relevant.
+CLINICAL = re.compile(r"\bblood[- ]sugar\b", re.IGNORECASE)
+
+# First match wins. The number is how many days older a story is treated as when ordering,
+# so that regulation and safety news stays above general health advice without hiding fresh items.
+CATEGORIES: tuple[tuple[str, int, re.Pattern[str]], ...] = tuple(
+    (label, penalty, re.compile(pattern, re.IGNORECASE))
+    for label, penalty, pattern in (
+        ("Recall & safety", 0, r"\b(recall\w*|seiz\w+|banned|unsafe|food safety|scare|bromate|excess chemicals)\b"),
+        ("Adulteration", 0, r"\b(adulterat\w+|contaminat\w+|pesticide residue\w*|fake (food|paneer|milk|ghee))\b"),
+        ("Labelling", 0, r"\b(labels?|labelling|front[- ]of[- ]pack)\b"),
+        ("Regulation", 0, r"\b(fssai|regulat\w+|food (law|rules?)|pesticide bill)\b"),
+        ("Foodborne illness", 3, r"\b(food[- ]?borne|food poisoning|water[- ]?borne)\b"),
+        ("Industry", 5, r"\b(packaged|ultra[- ]processed|soft drinks?|sodas?|brands?|industry)\b"),
+        ("Environment", 14, r"\b(effluents?|plastic|pollut\w+|climate)\b"),
+        ("Nutrition research", 5, r"\b(stud(y|ies)|research\w*|lancet|trial)\b"),
+        ("Diet & nutrition", 12, r"\b(nutrition\w*|diets?|dietary)\b"),
+    )
+)
+GENERAL = ("Health", 21)
+
+
+def categorise(title: str) -> tuple[str, int]:
+    """A short topic tag and ordering penalty, judged from the headline alone."""
+    return next(((label, penalty) for label, penalty, pattern in CATEGORIES if pattern.search(title)), GENERAL)
+
+
 REFRESH_SECONDS = 3 * 3600
 RETRY_SECONDS = 10 * 60
 MAX_AGE = timedelta(days=45)
@@ -50,7 +77,7 @@ class Headline:
     published: datetime
 
     def payload(self) -> dict[str, str]:
-        return {"title": self.title, "url": self.url, "source": self.source, "published": self.published.isoformat()}
+        return {"title": self.title, "url": self.url, "source": self.source, "published": self.published.isoformat(), "category": categorise(self.title)[0]}
 
 
 def parse_feed(document: bytes, source: str, *, now: datetime) -> list[Headline]:
@@ -67,7 +94,7 @@ def parse_feed(document: bytes, source: str, *, now: datetime) -> list[Headline]
             continue
         if published.tzinfo is None:
             published = published.replace(tzinfo=UTC)
-        if not title or urlparse(url).scheme not in {"http", "https"} or not RELEVANT.search(title) or MARKET.search(title):
+        if not title or urlparse(url).scheme not in {"http", "https"} or not RELEVANT.search(CLINICAL.sub(" ", title)) or MARKET.search(title):
             continue
         if now - published > MAX_AGE:
             continue
@@ -107,7 +134,7 @@ class NewsService:
             self._next_refresh = time.monotonic() + RETRY_SECONDS  # keep what we already have
             return
         unique = {item.title.casefold(): item for result in results if result for item in result}
-        self.items = tuple(sorted(unique.values(), key=lambda item: item.published, reverse=True)[:MAX_ITEMS])
+        self.items = tuple(sorted(unique.values(), key=lambda item: item.published - timedelta(days=categorise(item.title)[1]), reverse=True)[:MAX_ITEMS])
         self.updated_at = datetime.now(UTC)
         self._next_refresh = time.monotonic() + REFRESH_SECONDS
 

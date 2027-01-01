@@ -11,6 +11,7 @@ export type DiscoveryProduct = {
   additives_listed?: string[];
   label_check?: LabelCheck | null;
   nutrition_unit?: "g" | "ml";
+  basis_confirmed?: boolean;
   serving_amount?: SizeAmount | null;
   pack_amount?: SizeAmount | null;
   name: string;
@@ -34,10 +35,26 @@ export type DiscoveryProduct = {
   source: { kind: "catalogue_provider"; provider: "open_food_facts"; provider_product_id: string; locator: string; title: string; retrieved_at: string };
 };
 export type Aisle = { slug: string; label: string; count: number; image_url: string | null };
-export type AisleList = { total: number; with_image: number; aisles: Aisle[] };
-export type BrowseResponse = { total: number; page: number; page_size: number; results: DiscoveryProduct[] };
-export type BrowseParams = { q?: string; aisle?: string; sort?: "popular" | "name" | "relevance"; page?: number; pageSize?: number };
-export type NewsItem = { title: string; url: string; source: string; published: string };
+export type AisleList = { total: number; with_image: number; uncategorised: number; aisles: Aisle[] };
+export type BrowseResponse = { total: number; page: number; page_size: number; results: DiscoveryProduct[]; sort_basis: "g" | "ml"; ranked: number | null; aisle_counts: Record<string, number> };
+export type SortKey = "popular" | "relevance" | "name" | "name_desc" | `${"energy" | "protein" | "sugars" | "sodium"}_${"asc" | "desc"}`;
+export type BrowseParams = { q?: string; aisle?: string; sort?: SortKey; basis?: "" | "g" | "ml"; page?: number; pageSize?: number };
+export type SwapRow = { nutrient: string; label: string; unit: string; selected: number | null; alternative: number | null; verdict: "better" | "similar" | "worse" | "unknown" | "lower" | "higher" };
+type SwapBase = {
+  id: string; name: string; category: string; why: string; badge: "better" | "fit" | "tradeoffs" | "partial" | "idea";
+  comparisons: SwapRow[]; advantages: string[]; tradeoffs: string[]; not_compared: string[]; notes: string[];
+  portion: string | null; basis: string | null; allergens: string; verification: string; source: { label: string; url: string } | null;
+};
+export type ProductSwap = SwapBase & { kind: "product"; product: DiscoveryProduct };
+export type FoodSwap = SwapBase & { kind: "food"; also: string[]; preparation: string; image: string | null; image_credit: { author: string; license: string; source: string } | null };
+export type Swap = ProductSwap | FoodSwap;
+export type SwapResponse = {
+  status: "found" | "none" | "no_concern" | "insufficient" | "unsupported"; message: string | null; role: string | null; basis: string | null;
+  concerns: { nutrient: string; label: string; level: string; value: number; unit: string }[];
+  confidence: { level: "pack_photo" | "community"; text: string }; avoid: string[];
+  better: ProductSwap[]; options: ProductSwap[]; homemade: FoodSwap[];
+};
+export type NewsItem = { title: string; url: string; source: string; published: string; category: string };
 export type NewsResponse = { updated_at: string | null; items: NewsItem[] };
 export type ProductSearchResponse = { query: string; results: DiscoveryProduct[] };
 export type NutritionExtraction = { state: "extracted"; analysis_kind: "extraction_candidate"; engine: string; nutrients: Record<string, { value: number; unit: string | null; raw: string; confidence: number }>; warnings: string[] };
@@ -158,10 +175,11 @@ export class ApiClient {
     return response.json() as Promise<ApiHealth>;
   }
   /** Pages through the bundled India catalogue. */
-  browseProducts({ q = "", aisle = "", sort = "popular", page = 1, pageSize = 24 }: BrowseParams = {}): Promise<BrowseResponse> {
-    const params = new URLSearchParams({ q, aisle, sort, page: String(page), page_size: String(pageSize) });
+  browseProducts({ q = "", aisle = "", sort = "popular", basis = "", page = 1, pageSize = 24 }: BrowseParams = {}): Promise<BrowseResponse> {
+    const params = new URLSearchParams({ q, aisle, sort, basis, page: String(page), page_size: String(pageSize) });
     return this.json<BrowseResponse>(`/products?${params}`);
   }
+  findSwaps(barcode: string, avoid: string[] = []): Promise<SwapResponse> { return this.json<SwapResponse>(`/products/barcode/${encodeURIComponent(barcode)}/swaps?avoid=${avoid.join(",")}`); }
   latestNews(): Promise<NewsResponse> { return this.json<NewsResponse>("/insights/news"); }
   listAisles(): Promise<AisleList> { return this.json<AisleList>("/products/aisles"); }
   async searchProducts(query: string): Promise<ProductSearchResponse> {

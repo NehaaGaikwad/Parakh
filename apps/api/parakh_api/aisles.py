@@ -21,11 +21,13 @@ AISLES: tuple[tuple[str, str, str], ...] = (
     ("spices", "Spices & masala", r"spice|masala|seasoning|condiment|powder mix|herb"),
     ("bakery", "Bread & bakery", r"bread|bun|cake|muffin|pastr|roll|khakhra|roti|paratha"),
     ("fruits-nuts", "Dry fruits & nuts", r"dates?|raisin|nuts?|almond|cashew|seeds?|dried fruit"),
-    ("health", "Health & nutrition", r"supplement|protein|nutrition|bars?|health"),
+    ("health", "Protein, bars & supplements", r"supplement|protein|nutrition|bars?|health"),
 )
 
 _PATTERNS = tuple((slug, re.compile(rf"\b(?:{pattern})(?:e?s)?\b", re.IGNORECASE)) for slug, _, pattern in AISLES)
 LABELS = {slug: label for slug, label, _ in AISLES}
+# Not an aisle: the filter value for records the keywords above could not place.
+UNSORTED = "other"
 
 
 def aisle_for(category: str | None, name: str, extra: tuple[str, ...] = ()) -> str | None:

@@ -1,3 +1,4 @@
+import { per100 } from "../lib/explore";
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { api, type DiscoveryProduct } from "../api/client";
@@ -6,6 +7,7 @@ import { NutritionPanel } from "../components/NutritionPanel";
 import { Icon } from "../components/Icon";
 import { ProductCard, ProductGrid } from "../components/ProductCard";
 import { ProductImage } from "../components/ProductImage";
+import { SmartSwaps } from "../components/SmartSwaps";
 import { describeAdditive } from "../lib/additives";
 import { formatValue, NUTRIENT_LABELS, observation } from "../lib/nutrition";
 import { getLocal, HISTORY, removeLocal, SAVED, saveLocal } from "../lib/recent";
@@ -62,8 +64,9 @@ function ProductView({ product }: { product: DiscoveryProduct }) {
           <div className="actions">
             <button type="button" className="primary-button" aria-pressed={saved} onClick={toggleSaved}><Icon name={saved ? "check" : "bookmark"} /> {saved ? "Saved" : "Save product"}</button>
             <Link className="ghost-button" to={`/compare?ids=${product.barcode}`}><Icon name="compare" /> Compare</Link>
+            <a className="ghost-button" href="#swaps">Better food choices</a>
           </div>
-          {highlights.length > 0 && <><div className="highlights">{highlights.map((key) => <div key={key}><b>{formatValue(product, key)}</b><small>{NUTRIENT_LABELS[key]}</small>{key === "sodium" && observation(product, "salt") && <small>= {formatValue(product, "salt")} salt</small>}</div>)}</div><p className="fineprint">Per 100 {product.nutrition_unit ?? "g"}, from Open Food Facts; see the table below for sources and calculated values.</p></>}
+          {highlights.length > 0 && <><div className="highlights">{highlights.map((key) => <div key={key}><b>{formatValue(product, key)}</b><small>{NUTRIENT_LABELS[key]}</small>{key === "sodium" && observation(product, "salt") && <small>= {formatValue(product, "salt")} salt</small>}</div>)}</div><p className="fineprint">Per {per100(product)}, from Open Food Facts; see the table below for sources and calculated values.</p></>}
           <div className="allergens">
             <h2>Allergens listed</h2>
             {product.label_check?.allergen_warning && <div className="notice" role="alert"><b>{product.label_check.allergen_warning}</b> The catalogue record does not list these.</div>}
@@ -92,14 +95,16 @@ function ProductView({ product }: { product: DiscoveryProduct }) {
           {product.additives && product.additives.length > 0 && (
             <>
               <h3>Additives identified</h3>
-              <ul className="additive-list">{product.additives.map((code) => { const item = describeAdditive(code); return <li key={code}><b>{item.code}</b><span>{item.name ?? "Name not in our list"}{item.role && <small>{item.role}</small>}</span></li>; })}</ul>
-              <p className="fineprint">Identified by Open Food Facts from the ingredient text; names and typical roles are from Parakh’s list. A class and its sub-type are shown once. This says nothing by itself about safety.</p>
+              <ul className="additive-list">{product.additives.map((code) => { const item = describeAdditive(code); return <li key={code}><b>{item.code}</b><span>{item.name}{item.role && <small>{item.role}</small>}</span></li>; })}</ul>
+              <p className="fineprint">Identified by Open Food Facts from the ingredient text; names and typical roles are from Parakh’s list and the Open Food Facts additive register. A class and its sub-type are shown once. This says nothing by itself about safety.</p>
             </>
           )}
         </section>
       </div>
 
-      <p className="source-note">Barcode {product.barcode} · Source: <a href={product.source.locator} target="_blank" rel="noreferrer">Open Food Facts</a> · Retrieved {new Date(product.source.retrieved_at).toLocaleDateString("en-IN")} · Community data, not checked by Parakh against the pack.</p>
+      <SmartSwaps product={product} />
+
+      <p className="source-note">Barcode {product.barcode} · Source: <a href={product.source.locator} target="_blank" rel="noreferrer">Open Food Facts</a> · Retrieved {new Date(product.source.retrieved_at).toLocaleDateString("en-IN")} · Community data, not checked by Parakh against the pack.{product.image_url && <> Photos by <a href={product.source.locator} target="_blank" rel="noreferrer">Open Food Facts contributors</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noreferrer">CC BY-SA 3.0</a>.</>}</p>
 
       {related.length > 0 && <section className="block"><div className="block-head"><h2>More in this aisle</h2></div><ProductGrid>{related.map((item) => <ProductCard key={item.barcode} product={item} />)}</ProductGrid></section>}
     </>

@@ -1,5 +1,8 @@
 // Names and technological functions of additive codes that are common on Indian labels.
 // Identification only: this says nothing about safety, permitted levels or legal status.
+import { REGISTER } from "./additiveNames.ts";
+
+// Shorter, familiar names for common codes. Everything else comes from the register.
 const ADDITIVES: Record<string, [string, string]> = {
   E100: ["Curcumin", "Colour"], E101: ["Riboflavin", "Colour"], E102: ["Tartrazine", "Colour"], E110: ["Sunset yellow FCF", "Colour"],
   E122: ["Azorubine", "Colour"], E124: ["Ponceau 4R", "Colour"], E129: ["Allura red", "Colour"], E133: ["Brilliant blue FCF", "Colour"],
@@ -29,6 +32,10 @@ const ADDITIVES: Record<string, [string, string]> = {
 
 export const describeAdditive = (code: string) => {
   const key = code.toUpperCase().replace(/^INS/, "E").replace(/[^A-Z0-9]/g, "");
-  const match = ADDITIVES[key] ?? ADDITIVES[key.replace(/[IVX]+$/, "")] ?? ADDITIVES[key.replace(/[A-Z]$/, "")];
-  return { code: key.replace(/[IVX]+$/, (suffix) => `(${suffix.toLowerCase()})`), name: match?.[0] ?? null, role: match?.[1] ?? null };
+  const subtype = key.replace(/[IVX]+$/, "");
+  // Most specific first; a sub-type or variant without its own entry takes its parent's name.
+  const candidates = [key, subtype, subtype.replace(/[A-H]$/, "")];
+  const found = candidates.map((item) => ADDITIVES[item] ?? REGISTER[item]).find(Boolean);
+  const role = found?.[1] || candidates.map((item) => REGISTER[item]?.[1]).find(Boolean) || null;
+  return { code: key.replace(/^(E\d{3,4}[A-H]?)([IVX]+)$/, (_, base: string, part: string) => `${base}(${part.toLowerCase()})`), name: found?.[0] ?? "Food additive", role };
 };

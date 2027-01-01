@@ -66,3 +66,11 @@ A class and its sub-type (E322, E322(i)) are shown as the sub-type; letter varia
 ## Not covered
 
 Label-photo reading shows the nutrients it recognises but does not read added sugars. Nothing here is checked against physical packs.
+
+## Measurement basis and catalogue sorting
+
+The provider labels values "per 100 g" by default, including for many drinks. `record_basis` (`intelligence/health.py`) therefore reads, in order: an explicit 100 ml basis, the unit of the pack quantity, then a volume written in the name. A record in the drinks aisle with none of these is `unknown`: it shows "per 100 g or ml", gets no High or Medium band and is not ranked. Powders, mixes, tea and coffee stay in grams.
+
+Energy below a quarter of what the record's own protein, carbohydrate and fat provide (when that is over 20 kcal) is flagged `implausible_value`.
+
+Nutrient sorting in `GET /products` ranks usable values on one basis (`basis=g` or `ml`). All other matches follow unranked; a missing value is never treated as zero. "Most popular" means Indian barcodes with photos first, then Open Food Facts scan counts. There is no "recently added" sort because records carry no date of addition.

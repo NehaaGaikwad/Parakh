@@ -7,6 +7,7 @@ import { CollectionPage } from "./pages/CollectionPage";
 import { ComparePage } from "./pages/ComparePage";
 import { ExplorePage } from "./pages/ExplorePage";
 import { HomePage } from "./pages/HomePage";
+import { AboutPage, AccountDeletionPage, MethodologyPage, PrivacyPage, TermsPage } from "./pages/InfoPages";
 import { InsightsPage } from "./pages/InsightsPage";
 import { ProductPage } from "./pages/ProductPage";
 import { ReportPage } from "./pages/ReportPage";
@@ -34,6 +35,11 @@ function App() {
           <Route path="/account" element={<AccountPage />} />
           <Route path="/login" element={<AuthPage />} />
           <Route path="/register" element={<AuthPage initialMode="register" />} />
+          <Route path="/about" element={<AboutPage />} />
+          <Route path="/methodology" element={<MethodologyPage />} />
+          <Route path="/privacy" element={<PrivacyPage />} />
+          <Route path="/terms" element={<TermsPage />} />
+          <Route path="/account-deletion" element={<AccountDeletionPage />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       )}

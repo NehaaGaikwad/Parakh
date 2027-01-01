@@ -4,6 +4,7 @@ import { api, type DiscoveryProduct } from "../api/client";
 import { useAuth } from "../auth/AuthContext";
 import { Brand } from "./Brand";
 import { usePointerTilt } from "../lib/motion";
+import { CONTACT_EMAIL } from "../lib/contact";
 import { Icon, type IconName } from "./Icon";
 import { ProductImage } from "./ProductImage";
 
@@ -98,6 +99,7 @@ export function Layout({ children }: { children: ReactNode }) {
   usePointerTilt();
   return (
     <>
+      <a className="skip-link" href="#content">Skip to content</a>
       <header className="site-header">
         <div className="wrap header-row">
           <Link className="brand" to="/" aria-label="Parakh — Know Your Food, home"><Brand /></Link>
@@ -108,14 +110,16 @@ export function Layout({ children }: { children: ReactNode }) {
           {NAV.map((item) => <NavLink key={item.path} to={item.path} end={item.path === "/"}><Icon name={item.icon} size={17} /><span>{item.label}</span></NavLink>)}
         </nav>
       </header>
-      <main className="wrap page"><div className="page-enter" key={pathname}>{children}</div></main>
+      <main className="wrap page" id="content" tabIndex={-1}><div className="page-enter" key={pathname}>{children}</div></main>
       <footer className="site-footer">
         <div className="wrap footer-grid">
           <div><Link className="brand footer-brand" to="/"><Brand /></Link><p>Evidence-led label information for packaged food in India.</p></div>
           <div><b>Explore</b><Link to="/products">All products</Link><Link to="/compare">Compare</Link><Link to="/insights">Label insights</Link></div>
+          <div><b>Parakh</b><Link to="/about">About Parakh</Link><Link to="/methodology">Data sources &amp; methodology</Link>{CONTACT_EMAIL && <a href={`mailto:${CONTACT_EMAIL}`}>Contact &amp; feedback</a>}</div>
+          <div><b>Your data</b><Link to="/privacy">Privacy policy</Link><Link to="/terms">Terms of use</Link><Link to="/account-deletion">Account deletion</Link></div>
           <div><b>Good to know</b><p>Catalogue records are community data and have not been checked against the pack. Always read the label; this is not medical advice.</p></div>
         </div>
-        <p className="wrap attribution"><Link to="/insights">Photo credits</Link> · Product data © <a href="https://world.openfoodfacts.org" target="_blank" rel="noreferrer">Open Food Facts</a> contributors (ODbL). Product photos CC BY-SA.</p>
+        <p className="wrap attribution"><Link to="/methodology">Sources and photo credits</Link> · Product data © <a href="https://world.openfoodfacts.org" target="_blank" rel="noreferrer">Open Food Facts</a> contributors (<a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noreferrer">ODbL</a>). Product photos <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noreferrer">CC BY-SA 3.0</a>.</p>
       </footer>
     </>
   );

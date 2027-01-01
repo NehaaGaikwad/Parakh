@@ -9,6 +9,7 @@ import time
 from contextlib import asynccontextmanager
 from uuid import uuid4
 
+from dataclasses import replace
 from fastapi import Depends, FastAPI, File, Path, Query, Request, UploadFile
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
@@ -22,8 +23,9 @@ from .bundled_catalogue import load_bundled_catalogue
 from .catalogue import CatalogueProvider, CatalogueUnavailableError, DiscoveryProduct, IndiaFirstCatalogueProvider, OpenFoodFactsProvider
 from .errors import ApiError, ErrorResponse, error_response
 from .news import NewsService
+from .swaps import find_swaps
 from .intelligence.additive_codes import consolidate
-from .intelligence.health import assess, measurement_unit
+from .intelligence.health import assess, record_basis
 from .label_checks import label_check
 from .nutrition import MeasurementBasis, parse_amount
 from .nutrition_ocr import NutritionOcrError, extract_ingredient_text, extract_nutrition_candidates
@@ -96,14 +98,17 @@ def _valid_barcode(barcode: str | None) -> bool:
 
 def discovery_payload(product: DiscoveryProduct) -> dict[str, object]:
     """Keep provider provenance attached to every discovery result."""
-    basis = next((observation.basis for observation in product.nutrition), None)
-    unit = "ml" if basis is MeasurementBasis.PER_100_ML else measurement_unit(product.quantity)
+    basis = record_basis(product.name, product.source_category, product.quantity, product.aisle, product.nutrition)
+    unit = "ml" if basis is MeasurementBasis.PER_100_ML else "g"
+    confirmed = basis is not MeasurementBasis.UNKNOWN
+    observations = tuple(replace(observation, basis=basis) for observation in product.nutrition)
     serving, pack = parse_amount(product.serving_size), parse_amount(product.quantity)
     # A size in the other unit cannot be used: converting g to ml would need the density.
-    serving = serving if serving and serving[1] == unit else None
-    pack = pack if pack and pack[1] == unit else None
+    serving = serving if serving and confirmed and serving[1] == unit else None
+    pack = pack if pack and confirmed and pack[1] == unit else None
     return {
         "nutrition_unit": unit,
+        "basis_confirmed": confirmed,
         "serving_amount": _size(serving),
         "pack_amount": _size(pack),
         "name": product.name,
@@ -129,10 +134,10 @@ def discovery_payload(product: DiscoveryProduct) -> dict[str, object]:
             name=product.name, category=product.source_category, quantity=product.quantity,
             ingredients=product.ingredients, additives=product.additives,
             nutrients={observation.nutrient_id: observation.value for observation in product.nutrition if observation.usable},
-            unit=unit, serving=serving[0] if serving else None,
+            unit=unit, serving=serving[0] if serving else None, basis_confirmed=confirmed,
         ),
         "nutrition": {observation.original_field: float(observation.value) for observation in product.nutrition if observation.original_field and observation.value is not None},
-        "nutrition_observations": [observation.payload() for observation in product.nutrition],
+        "nutrition_observations": [observation.payload() for observation in observations],
         "source": {
             "kind": "catalogue_provider",
             "provider": "open_food_facts",
@@ -269,19 +274,35 @@ async def search_products(
 async def browse_products(
     q: str = Query(default="", max_length=120),
     aisle: str = Query(default="", max_length=40),
-    sort: str = Query(default="popular", pattern="^(popular|name|relevance)$"),
+    sort: str = Query(default="popular", pattern="^(popular|relevance|name|name_desc|(energy|protein|sugars|sodium)_(asc|desc))$"),
+    basis: str = Query(default="", pattern="^(g|ml)?$", description="For nutrient sorts: rank values per 100 g or per 100 ml."),
     page: int = Query(default=1, ge=1, le=1000),
     page_size: int = Query(default=24, ge=1, le=48),
 ) -> dict[str, object]:
     """Page through the bundled India catalogue; no network calls."""
-    total, products = load_bundled_catalogue().browse(q.strip(), aisle=aisle or None, sort=sort, offset=(page - 1) * page_size, limit=page_size)
-    return {"total": total, "page": page, "page_size": page_size, "results": [discovery_payload(product) for product in products]}
+    catalogue = load_bundled_catalogue()
+    basis = basis or ("ml" if aisle == "beverages" else "g")
+    offset = (page - 1) * page_size
+    total, products = catalogue.browse(q.strip(), aisle=aisle or None, sort=sort, basis=basis, offset=offset, limit=page_size)
+    return {
+        "total": total, "page": page, "page_size": page_size,
+        "results": [discovery_payload(product) for product in products],
+        "sort_basis": basis,
+        # For a nutrient sort: how many matches had a comparable value. The rest follow them.
+        "ranked": catalogue.ranked(q.strip(), aisle=aisle or None, sort=sort, basis=basis),
+        "aisle_counts": catalogue.aisle_counts(q.strip()),
+    }
 
 
 @app.get("/products/aisles", tags=["products"])
 async def list_aisles() -> dict[str, object]:
     catalogue = load_bundled_catalogue()
-    return {"total": len(catalogue.products), "with_image": sum(1 for product in catalogue.products if product.image_url), "aisles": catalogue.aisles()}
+    return {
+        "total": len(catalogue.products),
+        "with_image": sum(1 for product in catalogue.products if product.image_url),
+        "uncategorised": sum(1 for product in catalogue.products if not product.aisle),
+        "aisles": catalogue.aisles(),
+    }
 
 
 @app.get("/products/barcode/{barcode}", tags=["products"])
@@ -301,6 +322,27 @@ async def find_product_by_barcode(
     if product is None:
         raise ApiError(status_code=404, code="product_not_found", message="No catalogue product was found for this barcode.")
     return discovery_payload(product)
+
+
+@app.get("/products/barcode/{barcode}/swaps", tags=["products"])
+async def smart_swaps(
+    request: Request,
+    barcode: str = Path(min_length=3, max_length=64, pattern=r"^[0-9A-Za-z-]+$"),
+    avoid: str | None = Query(default=None, max_length=120, pattern=r"^[a-z,]*$"),
+) -> dict[str, object]:
+    """Substitutes for a product: packaged ones and simple foods, without any it should avoid."""
+    try:
+        product = await catalogue_provider(request).find_by_barcode(normalize_barcode(barcode))
+    except BarcodeValidationError as exc:
+        raise ApiError(status_code=422, code="invalid_barcode", message=str(exc)) from exc
+    except CatalogueUnavailableError as exc:
+        raise ApiError(status_code=503, code="catalogue_unavailable", message=str(exc)) from exc
+    if product is None:
+        raise ApiError(status_code=404, code="product_not_found", message="No catalogue product was found for this barcode.")
+    result = find_swaps(load_bundled_catalogue(), product, avoid=set((avoid or "").split(",")))
+    for bucket in ("better", "options"):
+        result[bucket] = [{**item, "product": discovery_payload(item["product"])} for item in result[bucket]]
+    return result
 
 
 def enforce_ocr_limit(request: Request, context: AuthContext) -> None:

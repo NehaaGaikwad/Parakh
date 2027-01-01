@@ -24,7 +24,7 @@ function Shares({ product, nutrient }: { product: DiscoveryProduct; nutrient: st
 export function HealthFlags({ product }: { product: DiscoveryProduct }) {
   const high = product.health?.concerns.filter((item) => item.level === "high") ?? [];
   if (!high.length) return null;
-  return <span className="flags">{high.slice(0, 3).map((item) => <i key={item.id}>High {item.component.toLowerCase()}</i>)}</span>;
+  return <span className="flags">{high.slice(0, 3).map((item) => <i key={item.id} title={[item.detail, item.threshold].filter(Boolean).join(". ")}>High {item.component.toLowerCase()}</i>)}</span>;
 }
 
 function Card({ item, product }: { item: Concern; product: DiscoveryProduct }) {

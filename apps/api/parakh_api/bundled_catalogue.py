@@ -12,9 +12,9 @@ from datetime import datetime
 from functools import lru_cache
 from pathlib import Path
 
-from .aisles import AISLES, aisle_for
+from .aisles import AISLES, UNSORTED, aisle_for
 from .catalogue import DiscoveryProduct
-from .intelligence.health import measurement_unit
+from .intelligence.health import measurement_unit, record_basis
 from .nutrition import MeasurementBasis, NutritionObservation, normalize_nutrition
 
 
@@ -25,7 +25,8 @@ class BundledCatalogue:
 
     def match(self, query: str) -> list[DiscoveryProduct]:
         """All products containing every query word, best first."""
-        terms = tuple(_fold(query).split())
+        # A barcode typed with or without leading zeros finds the same pack.
+        terms = tuple(term.lstrip("0") if term.isdigit() and len(term) >= 8 else term for term in _fold(query).split())
         phrase = " ".join(terms)
         matches: list[tuple[tuple[object, ...], DiscoveryProduct]] = []
         for product in self.products:
@@ -48,15 +49,38 @@ class BundledCatalogue:
     async def search(self, query: str, *, limit: int = 8) -> list[DiscoveryProduct]:
         return self.match(query)[:limit]
 
-    def browse(self, query: str = "", *, aisle: str | None = None, sort: str = "popular", offset: int = 0, limit: int = 24) -> tuple[int, list[DiscoveryProduct]]:
+    def _filtered(self, query: str, aisle: str | None) -> list[DiscoveryProduct]:
         found = self.match(query) if query else list(self.products)
         if aisle:
-            found = [product for product in found if product.aisle == aisle]
-        if sort == "name":
-            found.sort(key=lambda product: _fold(product.name))
+            wanted = None if aisle == UNSORTED else aisle
+            found = [product for product in found if product.aisle == wanted]
+        return found
+
+    def browse(self, query: str = "", *, aisle: str | None = None, sort: str = "popular", basis: str = "g", offset: int = 0, limit: int = 24) -> tuple[int, list[DiscoveryProduct]]:
+        found = self._filtered(query, aisle)
+        nutrient, _, direction = sort.partition("_")
+        if sort in ("name", "name_desc"):
+            found.sort(key=_popularity_key)
+            # A stable sort keeps the tie order above in both directions.
+            found.sort(key=lambda product: _fold(product.name), reverse=sort == "name_desc")
+        elif direction:
+            values = {product.barcode: _sort_value(product, nutrient, basis) for product in found}
+            sign = -1 if direction == "desc" else 1
+            found.sort(key=lambda product: (values[product.barcode] is None, sign * (values[product.barcode] or 0), _popularity_key(product)))
         elif sort == "popular" or not query:
-            found.sort(key=lambda product: (product.image_url is None, not (product.barcode or "").startswith("890"), -product.popularity, _fold(product.name)))
+            found.sort(key=_popularity_key)
         return len(found), found[offset : offset + limit]
+
+    def ranked(self, query: str = "", *, aisle: str | None = None, sort: str = "popular", basis: str = "g") -> int | None:
+        """How many matches have a value a nutrient sort can rank; None for other sorts."""
+        nutrient, _, direction = sort.partition("_")
+        if direction not in ("asc", "desc") or nutrient == "name":
+            return None
+        return sum(_sort_value(product, nutrient, basis) is not None for product in self._filtered(query, aisle))
+
+    def aisle_counts(self, query: str = "") -> dict[str, int]:
+        """Matches per aisle, including unsorted ones, for the filter chips."""
+        return dict(Counter(product.aisle or UNSORTED for product in self._filtered(query, None)))
 
     def aisles(self) -> list[dict[str, object]]:
         counts = Counter(product.aisle for product in self.products if product.aisle)
@@ -72,6 +96,24 @@ class BundledCatalogue:
         return next((product for product in self.products if product.barcode == barcode), None)
 
 
+def _popularity_key(product: DiscoveryProduct) -> tuple[object, ...]:
+    """Photographed Indian barcodes first, then Open Food Facts scan counts. The barcode settles ties."""
+    barcode = product.barcode or ""
+    return (product.image_url is None, not barcode.startswith("890"), -product.popularity, _fold(product.name), barcode)
+
+
+def _sort_value(product: DiscoveryProduct, nutrient: str, basis: str) -> float | None:
+    """A usable value on the requested basis. Missing, disputed and unknown-basis values are never ranked."""
+    item = next((observation for observation in product.nutrition if observation.nutrient_id == nutrient), None)
+    if item is None or not item.usable:
+        return None
+    actual = record_basis(product.name, product.source_category, product.quantity, product.aisle, product.nutrition)
+    wanted = MeasurementBasis.PER_100_ML if basis == "ml" else MeasurementBasis.PER_100_G
+    return float(item.value) if actual is wanted else None
+
+
+# The same names and ingredient lists are folded for every search, so the results are kept.
+@lru_cache(maxsize=50_000)
 def _fold(value: str) -> str:
     """Case-, accent- and punctuation-insensitive form used for matching."""
     decomposed = unicodedata.normalize("NFKD", value.casefold())
@@ -89,6 +131,10 @@ def _tidy_name(name: str) -> str:
 def _clean_text(value: str) -> str:
     """Decode HTML entities and drop the underscores the provider uses to mark allergens."""
     return " ".join(html.unescape(value).replace("_", "").split())
+
+
+def _legible(value: str | None) -> str | None:
+    return value if value and "\ufffd" not in value else None
 
 
 def _quantity(value: str | None) -> str | None:
@@ -130,7 +176,7 @@ def _product(row: dict, detail: dict, fallback_image: str | None, source: dict, 
     return DiscoveryProduct(
         name=_tidy_name(html.unescape(row["name"])),
         barcode=barcode,
-        brand=row.get("brand") or detail.get("brand"),
+        brand=_legible(row.get("brand")) or _legible(detail.get("brand")),
         source_category=category,
         provider_product_id=barcode,
         source_locator=f"https://world.openfoodfacts.org/product/{barcode}",

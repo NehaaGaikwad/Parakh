@@ -133,6 +133,13 @@ def _check_consistency(observations: dict[str, NutritionObservation]) -> None:
         if abs(salt.value - expected) > max(SALT_TOLERANCE_G, expected * SALT_TOLERANCE_RATIO):
             _flag(observations, "salt", "salt_sodium_conflict")
             _flag(observations, "sodium", "salt_sodium_conflict")
+    energy = observations.get("energy")
+    if energy:
+        # Energy far below what the record's own protein, carbohydrate and fat provide cannot be right.
+        grams = {key: observations[key].value for key in ("protein", "carbohydrates", "fat") if key in observations}
+        expected = 4 * (grams.get("protein", 0) + grams.get("carbohydrates", 0)) + 9 * grams.get("fat", 0)
+        if expected > 20 and energy.value < expected / 4:
+            _flag(observations, "energy", "implausible_value")
     for part, whole in _PARTS:
         if part in observations and whole in observations and observations[part].usable and observations[whole].usable:
             if observations[part].value > observations[whole].value + _PART_TOLERANCE_G:

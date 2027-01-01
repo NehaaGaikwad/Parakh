@@ -5,7 +5,7 @@ import { basisQuantity, formatNumber, formatPercent, ISSUE_TEXT, nutritionRows, 
 export function NutritionPanel({ product }: { product: DiscoveryProduct }) {
   const [basis, setBasis] = useState<Basis>("per100");
   const [custom, setCustom] = useState("50");
-  const unit = product.nutrition_unit ?? "g";
+  const unit = product.basis_confirmed === false ? "g or ml" : product.nutrition_unit ?? "g";
   const quantity = basisQuantity(product, basis, custom);
   const servings = servingsPerPack(product);
   const size = (value: number | undefined) => (value === undefined ? null : `${formatNumber(value)} ${unit}`);

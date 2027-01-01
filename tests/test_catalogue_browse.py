@@ -26,6 +26,12 @@ class CatalogueBrowseTests(unittest.TestCase):
         self.assertTrue(all(product.aisle == "biscuits" for product in (*first, *second)))
         self.assertFalse({product.barcode for product in first} & {product.barcode for product in second})
 
+    def test_unsorted_products_make_the_aisle_counts_add_up(self) -> None:
+        catalogue = load_bundled_catalogue()
+        unsorted, sample = catalogue.browse(aisle="other", limit=5)
+        self.assertTrue(all(product.aisle is None for product in sample))
+        self.assertEqual(sum(aisle["count"] for aisle in catalogue.aisles()) + unsorted, len(catalogue.products))
+
     def test_search_ignores_punctuation(self) -> None:
         _, matches = load_bundled_catalogue().browse("parle g", sort="relevance", limit=5)
         self.assertTrue(matches)

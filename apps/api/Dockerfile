@@ -24,6 +24,8 @@ COPY alembic.ini /app/alembic.ini
 COPY apps/api /app/apps/api
 COPY scripts /app/scripts
 COPY data/seeds /app/data/seeds
+COPY data/reviews /app/data/reviews
+COPY data/foods /app/data/foods
 
 EXPOSE 8000
 

@@ -19,9 +19,10 @@ Classification
 from __future__ import annotations
 
 import re
-from collections.abc import Iterable
+from collections.abc import Iterable, Sequence
 from decimal import Decimal
 
+from ..nutrition import MeasurementBasis, NutritionObservation, parse_amount
 from ..reference_values import DAILY
 from ..reference_values import payload as reference_payload
 
@@ -60,6 +61,13 @@ _COLOURS = {"102": "tartrazine", "104": "quinoline yellow", "110": "sunset yello
 _SWEETENERS = {"950": "acesulfame K", "951": "aspartame", "954": "saccharin", "955": "sucralose", "960": "steviol glycosides", "961": "neotame"}
 
 
+def band(key: str, value: float, *, drink: bool) -> str:
+    """"low", "moderate" or "high" per 100 g or ml, for "sugars", "salt" (g), "saturated_fat" or "fat"."""
+    low, high, _ = (_DRINK if drink else _FOOD)[key]
+    amount = Decimal(str(value))
+    return "high" if amount > Decimal(high) else "moderate" if amount > Decimal(low) else "low"
+
+
 def _number(value: Decimal) -> str:
     return format(value.quantize(Decimal("0.01")).normalize(), "f")
 
@@ -67,6 +75,29 @@ def _number(value: Decimal) -> str:
 def measurement_unit(quantity: str | None, data_per: str | None = None) -> str:
     """Whether catalogue "per 100" values refer to grams or millilitres."""
     return "ml" if data_per == "100ml" or bool(quantity and _LIQUID.search(quantity)) else "g"
+
+
+# Dry or concentrated goods in the drinks aisle are weighed, so a missing size is not ambiguous in the same way.
+_DRY_DRINK = re.compile(r"\b(?:powder|concentrate|mix|preparations?|syrup|tea|teas|coffees?)\b", re.IGNORECASE)
+
+
+def record_basis(name: str, category: str | None, quantity: str | None, aisle: str | None, observations: Sequence[NutritionObservation]) -> MeasurementBasis:
+    """What a record's "per 100" values refer to, judged from everything the record says.
+
+    The provider labels values "per 100 g" by default, including for many drinks.
+    A size in the pack quantity or the name settles it. A drink with neither is
+    reported as unknown rather than treated as grams.
+    """
+    if observations and observations[0].basis is MeasurementBasis.PER_100_ML:
+        return MeasurementBasis.PER_100_ML
+    pack = parse_amount(quantity)
+    if pack:
+        return MeasurementBasis.PER_100_ML if pack[1] == "ml" else MeasurementBasis.PER_100_G
+    if measurement_unit(quantity) == "ml" or measurement_unit(name) == "ml":
+        return MeasurementBasis.PER_100_ML
+    if aisle == "beverages" and not _DRY_DRINK.search(f"{name} {category or ''}"):
+        return MeasurementBasis.UNKNOWN
+    return MeasurementBasis.PER_100_G
 
 
 def is_drink(name: str, category: str | None, quantity: str | None) -> bool:
@@ -180,7 +211,7 @@ def _ingredient_concerns(text: str, additives: Iterable[str], trans: Decimal | N
 
 def assess(
     *, name: str, category: str | None, quantity: str | None, ingredients: Iterable[str], additives: Iterable[str],
-    nutrients: dict[str, Decimal], unit: str | None = None, serving: Decimal | None = None,
+    nutrients: dict[str, Decimal], unit: str | None = None, serving: Decimal | None = None, basis_confirmed: bool = True,
 ) -> dict[str, object]:
     """``nutrients`` holds usable per-100 values only; conflicting or implausible ones are left out by the caller."""
     values = {key: value for key, value in nutrients.items() if value >= 0 and value <= (40000 if key == "sodium" else 900 if key == "energy" else 100)}
@@ -189,7 +220,10 @@ def assess(
     unit = unit or measurement_unit(quantity)
     drink = unit == "ml" and is_drink(name, category, quantity)
     text = " ".join(ingredients)
-    concerns = _nutrient_concerns(values, unit=unit, drink=drink, serving=serving) + _ingredient_concerns(text, additives, values.get("trans_fat"), f"per 100 {unit}")
+    per = f"per 100 {unit}" if basis_confirmed else "per 100 g or ml"
+    # Without knowing whether the figures are per 100 g or 100 ml, no band can be chosen.
+    rated = _nutrient_concerns(values, unit=unit, drink=drink, serving=serving) if basis_confirmed else []
+    concerns = rated + _ingredient_concerns(text, additives, values.get("trans_fat"), per)
     order = {"high": 0, "moderate": 1, "note": 2}
     concerns.sort(key=lambda item: order[str(item["level"])])
     wanted = (("sugars", "total sugars"), ("added_sugars", "added sugars"), ("salt", "salt and sodium"), ("saturated_fat", "saturated fat"), ("trans_fat", "trans fat"))
@@ -197,4 +231,6 @@ def assess(
     if not text:
         missing.append("ingredient list")
     unclassified = "Values per 100 ml for a product that is not recognisably a drink are not rated: no verified criterion applies." if unit == "ml" and not drink else None
+    if not basis_confirmed:
+        unclassified = "This record does not say whether its values are per 100 g or 100 ml, so amounts are not rated."
     return {"concerns": concerns, "not_supplied": missing, "unclassified_reason": unclassified, "threshold_source": {"label": _UK[0], "url": _UK[1]}, "reference": reference_payload()}
