@@ -50,20 +50,19 @@ jobs:
           python-version: "3.12"
       - name: Build the image
         run: docker build -f apps/api/Dockerfile -t parakh .
-      - name: Update the database
-        run: docker run --rm --network host -e PARAKH_DATABASE_URL=$DB parakh alembic upgrade head
-      - name: Start the site
+      - name: Start the site with the limits of a free Render service
         run: >
-          docker run -d --name site --network host --memory 2g
+          docker run -d --name site --network host --memory 512m --memory-swap 512m --cpus 0.1
           -e PARAKH_ENV=production -e PARAKH_DATABASE_URL=$DB
-          -e PARAKH_STORAGE_DIR=/var/data/private
+          -e PARAKH_STORAGE_BACKEND=database -e PARAKH_OCR_CONCURRENCY=1
+          -e PARAKH_OCR_TIMEOUT=150 -e PARAKH_OCR_MAX_SIDE=1280
           -e PARAKH_STORAGE_SIGNING_KEY=ci-only-signing-key-ci-only-signing-key
           -e RENDER_EXTERNAL_URL=http://localhost:8000
           parakh
       - name: Use the site
         run: |
           pip install httpx Pillow
-          curl -sf --retry 30 --retry-delay 2 --retry-all-errors http://localhost:8000/api/health
+          curl -sf --retry 150 --retry-delay 2 --retry-all-errors http://localhost:8000/api/health
           python scripts/smoke_deploy.py http://localhost:8000
       - name: Server log
         if: always()

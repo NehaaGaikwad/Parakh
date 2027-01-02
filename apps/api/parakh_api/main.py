@@ -65,7 +65,7 @@ async def lifespan(_: FastAPI):
     logger.info("api.starting version=%s", API_VERSION)
     if settings.database_url:
         app.state.session_factory = session_factory_for(settings.database_url)
-    app.state.object_store = build_store(settings)
+    app.state.object_store = build_store(settings, getattr(app.state, "session_factory", None))
     scheduler = None
     if settings.database_url and os.getenv("PARAKH_DIET_SCHEDULER", "1") != "0":
         scheduler = asyncio.create_task(run_scheduler(app.state.session_factory))

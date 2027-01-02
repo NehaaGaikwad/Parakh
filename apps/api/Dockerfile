@@ -38,7 +38,7 @@ COPY --from=web /src/apps/web/dist /app/web
 
 EXPOSE 8000
 
-# Database migration is intentionally a Render pre-deploy command, not a web
-# process side effect, so only one release performs it. Render's proxy is the only
+# The database is updated before the server starts (one instance, so one release does it;
+# free hosts have no separate pre-deploy step). Render's proxy is the only
 # way in, so its forwarded client address is used for sign-in rate limits.
-CMD ["sh", "-c", "uvicorn parakh_api.site:app --host 0.0.0.0 --port ${PORT} --proxy-headers --forwarded-allow-ips='*'"]
+CMD ["sh", "-c", "alembic upgrade head && exec uvicorn parakh_api.site:app --host 0.0.0.0 --port ${PORT} --proxy-headers --forwarded-allow-ips='*'"]

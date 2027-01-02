@@ -1,37 +1,35 @@
-# Render Blueprint: one web service (website + API + label reader) and one database.
-# Both are paid. Free ones sleep (reminders stop), keep no uploaded photos, skip the
-# database update step, and the free database expires after 30 days.
-databases:
-  - name: parakh-db
-    plan: 0.1c-256mb
-    region: singapore
-    databaseName: parakh
-    user: parakh
-    ipAllowList: []
-
+# Render Blueprint for a completely free deployment: one free web service (website, API and
+# label reader) with a free PostgreSQL database from Supabase. See docs/deployment-render.md.
 services:
   - type: web
     name: parakh
     runtime: docker
+    plan: free
     region: singapore
-    # Reading one label photo needs about 400 MB on top of the server, so 512 MB is too small.
-    plan: 1c-2g
     dockerfilePath: ./apps/api/Dockerfile
     dockerContext: .
     healthCheckPath: /api/health
-    preDeployCommand: alembic upgrade head
-    disk:
-      name: parakh-storage
-      mountPath: /var/data
-      sizeGB: 5
     envVars:
       - key: PARAKH_ENV
         value: production
+      # The Supabase "Session pooler" connection string. Render asks for it; never commit it.
       - key: PARAKH_DATABASE_URL
-        fromDatabase:
-          name: parakh-db
-          property: connectionString
-      - key: PARAKH_STORAGE_DIR
-        value: /var/data/private
+        sync: false
       - key: PARAKH_STORAGE_SIGNING_KEY
         generateValue: true
+      # Free services have no disk, and a small database: photos are kept in it, briefly.
+      - key: PARAKH_STORAGE_BACKEND
+        value: database
+      - key: PARAKH_USER_STORAGE_QUOTA_MB
+        value: "10"
+      - key: PARAKH_RETENTION_ORIGINAL_IMAGE_DAYS
+        value: "30"
+      - key: PARAKH_RETENTION_DERIVED_IMAGE_DAYS
+        value: "30"
+      # 512 MB and a tenth of a processor: one smaller photo at a time.
+      - key: PARAKH_OCR_CONCURRENCY
+        value: "1"
+      - key: PARAKH_OCR_TIMEOUT
+        value: "150"
+      - key: PARAKH_OCR_MAX_SIDE
+        value: "1280"

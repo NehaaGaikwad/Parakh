@@ -15,19 +15,20 @@ from PIL import Image, ImageDraw, ImageFont
 
 
 def label() -> bytes:
+    """A phone-camera sized photo of a nutrition table."""
     image = Image.new("RGB", (1200, 1000), "white")
     draw = ImageDraw.Draw(image)
     font = ImageFont.load_default(size=56)
     for row, text in enumerate(["NUTRITION INFORMATION", "Per 100 g", "Energy 450 kcal", "Protein 8.2 g", "Total Fat 18 g", "Sodium 820 mg"]):
         draw.text((60, 60 + row * 140), text, font=font, fill="black")
     buffer = io.BytesIO()
-    image.save(buffer, "PNG")
+    image.resize((3600, 3000)).save(buffer, "JPEG")
     return buffer.getvalue()
 
 
 def main(site: str) -> None:
     site = site.rstrip("/")
-    client = httpx.Client(base_url=site, timeout=90, headers={"Origin": site})
+    client = httpx.Client(base_url=site, timeout=300, headers={"Origin": site})
 
     def check(name: str, response: httpx.Response, status: int = 200) -> httpx.Response:
         print(f"{'ok  ' if response.status_code == status else 'FAIL'} {name} ({response.status_code})")
@@ -48,11 +49,15 @@ def main(site: str) -> None:
         client.headers["Cookie"] = "; ".join(f"{cookie.name}={cookie.value}" for cookie in client.cookies.jar)
     try:
         check("signed in", client.get("/api/auth/me"))
-        words = check("label reading", client.post("/api/extractions/nutrition", files={"image": ("label.png", label(), "image/png")})).json()
+        words = check("label reading", client.post("/api/extractions/nutrition", files={"image": ("label.jpg", label(), "image/jpeg")})).json()
         print("     read:", ", ".join(words["nutrients"]) or "nothing")
         if not words["nutrients"]:
             sys.exit("The label reader returned no nutrients.")
         profile = {"age": 30, "height_cm": 165, "weight_kg": 62, "consent": True}
+        photo = {"image": ("label.jpg", label(), "image/jpeg")}
+        scan = check("save a scan", client.post("/api/scans", json={}), 201).json()
+        saved = check("save its photo", client.post(f"/api/scans/{scan['id']}/images", files=photo), 201).json()
+        check("view the photo", client.get(f"/api/scans/{scan['id']}/images/{saved['id']}/content"))
         check("diet details", client.put("/api/diet/profile", json=profile))
         check("diet plan", client.post("/api/diet/plan", json={"start": date.today().isoformat()}), 201)
         check("notification key", client.get("/api/diet/push/key"))

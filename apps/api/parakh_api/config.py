@@ -80,8 +80,8 @@ class Settings:
             # Development only: an ephemeral key means signed URLs simply stop working after a restart.
             signing_key = secrets.token_urlsafe(48)
         storage_backend = os.getenv("PARAKH_STORAGE_BACKEND", "local").strip().lower()
-        if storage_backend != "local":
-            raise ValueError("PARAKH_STORAGE_BACKEND must be 'local'; no other storage driver is implemented yet.")
+        if storage_backend not in {"local", "database"}:
+            raise ValueError("PARAKH_STORAGE_BACKEND must be 'local' or 'database'.")
         default_dir = str(Path(__file__).resolve().parents[3] / "storage" / "private")
         return cls(
             environment=environment,

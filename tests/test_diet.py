@@ -19,6 +19,7 @@ from parakh_api.diet.requirements import targets  # noqa: E402
 from parakh_api.config import Settings  # noqa: E402
 from parakh_api.main import app as api_app  # noqa: E402
 from parakh_api.site import with_site  # noqa: E402
+from parakh_api.storage import DatabaseObjectStore, ObjectExists, new_object_key  # noqa: E402
 from parakh_api.diet.safety import screen  # noqa: E402
 from parakh_api.persistence.models import (  # noqa: E402
     DietMealModel, DietProfileModel, DietReminderModel, PushSubscriptionModel,
@@ -164,6 +165,31 @@ class SingleServiceTests(unittest.TestCase):
     def test_the_hosted_address_may_sign_in(self) -> None:
         with patch.dict("os.environ", {"RENDER_EXTERNAL_URL": "https://parakh.onrender.com", "PARAKH_ENV": "development"}):
             self.assertIn("https://parakh.onrender.com", Settings.from_environment().web_origins)
+
+
+class FreeHostingTests(unittest.TestCase):
+    def test_files_can_be_kept_in_the_database(self) -> None:
+        engine, factory = make_database()
+        self.addCleanup(engine.dispose)
+        store = DatabaseObjectStore(factory, signing_key="k" * 32)
+        key = new_object_key("original")
+        store.put(key, b"photo")
+        self.assertEqual((store.get(key), store.exists(key), [entry.size for entry in store.list_entries()]), (b"photo", True, [5]))
+        with self.assertRaises(ObjectExists):
+            store.put(key, b"other")
+        token = store.access_url(key, subject="image-1", expires_in=60).removeprefix("/media/")
+        self.assertEqual(store.verify_access_token(token), "image-1")
+        self.assertEqual((store.delete(key), store.delete(key), store.exists(key)), (True, False, False))
+
+    def test_notification_keys_are_the_same_after_a_restart(self) -> None:
+        environment = {"PARAKH_ENV": "production", "PARAKH_STORAGE_SIGNING_KEY": "s" * 40, "PARAKH_VAPID_PRIVATE_KEY": "", "PARAKH_VAPID_PUBLIC_KEY": ""}
+        self.addCleanup(push.keys.cache_clear)
+        with patch.dict("os.environ", environment):
+            push.keys.cache_clear()
+            first = push.keys()
+            push.keys.cache_clear()
+            self.assertEqual(push.keys(), first)
+        self.assertEqual((len(first[0]), len(first[1])), (43, 87))
 
 
 class ReminderTests(unittest.TestCase):

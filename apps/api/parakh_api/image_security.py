@@ -25,7 +25,7 @@ class ValidatedImage:
     height: int | None = None
 
 
-def validate_image(content: bytes) -> ValidatedImage:
+def validate_image(content: bytes, *, max_side: int = 0) -> ValidatedImage:
     if not content or len(content) > MAX_IMAGE_BYTES:
         raise ImageValidationError("The image must be between 1 byte and 12 MB.")
     try:
@@ -37,7 +37,11 @@ def validate_image(content: bytes) -> ValidatedImage:
             width, height = source.size
             if width > MAX_IMAGE_DIMENSION or height > MAX_IMAGE_DIMENSION or width * height > MAX_IMAGE_PIXELS:
                 raise ImageValidationError("The image dimensions are too large for label extraction.")
+            if max_side:
+                source.draft("RGB", (max_side, max_side))  # decodes a large JPEG at reduced size, saving memory
             normalized = ImageOps.exif_transpose(source).convert("RGB")
+            if max_side:
+                normalized.thumbnail((max_side, max_side))
             target = io.BytesIO()
             normalized.save(target, format="JPEG", quality=95, optimize=True)
             return ValidatedImage(target.getvalue(), ".jpg", normalized.width, normalized.height)

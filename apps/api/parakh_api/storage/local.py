@@ -7,11 +7,6 @@ driver can implement the same `ObjectStore` protocol without touching business l
 
 from __future__ import annotations
 
-import base64
-import binascii
-import hashlib
-import hmac
-import json
 import os
 import time
 from collections.abc import Iterator
@@ -19,16 +14,14 @@ from datetime import UTC, datetime
 from pathlib import Path
 
 from .base import KEY_PATTERN, InvalidObjectKey, ObjectExists, ObjectNotFound, StoredEntry, validate_key
+from .signing import SignedLinks
 
 
-class LocalObjectStore:
+class LocalObjectStore(SignedLinks):
     def __init__(self, root: str | Path, *, signing_key: str, clock=time.time) -> None:
         self.root = Path(root).resolve()
         self.root.mkdir(parents=True, exist_ok=True)
-        if len(signing_key) < 16:
-            raise ValueError("The storage signing key is too short.")
-        self._key = signing_key.encode()
-        self._clock = clock
+        super().__init__(signing_key=signing_key, clock=clock)
 
     def _path(self, key: str) -> Path:
         validate_key(key)
@@ -79,26 +72,3 @@ class LocalObjectStore:
                 continue  # foreign files are never ours to delete
             info = path.stat()
             yield StoredEntry(key, info.st_size, datetime.fromtimestamp(info.st_mtime, UTC))
-
-    # --- short-lived access URLs (HMAC-signed, bound to a database object id) ---
-    def _sign(self, payload: bytes) -> str:
-        return base64.urlsafe_b64encode(hmac.new(self._key, payload, hashlib.sha256).digest()).rstrip(b"=").decode()
-
-    def access_url(self, key: str, *, subject: str, expires_in: int) -> str:
-        validate_key(key)
-        payload = json.dumps({"s": subject, "e": int(self._clock()) + int(expires_in)}, separators=(",", ":")).encode()
-        body = base64.urlsafe_b64encode(payload).rstrip(b"=").decode()
-        return f"/media/{body}.{self._sign(payload)}"
-
-    def verify_access_token(self, token: str) -> str | None:
-        try:
-            body, signature = token.split(".", 1)
-            payload = base64.urlsafe_b64decode(body + "=" * (-len(body) % 4))
-            if not hmac.compare_digest(self._sign(payload), signature):
-                return None
-            data = json.loads(payload)
-            if not isinstance(data, dict) or int(data["e"]) < int(self._clock()):
-                return None
-            return str(data["s"])
-        except (ValueError, KeyError, TypeError, binascii.Error):
-            return None

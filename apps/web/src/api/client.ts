@@ -112,7 +112,7 @@ export class ApiClient {
     const body = new FormData();
     body.append("image", image);
     const controller = new AbortController();
-    const timeout = window.setTimeout(() => controller.abort(), 55_000);
+    const timeout = window.setTimeout(() => controller.abort(), 180_000);
     try {
       return await fetch(`${this.baseUrl}${path}`, { ...this.privateInit({ method: "POST", headers: { Accept: "application/json" } }), body, signal: controller.signal });
     } catch (error) {

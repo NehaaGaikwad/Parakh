@@ -4,7 +4,7 @@
 
 It shows what a label says, where each value came from, and what is missing. It does not invent health scores, and it keeps unverified catalogue data and machine-read text separate from anything checked against a pack.
 
-> **Status:** version 0.1.0. The application runs locally and is covered by automated tests. It includes a one-step Render deployment.
+> **Status:** version 0.1.0. The application runs locally and is covered by automated tests. It can be deployed free of charge.
 
 ## Contents
 
@@ -208,7 +208,7 @@ Packaging artwork and brand names remain the property of their owners. See [data
 
 ## Deployment
 
-[render.yaml](render.yaml) deploys Parakh to Render as one web service (website, API and label reading) with a PostgreSQL database. In Render choose **New + → Blueprint** and select this repository; no settings need to be typed in. The plans are paid. See [Render deployment](docs/deployment-render.md).
+Parakh deploys free of charge: a free Render web service (website, API and label reading) with a free Supabase database. Follow [the deployment guide](docs/deployment-render.md).
 
 ## Known limitations
 

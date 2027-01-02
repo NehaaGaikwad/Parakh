@@ -30,7 +30,10 @@ class NutritionOcrError(Exception):
 ROOT = Path(__file__).resolve().parents[3]
 LOCAL_WORKER_PYTHON = ROOT / ".venv-ocr" / "Scripts" / "python.exe"
 WORKER_SCRIPT = ROOT / "scripts" / "nutrition_ocr_worker.py"
-OCR_CONCURRENCY = asyncio.Semaphore(2)
+# A small server reads one smaller photo at a time and is given longer to do it.
+OCR_CONCURRENCY = asyncio.Semaphore(int(os.getenv("PARAKH_OCR_CONCURRENCY", "2")))
+OCR_TIMEOUT = int(os.getenv("PARAKH_OCR_TIMEOUT", "45"))
+OCR_MAX_SIDE = int(os.getenv("PARAKH_OCR_MAX_SIDE", "0"))  # 0 keeps the photo's own size
 
 
 def worker_python() -> str:
@@ -46,7 +49,7 @@ def worker_python() -> str:
 async def run_ocr(upload: UploadFile, *, mode: str = "nutrition") -> dict[str, object]:
     content = await upload.read(12 * 1024 * 1024 + 1)
     try:
-        image = validate_image(content)
+        image = validate_image(content, max_side=OCR_MAX_SIDE)
     except ImageValidationError as exc:
         raise NutritionOcrError(str(exc), code="invalid_image") from exc
     if not WORKER_SCRIPT.exists():
@@ -63,7 +66,7 @@ async def run_ocr(upload: UploadFile, *, mode: str = "nutrition") -> dict[str, o
                     input=json.dumps({"image_path": str(image_path), "mode": mode}),
                     text=True,
                     capture_output=True,
-                    timeout=45,
+                    timeout=OCR_TIMEOUT,
                     check=True,
                 )
             result = json.loads(completed.stdout)
