@@ -3,6 +3,7 @@ import { Link, NavLink, useLocation, useNavigate } from "react-router-dom";
 import { api, type DiscoveryProduct } from "../api/client";
 import { useAuth } from "../auth/AuthContext";
 import { Brand } from "./Brand";
+import { FoodBackdrop } from "./FoodBackdrop";
 import { usePointerTilt } from "../lib/motion";
 import { CONTACT_EMAIL } from "../lib/contact";
 import { Icon, type IconName } from "./Icon";
@@ -11,12 +12,43 @@ import { ProductImage } from "./ProductImage";
 const NAV: { path: string; label: string; icon: IconName }[] = [
   { path: "/", label: "Home", icon: "home" },
   { path: "/products", label: "Explore", icon: "grid" },
+  { path: "/diet", label: "Diet Plan", icon: "plan" },
   { path: "/scan", label: "Scan", icon: "scan" },
   { path: "/compare", label: "Compare", icon: "compare" },
   { path: "/saved", label: "Saved", icon: "bookmark" },
   { path: "/history", label: "History", icon: "history" },
   { path: "/insights", label: "Insights", icon: "bulb" },
 ];
+
+const TABS = ["/", "/products", "/scan", "/diet"];
+
+/** Phones get a thumb-reach bar instead of eight links squeezed across the top. */
+function TabBar() {
+  const { pathname } = useLocation();
+  const [more, setMore] = useState(false);
+  useEffect(() => { setMore(false); }, [pathname]);
+  const link = (item: (typeof NAV)[number]) => <NavLink key={item.path} to={item.path} end={item.path === "/"}><Icon name={item.icon} size={21} /><span>{item.label}</span></NavLink>;
+  const rest = NAV.filter((item) => !TABS.includes(item.path));
+  return (
+    <nav className="tab-bar" aria-label="Main, mobile" onKeyDown={(event) => { if (event.key === "Escape") setMore(false); }}>
+      {more && <div className="tab-sheet">{rest.map(link)}</div>}
+      {TABS.map((path) => link(NAV.find((item) => item.path === path)!))}
+      <button type="button" aria-expanded={more} className={more || rest.some((item) => item.path === pathname) ? "active" : ""} onClick={() => setMore((value) => !value)}><Icon name="more" size={21} /><span>More</span></button>
+    </nav>
+  );
+}
+
+/** True once the page has moved well down. The two thresholds stop the header flickering as it resizes. */
+function useScrolled() {
+  const [scrolled, setScrolled] = useState(false);
+  useEffect(() => {
+    const check = () => setScrolled((was) => window.scrollY > (was ? 20 : 120));
+    window.addEventListener("scroll", check, { passive: true });
+    check();
+    return () => window.removeEventListener("scroll", check);
+  }, []);
+  return scrolled;
+}
 
 function SearchBar() {
   const navigate = useNavigate();
@@ -95,12 +127,22 @@ function ProfileMenu() {
 
 export function Layout({ children }: { children: ReactNode }) {
   const { pathname } = useLocation();
-  useEffect(() => { window.scrollTo(0, 0); }, [pathname]);
+  useEffect(() => { window.scrollTo({ top: 0, behavior: "instant" }); }, [pathname]);
   usePointerTilt();
+  const scrolled = useScrolled();
+  const header = useRef<HTMLElement>(null);
+  useEffect(() => {
+    // Anything that sticks under the header needs its real height, which changes with width and scroll.
+    if (!header.current || typeof ResizeObserver === "undefined") return;
+    const watch = new ResizeObserver(() => document.documentElement.style.setProperty("--header-h", `${header.current?.offsetHeight ?? 0}px`));
+    watch.observe(header.current);
+    return () => watch.disconnect();
+  }, []);
   return (
     <>
+      <FoodBackdrop />
       <a className="skip-link" href="#content">Skip to content</a>
-      <header className="site-header">
+      <header ref={header} className={scrolled ? "site-header scrolled" : "site-header"}>
         <div className="wrap header-row">
           <Link className="brand" to="/" aria-label="Parakh — Know Your Food, home"><Brand /></Link>
           <SearchBar />
@@ -111,6 +153,7 @@ export function Layout({ children }: { children: ReactNode }) {
         </nav>
       </header>
       <main className="wrap page" id="content" tabIndex={-1}><div className="page-enter" key={pathname}>{children}</div></main>
+      <TabBar />
       <footer className="site-footer">
         <div className="wrap footer-grid">
           <div><Link className="brand footer-brand" to="/"><Brand /></Link><p>Evidence-led label information for packaged food in India.</p></div>

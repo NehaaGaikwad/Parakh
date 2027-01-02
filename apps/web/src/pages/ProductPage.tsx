@@ -54,7 +54,12 @@ function ProductView({ product }: { product: DiscoveryProduct }) {
   return (
     <>
       <nav className="crumbs"><Link to="/products">Products</Link>{product.aisle && <><span>/</span><Link to={`/products?aisle=${product.aisle}`}>{product.source_category ?? "This aisle"}</Link></>}</nav>
-      <div className="product-layout">
+      <nav className="section-nav" aria-label="On this page">
+        {[["overview", "Overview"], ["nutrition", "Nutrition"], ["watch", "What to watch"], ["ingredients", "Ingredients"], ["swaps", "Better choices"]].map(([id, label]) => (
+          <button type="button" key={id} onClick={() => document.getElementById(id)?.scrollIntoView({ behavior: "smooth" })}>{label}</button>
+        ))}
+      </nav>
+      <div className="product-layout" id="overview">
         <Gallery product={product} />
         <div className="product-info">
           <span className="eyebrow">{product.brand ?? "Brand not listed"}</span>
@@ -75,7 +80,7 @@ function ProductView({ product }: { product: DiscoveryProduct }) {
         </div>
       </div>
 
-      <NutritionPanel product={product} />
+      <div id="nutrition"><NutritionPanel product={product} /></div>
 
       {product.label_check && (
         <section className="block panel label-check">
@@ -86,9 +91,9 @@ function ProductView({ product }: { product: DiscoveryProduct }) {
         </section>
       )}
 
-      <HealthWatch product={product} />
+      <div id="watch"><HealthWatch product={product} /></div>
 
-      <div className="panels single">
+      <div className="panels single" id="ingredients">
         <section className="panel">
           <h2>Ingredients</h2>
           <p className="ingredient-text">{product.ingredients.length ? product.ingredients.join(", ") : "The ingredient list has not been supplied for this product."}</p>

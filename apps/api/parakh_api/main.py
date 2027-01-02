@@ -4,7 +4,9 @@ from __future__ import annotations
 
 from decimal import Decimal
 
+import asyncio
 import logging
+import os
 import time
 from contextlib import asynccontextmanager
 from uuid import uuid4
@@ -22,6 +24,8 @@ from .config import Settings
 from .bundled_catalogue import load_bundled_catalogue
 from .catalogue import CatalogueProvider, CatalogueUnavailableError, DiscoveryProduct, IndiaFirstCatalogueProvider, OpenFoodFactsProvider
 from .errors import ApiError, ErrorResponse, error_response
+from .diet.api import router as diet_router
+from .diet.reminders import run_scheduler
 from .news import NewsService
 from .swaps import SwapContext, find_swaps, food_detail
 from .intelligence.additive_codes import consolidate
@@ -40,7 +44,7 @@ from .auth.router import router as auth_router
 
 logger = logging.getLogger("parakh.api")
 API_VERSION = "0.1.0"
-PRIVATE_PATH_PREFIXES = ("/auth", "/admin", "/reviewer", "/extraction-runs", "/extractions", "/scans", "/me", "/media", "/account")
+PRIVATE_PATH_PREFIXES = ("/auth", "/admin", "/reviewer", "/extraction-runs", "/extractions", "/scans", "/me", "/media", "/account", "/diet")
 
 
 @asynccontextmanager
@@ -49,7 +53,12 @@ async def lifespan(_: FastAPI):
     if settings.database_url:
         app.state.session_factory = session_factory_for(settings.database_url)
     app.state.object_store = build_store(settings)
+    scheduler = None
+    if settings.database_url and os.getenv("PARAKH_DIET_SCHEDULER", "1") != "0":
+        scheduler = asyncio.create_task(run_scheduler(app.state.session_factory))
     yield
+    if scheduler:
+        scheduler.cancel()
     logger.info("api.stopping")
 
 
@@ -76,6 +85,7 @@ app.include_router(auth_router)
 app.include_router(review_router)
 app.include_router(reviewer_router)
 app.include_router(scans_router)
+app.include_router(diet_router)
 
 
 def catalogue_provider(request: Request) -> CatalogueProvider:

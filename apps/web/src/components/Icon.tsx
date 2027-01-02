@@ -10,6 +10,8 @@ const PATHS = {
   grid: <path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z" />,
   bulb: <path d="M9 18h6M10 22h4M8.3 15.2A7 7 0 1 1 16 15c-1.1.7-1.7 1.8-1.8 3H10c0-1.2-.6-2.3-1.7-2.8Z" />,
   check: <path d="m5 13 4 4L19 7" />,
+  more: <path d="M5 12h.01M12 12h.01M19 12h.01" strokeWidth={3} />,
+  plan: <><rect x="4" y="5" width="16" height="16" rx="2" /><path d="M8 3v4m8-4v4M4 10h16m-12 5 3 3 5-5" /></>,
   close: <path d="M6 6l12 12M18 6 6 18" />,
   history: <><path d="M3 12a9 9 0 1 0 3-6.7" /><path d="M3 4v5h5M12 7v5l3 2" /></>,
   camera: <><path d="M4 8h3l2-3h6l2 3h3v12H4z" /><circle cx="12" cy="13" r="3.5" /></>,

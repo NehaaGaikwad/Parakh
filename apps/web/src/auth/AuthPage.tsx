@@ -1,5 +1,6 @@
 import { useState, type FormEvent } from "react";
 import { Navigate, useLocation, useNavigate } from "react-router-dom";
+import { Icon } from "../components/Icon";
 import { useAuth } from "./AuthContext";
 
 export function AuthPage({ initialMode = "login" }: { initialMode?: "login" | "register" }) {
@@ -29,6 +30,15 @@ export function AuthPage({ initialMode = "login" }: { initialMode?: "login" | "r
 
   const registering = mode === "register";
   return (
+    <div className="auth-shell">
+    <aside className="auth-art">
+      <h2>Know your food.</h2>
+      <ul>
+        <li><Icon name="scan" size={18} /> Scan a pack and read it clearly</li>
+        <li><Icon name="plan" size={18} /> Plan meals and get reminders</li>
+        <li><Icon name="bookmark" size={18} /> Keep your scans and saves private</li>
+      </ul>
+    </aside>
     <section className="auth-page">
       <span className="eyebrow">{registering ? "Create your account" : "Welcome back"}</span>
       <h1>{registering ? "Create an account" : "Sign in"}</h1>
@@ -46,5 +56,6 @@ export function AuthPage({ initialMode = "login" }: { initialMode?: "login" | "r
         {registering ? "Already have an account? Sign in" : "New to Parakh? Create an account"}
       </button>
     </section>
+    </div>
   );
 }

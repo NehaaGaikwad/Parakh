@@ -45,3 +45,6 @@ docs/research/image-enrichment-report.json
 # Python packaging
 *.egg-info/
 build/
+
+# Development-only keys
+.local/

@@ -147,6 +147,13 @@ food("til-jaggery-free", "Sesame date squares", "dessert", "sweet chewy crunchy 
 
 # --- Dairy, protein and desserts ---------------------------------------------------
 food("plain-curd", "Plain low-fat curd", "dairy", "neutral savoury creamy cold soft light curd breakfast snack dessert", 0, "curd 150", "Unsweetened.", "Dahi (curd)", "dahi")
+food("roti-sabzi", "Two rotis with mixed vegetable sabzi", "meal", MEAL, 35, f"wheat flour 60, cauliflower 60, peas 30, carrot 30, onion 30, tomato 40, oil 7, salt 1.5", "Whole wheat rotis with a dry vegetable curry.", "Sabzi", "chapati sabzi")
+food("chana-roti", "Chana curry with two rotis", "meal", MEAL + " masala", 40, "wheat flour 60, chickpeas, boiled 120, onion 30, tomato 60, oil 5, salt 1.5", "Chickpeas in onion-tomato gravy. Time assumes boiled chickpeas.", "Chana masala", "chole roti")
+food("dosa-sambar", "Dosa with sambar", "meal", MEAL + " crisp tangy", 25, "rice 40, urad dal 15, toor dal 20, tomato 40, onion 30, carrot 30, oil 5, salt 1.5", "Thin dosa from fermented batter with vegetable sambar. Time assumes the batter is ready.", "Dosa", "dosai")
+food("curd-rice", "Vegetable curd rice", "meal", MEAL + " creamy", 25, "rice 45, curd 120, cucumber 40, carrot 20, oil 3, salt 1", "Soft rice mixed with curd and vegetables, lightly tempered.", "Curd rice", "thayir sadam, dahi chawal")
+food("veg-pulao", "Vegetable pulao with curd", "meal", MEAL + " masala", 30, f"rice 50, {VEG}, curd 60, oil 7, salt 1.5", "Rice cooked with vegetables and whole spices.", "Pilaf", "veg pulav")
+food("egg-curry-roti", "Egg curry with two rotis", "meal", MEAL + " masala protein", 30, "wheat flour 60, egg 100, onion 30, tomato 60, oil 7, salt 1.5", "Boiled eggs in onion-tomato gravy with rotis.", "Egg curry", "anda curry")
+food("chicken-curry-rice", "Chicken curry with brown rice", "meal", MEAL + " masala protein", 45, "chicken 100, brown rice, cooked 150, onion 40, tomato 60, oil 8, salt 1.5", "Lean chicken in a light gravy with brown rice.", "Chicken curry", "murgh curry")
 food("hung-curd", "Fat-free strained curd", "dairy", "neutral savoury creamy cold protein curd dip dessert snack", 0, "strained curd 100", "Unsweetened.", "Strained yogurt", "hung curd, Greek yoghurt")
 food("fruit-yogurt", "Curd with fruit and seeds", "dessert", "sweet creamy cold dessert breakfast snack fruit curd strawberry mango", 5, "curd 120, banana 40, pomegranate 30, flaxseed 5", "Curd topped with fruit and ground seeds.", "Parfait")
 food("shrikhand-fruit", "Strained curd with mango", "dessert", "sweet creamy cold dessert curd mango", 5, "strained curd 100, mango 70", "Thick curd folded with fresh mango, no sugar.", "Shrikhand", "mango shrikhand without sugar")

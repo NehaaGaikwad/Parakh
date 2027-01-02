@@ -381,3 +381,103 @@ class FieldConflictModel(Base):
     resolution_note: Mapped[str | None] = mapped_column(Text)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False, server_default=func.now())
     reviewed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+
+
+# --- Diet plan (every table is deleted with its user) ------------------------
+
+_OWNER = "users.id"
+
+
+class DietProfileModel(Base):
+    __tablename__ = "diet_profiles"
+
+    user_id: Mapped[UUID] = mapped_column(ForeignKey(_OWNER, ondelete="CASCADE"), primary_key=True)
+    data: Mapped[object] = mapped_column(JSON_VALUE, nullable=False)
+    consent_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
+    updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
+
+
+class DietMealModel(Base):
+    __tablename__ = "diet_meals"
+    __table_args__ = (
+        UniqueConstraint("user_id", "day", "slot", name="uq_diet_meals_user_day_slot"),
+        CheckConstraint("status IN ('planned', 'completed', 'skipped')", name="ck_diet_meals_status"),
+    )
+
+    id: Mapped[UUID] = mapped_column(Uuid, primary_key=True, default=uuid4)
+    user_id: Mapped[UUID] = mapped_column(ForeignKey(_OWNER, ondelete="CASCADE"), nullable=False, index=True)
+    day: Mapped[str] = mapped_column(String(10), nullable=False)  # local date, YYYY-MM-DD
+    slot: Mapped[str] = mapped_column(String(32), nullable=False)
+    time: Mapped[str] = mapped_column(String(5), nullable=False)  # local HH:MM
+    title: Mapped[str | None] = mapped_column(String(200))  # set for a meal the user wrote themselves
+    items: Mapped[object] = mapped_column(JSON_VALUE, nullable=False)
+    status: Mapped[str] = mapped_column(String(16), nullable=False, default="planned")
+    substituted: Mapped[bool] = mapped_column(Boolean, nullable=False, default=False)
+
+
+class DietReminderSettingsModel(Base):
+    __tablename__ = "diet_reminder_settings"
+
+    user_id: Mapped[UUID] = mapped_column(ForeignKey(_OWNER, ondelete="CASCADE"), primary_key=True)
+    data: Mapped[object] = mapped_column(JSON_VALUE, nullable=False)
+
+
+class DietReminderModel(Base):
+    __tablename__ = "diet_reminders"
+    __table_args__ = (
+        UniqueConstraint("user_id", "key", name="uq_diet_reminders_user_key"),
+        CheckConstraint("status IN ('pending', 'sent', 'dismissed', 'missed', 'quiet')", name="ck_diet_reminders_status"),
+        Index("ix_diet_reminders_status_due", "status", "due_at"),
+    )
+
+    id: Mapped[UUID] = mapped_column(Uuid, primary_key=True, default=uuid4)
+    user_id: Mapped[UUID] = mapped_column(ForeignKey(_OWNER, ondelete="CASCADE"), nullable=False, index=True)
+    key: Mapped[str] = mapped_column(String(80), nullable=False)  # makes creation idempotent
+    kind: Mapped[str] = mapped_column(String(16), nullable=False)
+    title: Mapped[str] = mapped_column(String(200), nullable=False)
+    body: Mapped[str] = mapped_column(String(400), nullable=False)
+    due_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
+    status: Mapped[str] = mapped_column(String(16), nullable=False, default="pending")
+    snoozed: Mapped[bool] = mapped_column(Boolean, nullable=False, default=False)
+
+
+class PushSubscriptionModel(Base):
+    __tablename__ = "push_subscriptions"
+
+    id: Mapped[UUID] = mapped_column(Uuid, primary_key=True, default=uuid4)
+    user_id: Mapped[UUID] = mapped_column(ForeignKey(_OWNER, ondelete="CASCADE"), nullable=False, index=True)
+    endpoint: Mapped[str] = mapped_column(String(1000), nullable=False, unique=True)
+    p256dh: Mapped[str] = mapped_column(String(200), nullable=False)
+    auth: Mapped[str] = mapped_column(String(100), nullable=False)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False, server_default=func.now())
+
+
+class DietEventModel(Base):
+    __tablename__ = "diet_events"
+    __table_args__ = (Index("ix_diet_events_user_created", "user_id", "created_at"),)
+
+    id: Mapped[UUID] = mapped_column(Uuid, primary_key=True, default=uuid4)
+    user_id: Mapped[UUID] = mapped_column(ForeignKey(_OWNER, ondelete="CASCADE"), nullable=False)
+    kind: Mapped[str] = mapped_column(String(16), nullable=False)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
+
+
+class DietTemplateModel(Base):
+    """A plan written or reviewed by a named professional. None are shipped; each needs real verification."""
+
+    __tablename__ = "diet_templates"
+    __table_args__ = (CheckConstraint("review_status IN ('unverified', 'verified', 'withdrawn')", name="ck_diet_templates_review"),)
+
+    id: Mapped[UUID] = mapped_column(Uuid, primary_key=True, default=uuid4)
+    title: Mapped[str] = mapped_column(String(200), nullable=False)
+    content: Mapped[str] = mapped_column(Text, nullable=False)
+    professional_name: Mapped[str] = mapped_column(String(200), nullable=False)
+    qualifications: Mapped[str] = mapped_column(String(300), nullable=False)
+    registration: Mapped[str | None] = mapped_column(String(200))
+    expertise: Mapped[str] = mapped_column(String(200), nullable=False)
+    organisation: Mapped[str | None] = mapped_column(String(300))
+    source: Mapped[str] = mapped_column(String(500), nullable=False)
+    reuse_permission: Mapped[str] = mapped_column(String(300), nullable=False)
+    reviewed_on: Mapped[str | None] = mapped_column(String(10))
+    updated_on: Mapped[str] = mapped_column(String(10), nullable=False)
+    review_status: Mapped[str] = mapped_column(String(16), nullable=False, default="unverified")

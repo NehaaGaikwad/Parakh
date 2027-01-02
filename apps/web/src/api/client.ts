@@ -128,6 +128,8 @@ export class ApiClient {
     if (response.status === 204) return undefined as T;
     return response.json() as Promise<T>;
   }
+  /** A signed-in JSON request, for feature modules that keep their own endpoints. */
+  request<T>(path: string, init?: RequestInit): Promise<T> { return this.json<T>(path, init); }
   private async startSession(path: string, credentials: { email: string; password: string }): Promise<AuthUser> {
     const session = await this.json<AuthSession>(path, { method: "POST", body: JSON.stringify(credentials) });
     this.csrfToken = session.csrf_token;

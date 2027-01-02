@@ -3825,6 +3825,608 @@
    "verification": "usda_reference"
   },
   {
+   "id": "roti-sabzi",
+   "name": "Two rotis with mixed vegetable sabzi",
+   "group": "meal",
+   "traits": [
+    "meal",
+    "savoury",
+    "warm",
+    "soft",
+    "filling",
+    "breakfast",
+    "lunch",
+    "dinner"
+   ],
+   "prep_minutes": 35,
+   "method": "Whole wheat rotis with a dry vegetable curry.",
+   "article": "Sabzi",
+   "also": [
+    "chapati sabzi"
+   ],
+   "serving_g": 258.5,
+   "per_serving": {
+    "energy": 336.68,
+    "protein": 11.66,
+    "fat": 8.97,
+    "saturated_fat": 1.11,
+    "carbohydrates": 57.73,
+    "fiber": 11.16,
+    "sugars": 6.84,
+    "sodium": 626.6
+   },
+   "ingredients": [
+    {
+     "name": "wheat flour",
+     "grams": 60.0,
+     "fdc_id": 168893,
+     "record": "Wheat flour, whole-grain (Includes foods for USDA's Food Distribution Program)"
+    },
+    {
+     "name": "cauliflower",
+     "grams": 60.0,
+     "fdc_id": 169986,
+     "record": "Cauliflower, raw"
+    },
+    {
+     "name": "peas",
+     "grams": 30.0,
+     "fdc_id": 170419,
+     "record": "Peas, green, raw"
+    },
+    {
+     "name": "carrot",
+     "grams": 30.0,
+     "fdc_id": 170393,
+     "record": "Carrots, raw"
+    },
+    {
+     "name": "onion",
+     "grams": 30.0,
+     "fdc_id": 170000,
+     "record": "Onions, raw"
+    },
+    {
+     "name": "tomato",
+     "grams": 40.0,
+     "fdc_id": 170457,
+     "record": "Tomatoes, red, ripe, raw, year round average"
+    },
+    {
+     "name": "oil",
+     "grams": 7.0,
+     "fdc_id": 171025,
+     "record": "Oil, sunflower, linoleic, (approx. 65%)"
+    },
+    {
+     "name": "salt",
+     "grams": 1.5,
+     "fdc_id": 173468,
+     "record": "Salt, table"
+    }
+   ],
+   "allergens": [
+    "gluten"
+   ],
+   "diet": "vegan",
+   "added": {
+    "salt": 1.5,
+    "sugar": 0,
+    "oil": 7.0
+   },
+   "verification": "usda_reference"
+  },
+  {
+   "id": "chana-roti",
+   "name": "Chana curry with two rotis",
+   "group": "meal",
+   "traits": [
+    "meal",
+    "savoury",
+    "warm",
+    "soft",
+    "filling",
+    "breakfast",
+    "lunch",
+    "dinner",
+    "masala"
+   ],
+   "prep_minutes": 40,
+   "method": "Chickpeas in onion-tomato gravy. Time assumes boiled chickpeas.",
+   "article": "Chana masala",
+   "also": [
+    "chole roti"
+   ],
+   "serving_g": 276.5,
+   "per_serving": {
+    "energy": 467.8,
+    "protein": 19.41,
+    "fat": 9.76,
+    "saturated_fat": 1.13,
+    "carbohydrates": 81.22,
+    "fiber": 16.77,
+    "sugars": 8.86,
+    "sodium": 595.8
+   },
+   "ingredients": [
+    {
+     "name": "wheat flour",
+     "grams": 60.0,
+     "fdc_id": 168893,
+     "record": "Wheat flour, whole-grain (Includes foods for USDA's Food Distribution Program)"
+    },
+    {
+     "name": "chickpeas, boiled",
+     "grams": 120.0,
+     "fdc_id": 173757,
+     "record": "Chickpeas (garbanzo beans, bengal gram), mature seeds, cooked, boiled, without salt"
+    },
+    {
+     "name": "onion",
+     "grams": 30.0,
+     "fdc_id": 170000,
+     "record": "Onions, raw"
+    },
+    {
+     "name": "tomato",
+     "grams": 60.0,
+     "fdc_id": 170457,
+     "record": "Tomatoes, red, ripe, raw, year round average"
+    },
+    {
+     "name": "oil",
+     "grams": 5.0,
+     "fdc_id": 171025,
+     "record": "Oil, sunflower, linoleic, (approx. 65%)"
+    },
+    {
+     "name": "salt",
+     "grams": 1.5,
+     "fdc_id": 173468,
+     "record": "Salt, table"
+    }
+   ],
+   "allergens": [
+    "gluten"
+   ],
+   "diet": "vegan",
+   "added": {
+    "salt": 1.5,
+    "sugar": 0,
+    "oil": 5.0
+   },
+   "verification": "usda_reference"
+  },
+  {
+   "id": "dosa-sambar",
+   "name": "Dosa with sambar",
+   "group": "meal",
+   "traits": [
+    "meal",
+    "savoury",
+    "warm",
+    "soft",
+    "filling",
+    "breakfast",
+    "lunch",
+    "dinner",
+    "crisp",
+    "tangy"
+   ],
+   "prep_minutes": 25,
+   "method": "Thin dosa from fermented batter with vegetable sambar. Time assumes the batter is ready.",
+   "article": "Dosa",
+   "also": [
+    "dosai"
+   ],
+   "serving_g": 181.5,
+   "per_serving": {
+    "energy": 341.45,
+    "protein": 11.93,
+    "fat": 5.99,
+    "saturated_fat": 0.7,
+    "carbohydrates": 60.64,
+    "fiber": 8.1,
+    "sodium": 617.0
+   },
+   "ingredients": [
+    {
+     "name": "rice",
+     "grams": 40.0,
+     "fdc_id": 169756,
+     "record": "Rice, white, long-grain, regular, raw, unenriched"
+    },
+    {
+     "name": "urad dal",
+     "grams": 15.0,
+     "fdc_id": 174259,
+     "record": "Mungo beans, mature seeds, raw"
+    },
+    {
+     "name": "toor dal",
+     "grams": 20.0,
+     "fdc_id": 172436,
+     "record": "Pigeon peas (red gram), mature seeds, raw"
+    },
+    {
+     "name": "tomato",
+     "grams": 40.0,
+     "fdc_id": 170457,
+     "record": "Tomatoes, red, ripe, raw, year round average"
+    },
+    {
+     "name": "onion",
+     "grams": 30.0,
+     "fdc_id": 170000,
+     "record": "Onions, raw"
+    },
+    {
+     "name": "carrot",
+     "grams": 30.0,
+     "fdc_id": 170393,
+     "record": "Carrots, raw"
+    },
+    {
+     "name": "oil",
+     "grams": 5.0,
+     "fdc_id": 171025,
+     "record": "Oil, sunflower, linoleic, (approx. 65%)"
+    },
+    {
+     "name": "salt",
+     "grams": 1.5,
+     "fdc_id": 173468,
+     "record": "Salt, table"
+    }
+   ],
+   "allergens": [],
+   "diet": "vegan",
+   "added": {
+    "salt": 1.5,
+    "sugar": 0,
+    "oil": 5.0
+   },
+   "verification": "usda_reference"
+  },
+  {
+   "id": "curd-rice",
+   "name": "Vegetable curd rice",
+   "group": "meal",
+   "traits": [
+    "meal",
+    "savoury",
+    "warm",
+    "soft",
+    "filling",
+    "breakfast",
+    "lunch",
+    "dinner",
+    "creamy"
+   ],
+   "prep_minutes": 25,
+   "method": "Soft rice mixed with curd and vegetables, lightly tempered.",
+   "article": "Curd rice",
+   "also": [
+    "thayir sadam",
+    "dahi chawal"
+   ],
+   "serving_g": 229.0,
+   "per_serving": {
+    "energy": 280.57,
+    "protein": 9.95,
+    "fat": 5.25,
+    "saturated_fat": 1.61,
+    "carbohydrates": 47.82,
+    "fiber": 1.34,
+    "sugars": 10.12,
+    "sodium": 488.85
+   },
+   "ingredients": [
+    {
+     "name": "rice",
+     "grams": 45.0,
+     "fdc_id": 169756,
+     "record": "Rice, white, long-grain, regular, raw, unenriched"
+    },
+    {
+     "name": "curd",
+     "grams": 120.0,
+     "fdc_id": 170886,
+     "record": "Yogurt, plain, low fat"
+    },
+    {
+     "name": "cucumber",
+     "grams": 40.0,
+     "fdc_id": 168409,
+     "record": "Cucumber, with peel, raw"
+    },
+    {
+     "name": "carrot",
+     "grams": 20.0,
+     "fdc_id": 170393,
+     "record": "Carrots, raw"
+    },
+    {
+     "name": "oil",
+     "grams": 3.0,
+     "fdc_id": 171025,
+     "record": "Oil, sunflower, linoleic, (approx. 65%)"
+    },
+    {
+     "name": "salt",
+     "grams": 1.0,
+     "fdc_id": 173468,
+     "record": "Salt, table"
+    }
+   ],
+   "allergens": [
+    "milk"
+   ],
+   "diet": "vegetarian",
+   "added": {
+    "salt": 1.0,
+    "sugar": 0,
+    "oil": 3.0
+   },
+   "verification": "usda_reference"
+  },
+  {
+   "id": "veg-pulao",
+   "name": "Vegetable pulao with curd",
+   "group": "meal",
+   "traits": [
+    "meal",
+    "savoury",
+    "warm",
+    "soft",
+    "filling",
+    "breakfast",
+    "lunch",
+    "dinner",
+    "masala"
+   ],
+   "prep_minutes": 30,
+   "method": "Rice cooked with vegetables and whole spices.",
+   "article": "Pilaf",
+   "also": [
+    "veg pulav"
+   ],
+   "serving_g": 248.5,
+   "per_serving": {
+    "energy": 337.98,
+    "protein": 9.3,
+    "fat": 8.56,
+    "saturated_fat": 1.47,
+    "carbohydrates": 55.78,
+    "fiber": 4.19,
+    "sugars": 9.73,
+    "sodium": 651.9
+   },
+   "ingredients": [
+    {
+     "name": "rice",
+     "grams": 50.0,
+     "fdc_id": 169756,
+     "record": "Rice, white, long-grain, regular, raw, unenriched"
+    },
+    {
+     "name": "onion",
+     "grams": 30.0,
+     "fdc_id": 170000,
+     "record": "Onions, raw"
+    },
+    {
+     "name": "tomato",
+     "grams": 40.0,
+     "fdc_id": 170457,
+     "record": "Tomatoes, red, ripe, raw, year round average"
+    },
+    {
+     "name": "carrot",
+     "grams": 30.0,
+     "fdc_id": 170393,
+     "record": "Carrots, raw"
+    },
+    {
+     "name": "peas",
+     "grams": 30.0,
+     "fdc_id": 170419,
+     "record": "Peas, green, raw"
+    },
+    {
+     "name": "curd",
+     "grams": 60.0,
+     "fdc_id": 170886,
+     "record": "Yogurt, plain, low fat"
+    },
+    {
+     "name": "oil",
+     "grams": 7.0,
+     "fdc_id": 171025,
+     "record": "Oil, sunflower, linoleic, (approx. 65%)"
+    },
+    {
+     "name": "salt",
+     "grams": 1.5,
+     "fdc_id": 173468,
+     "record": "Salt, table"
+    }
+   ],
+   "allergens": [
+    "milk"
+   ],
+   "diet": "vegetarian",
+   "added": {
+    "salt": 1.5,
+    "sugar": 0,
+    "oil": 7.0
+   },
+   "verification": "usda_reference"
+  },
+  {
+   "id": "egg-curry-roti",
+   "name": "Egg curry with two rotis",
+   "group": "meal",
+   "traits": [
+    "meal",
+    "savoury",
+    "warm",
+    "soft",
+    "filling",
+    "breakfast",
+    "lunch",
+    "dinner",
+    "masala",
+    "protein"
+   ],
+   "prep_minutes": 30,
+   "method": "Boiled eggs in onion-tomato gravy with rotis.",
+   "article": "Egg curry",
+   "also": [
+    "anda curry"
+   ],
+   "serving_g": 258.5,
+   "per_serving": {
+    "energy": 443.68,
+    "protein": 21.38,
+    "fat": 19.25,
+    "saturated_fat": 4.28,
+    "carbohydrates": 49.46,
+    "fiber": 7.65,
+    "sugars": 4.22,
+    "sodium": 711.4
+   },
+   "ingredients": [
+    {
+     "name": "wheat flour",
+     "grams": 60.0,
+     "fdc_id": 168893,
+     "record": "Wheat flour, whole-grain (Includes foods for USDA's Food Distribution Program)"
+    },
+    {
+     "name": "egg",
+     "grams": 100.0,
+     "fdc_id": 173424,
+     "record": "Egg, whole, cooked, hard-boiled"
+    },
+    {
+     "name": "onion",
+     "grams": 30.0,
+     "fdc_id": 170000,
+     "record": "Onions, raw"
+    },
+    {
+     "name": "tomato",
+     "grams": 60.0,
+     "fdc_id": 170457,
+     "record": "Tomatoes, red, ripe, raw, year round average"
+    },
+    {
+     "name": "oil",
+     "grams": 7.0,
+     "fdc_id": 171025,
+     "record": "Oil, sunflower, linoleic, (approx. 65%)"
+    },
+    {
+     "name": "salt",
+     "grams": 1.5,
+     "fdc_id": 173468,
+     "record": "Salt, table"
+    }
+   ],
+   "allergens": [
+    "egg",
+    "gluten"
+   ],
+   "diet": "egg",
+   "added": {
+    "salt": 1.5,
+    "sugar": 0,
+    "oil": 7.0
+   },
+   "verification": "usda_reference"
+  },
+  {
+   "id": "chicken-curry-rice",
+   "name": "Chicken curry with brown rice",
+   "group": "meal",
+   "traits": [
+    "meal",
+    "savoury",
+    "warm",
+    "soft",
+    "filling",
+    "breakfast",
+    "lunch",
+    "dinner",
+    "masala",
+    "protein"
+   ],
+   "prep_minutes": 45,
+   "method": "Lean chicken in a light gravy with brown rice.",
+   "article": "Chicken curry",
+   "also": [
+    "murgh curry"
+   ],
+   "serving_g": 359.5,
+   "per_serving": {
+    "energy": 447.02,
+    "protein": 36.08,
+    "fat": 13.19,
+    "saturated_fat": 2.26,
+    "carbohydrates": 44.47,
+    "fiber": 3.8,
+    "sugars": 3.63,
+    "sodium": 666.6
+   },
+   "ingredients": [
+    {
+     "name": "chicken",
+     "grams": 100.0,
+     "fdc_id": 171477,
+     "record": "Chicken, broilers or fryers, breast, meat only, cooked, roasted"
+    },
+    {
+     "name": "brown rice, cooked",
+     "grams": 150.0,
+     "fdc_id": 169704,
+     "record": "Rice, brown, long-grain, cooked (Includes foods for USDA's Food Distribution Program)"
+    },
+    {
+     "name": "onion",
+     "grams": 40.0,
+     "fdc_id": 170000,
+     "record": "Onions, raw"
+    },
+    {
+     "name": "tomato",
+     "grams": 60.0,
+     "fdc_id": 170457,
+     "record": "Tomatoes, red, ripe, raw, year round average"
+    },
+    {
+     "name": "oil",
+     "grams": 8.0,
+     "fdc_id": 171025,
+     "record": "Oil, sunflower, linoleic, (approx. 65%)"
+    },
+    {
+     "name": "salt",
+     "grams": 1.5,
+     "fdc_id": 173468,
+     "record": "Salt, table"
+    }
+   ],
+   "allergens": [],
+   "diet": "nonveg",
+   "added": {
+    "salt": 1.5,
+    "sugar": 0,
+    "oil": 8.0
+   },
+   "verification": "usda_reference"
+  },
+  {
    "id": "hung-curd",
    "name": "Fat-free strained curd",
    "group": "dairy",

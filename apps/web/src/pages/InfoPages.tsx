@@ -43,6 +43,8 @@ export function MethodologyPage() {
       <h2>Better food choices</h2>
       <p>We look at what a product is medium or high in (sugars, salt, fat, saturated fat) and whether it is low in fibre, and at what the food is used for. Substitutes can be another kind of food: a quick meal for instant noodles, water for a soft drink. A substitute must improve at least one of those points without a large disadvantage, and trade-offs are listed. There is no health score. Suggestions are chosen to share the eating experience (sweet, crunchy, warm, cold) and to differ from one another, so you can set your diet and ask for other ideas.</p>
       <p>Packaged products are compared per 100 g or 100 ml, using community records from Open Food Facts. Unpackaged foods and simple meals are compared serving for serving, using <External href="https://fdc.nal.usda.gov/">USDA FoodData Central</External> values; a meal is the sum of its stated ingredients, without added salt. Foods we have no reliable figures for are shown as ideas only. These suggestions have not been reviewed by a dietitian.</p>
+      <h2>Diet plan</h2>
+      <p>Energy comes from the ICMR-NIN 2020 figures per kilogram of body weight, protein from its 0.83 g per kg, and limits from the World Health Organization. Meals are picked by fixed rules from our food list, whose values come from USDA. No doctor or dietitian has reviewed these plans. Plans are adjusted for diabetes, high blood pressure, high cholesterol or heart disease, fatty liver, pregnancy and breastfeeding. No plan is generated for under-18s, kidney disease, cirrhosis, eating disorders or other conditions.</p>
       <h2>Aisles</h2>
       <p>Products are sorted into aisles by keywords in their category and name. This is for browsing only; some products are unsorted or may sit in the wrong aisle.</p>
       <h2>News</h2>
@@ -60,6 +62,8 @@ export function PrivacyPage() {
       <p>You can search and read products. Your recently viewed and saved lists are kept in this browser only. Clearing site data removes them.</p>
       <h2>With an account</h2>
       <p>We store your email address, a one-way hash of your password, your sessions, saved products, history, and the label photos, scans and corrections you create. A cookie keeps you signed in.</p>
+      <h2>Diet plan and reminders</h2>
+      <p>If you use the diet plan, we store what you enter, including age, height, weight, food preferences, allergies and any medical condition you tick, with your meals, reminder settings and what you marked done. We ask for your consent first. If you turn on notifications, we store your browser’s push address, and reminders travel through your browser maker’s push service. "Delete my diet data" or deleting your account removes all of this.</p>
       <h2>Camera and photos</h2>
       <p>The barcode camera reads the code in your browser; video is not uploaded. A label photo you choose to analyse is sent to the Parakh server, which reads it and removes metadata such as location from the stored copy.</p>
       <h2>Other services</h2>
