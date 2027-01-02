@@ -1,10 +1,18 @@
-# Production image for Render. The API and OCR worker intentionally share one
-# Python runtime so deployed extraction behaves the same as local extraction.
+# Production image: the website, the API and the label reader in one service.
+FROM node:22-slim AS web
+WORKDIR /src
+COPY package.json package-lock.json ./
+COPY apps/web/package.json apps/web/package.json
+RUN npm ci
+COPY apps/web apps/web
+RUN VITE_API_URL=/api npm run build --workspace @parakh/web
+
 FROM python:3.12-slim
 
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
     PYTHONPATH=/app/apps/api \
+    PARAKH_WEB_DIR=/app/web \
     PORT=8000
 
 WORKDIR /app
@@ -26,9 +34,11 @@ COPY scripts /app/scripts
 COPY data/seeds /app/data/seeds
 COPY data/reviews /app/data/reviews
 COPY data/foods /app/data/foods
+COPY --from=web /src/apps/web/dist /app/web
 
 EXPOSE 8000
 
 # Database migration is intentionally a Render pre-deploy command, not a web
-# process side effect, so only one release performs it.
-CMD ["sh", "-c", "uvicorn parakh_api.main:app --host 0.0.0.0 --port ${PORT}"]
+# process side effect, so only one release performs it. Render's proxy is the only
+# way in, so its forwarded client address is used for sign-in rate limits.
+CMD ["sh", "-c", "uvicorn parakh_api.site:app --host 0.0.0.0 --port ${PORT} --proxy-headers --forwarded-allow-ips='*'"]

@@ -27,3 +27,44 @@ jobs:
         run: npm run check && npm run test --workspace @parakh/web
       - name: Production build
         run: npm run build --workspace @parakh/web
+
+  image:
+    # Builds the production container and uses it the way the live site is used.
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: parakh
+          POSTGRES_PASSWORD: parakh
+          POSTGRES_DB: parakh
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U parakh" --health-interval 5s --health-retries 10
+    env:
+      DB: postgresql://parakh:parakh@localhost:5432/parakh
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build the image
+        run: docker build -f apps/api/Dockerfile -t parakh .
+      - name: Update the database
+        run: docker run --rm --network host -e PARAKH_DATABASE_URL=$DB parakh alembic upgrade head
+      - name: Start the site
+        run: >
+          docker run -d --name site --network host --memory 2g
+          -e PARAKH_ENV=production -e PARAKH_DATABASE_URL=$DB
+          -e PARAKH_STORAGE_DIR=/var/data/private
+          -e PARAKH_STORAGE_SIGNING_KEY=ci-only-signing-key-ci-only-signing-key
+          -e RENDER_EXTERNAL_URL=http://localhost:8000
+          parakh
+      - name: Use the site
+        run: |
+          pip install httpx Pillow
+          curl -sf --retry 30 --retry-delay 2 --retry-all-errors http://localhost:8000/api/health
+          python scripts/smoke_deploy.py http://localhost:8000
+      - name: Server log
+        if: always()
+        run: docker logs site

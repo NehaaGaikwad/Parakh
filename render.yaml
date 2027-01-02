@@ -1,18 +1,29 @@
-# Render Blueprint. Service names can be changed in the Render dashboard before first deploy.
+# Render Blueprint: one web service (website + API + label reader) and one database.
+# Both are paid. Free ones sleep (reminders stop), keep no uploaded photos, skip the
+# database update step, and the free database expires after 30 days.
 databases:
   - name: parakh-db
-    plan: free
+    plan: 0.1c-256mb
+    region: singapore
     databaseName: parakh
     user: parakh
+    ipAllowList: []
 
 services:
   - type: web
-    name: parakh-api
+    name: parakh
     runtime: docker
+    region: singapore
+    # Reading one label photo needs about 400 MB on top of the server, so 512 MB is too small.
+    plan: 1c-2g
     dockerfilePath: ./apps/api/Dockerfile
     dockerContext: .
-    healthCheckPath: /health
+    healthCheckPath: /api/health
     preDeployCommand: alembic upgrade head
+    disk:
+      name: parakh-storage
+      mountPath: /var/data
+      sizeGB: 5
     envVars:
       - key: PARAKH_ENV
         value: production
@@ -20,20 +31,7 @@ services:
         fromDatabase:
           name: parakh-db
           property: connectionString
-      # Set this after the static site's first deploy, e.g. https://parakh-web.onrender.com
-      - key: PARAKH_WEB_ORIGINS
-        sync: false
-
-  - type: web
-    runtime: static
-    name: parakh-web
-    buildCommand: npm ci && npm run build --workspace @parakh/web
-    staticPublishPath: apps/web/dist
-    envVars:
-      # Set to the API's public URL before deploying the static site, e.g. https://parakh-api.onrender.com
-      - key: VITE_API_URL
-        sync: false
-    routes:
-      - type: rewrite
-        source: /*
-        destination: /index.html
+      - key: PARAKH_STORAGE_DIR
+        value: /var/data/private
+      - key: PARAKH_STORAGE_SIGNING_KEY
+        generateValue: true

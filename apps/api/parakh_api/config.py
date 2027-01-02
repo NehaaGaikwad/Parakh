@@ -50,10 +50,13 @@ class Settings:
     @classmethod
     def from_environment(cls) -> "Settings":
         database_url = os.getenv("PARAKH_DATABASE_URL")
-        if database_url and database_url.startswith("postgres://"):
-            database_url = "postgresql+psycopg://" + database_url.removeprefix("postgres://")
+        # Hosts hand out postgres:// or postgresql://; only the psycopg 3 driver is installed.
+        if database_url and database_url.startswith(("postgres://", "postgresql://")):
+            database_url = "postgresql+psycopg://" + database_url.split("://", 1)[1]
         configured_origins = os.getenv("PARAKH_WEB_ORIGINS", "")
         local_origins = ("http://127.0.0.1:5173", "http://localhost:5173")
+        # Render sets this to the service's own public address.
+        configured_origins += "," + os.getenv("RENDER_EXTERNAL_URL", "")
         web_origins = tuple(origin.strip().rstrip("/") for origin in configured_origins.split(",") if origin.strip())
         off_base_url = os.getenv("PARAKH_OFF_BASE_URL", "https://world.openfoodfacts.org").strip().rstrip("/")
         try:

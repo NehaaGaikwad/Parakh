@@ -11,3 +11,6 @@ uploads
 data/raw
 data/processed
 data/annotations
+**/node_modules
+**/dist
+.local

@@ -15,8 +15,8 @@ from parakh_api.persistence.models import Base  # noqa: E402
 
 config = context.config
 database_url = os.environ.get("PARAKH_DATABASE_URL", config.get_main_option("sqlalchemy.url"))
-if database_url.startswith("postgres://"):
-    database_url = "postgresql+psycopg://" + database_url.removeprefix("postgres://")
+if database_url.startswith(("postgres://", "postgresql://")):
+    database_url = "postgresql+psycopg://" + database_url.split("://", 1)[1]
 # Alembic stores this in ConfigParser, where a literal percent is interpolation
 # syntax. Database URLs legitimately use percent-encoding for credentials.
 config.set_main_option(

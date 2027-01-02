@@ -2,16 +2,23 @@
 
 from __future__ import annotations
 
+import tempfile
 import unittest
 from datetime import UTC, date, datetime, timedelta
+from pathlib import Path
+from unittest.mock import patch
 from zoneinfo import ZoneInfo
 
 from auth_helpers import PASSWORD, call, create_actor, install, make_database  # noqa: I001  (sets the import path)
 
 from sqlalchemy import func, select  # noqa: E402
+from starlette.testclient import TestClient  # noqa: E402
 
 from parakh_api.diet import planner, push, reminders  # noqa: E402
 from parakh_api.diet.requirements import targets  # noqa: E402
+from parakh_api.config import Settings  # noqa: E402
+from parakh_api.main import app as api_app  # noqa: E402
+from parakh_api.site import with_site  # noqa: E402
 from parakh_api.diet.safety import screen  # noqa: E402
 from parakh_api.persistence.models import (  # noqa: E402
     DietMealModel, DietProfileModel, DietReminderModel, PushSubscriptionModel,
@@ -128,6 +135,35 @@ class ConditionTests(unittest.TestCase):
             days = [planner.build_day({**base, **change}, {"energy_kcal": 1900, "protein_g": 60}, f"same-person:{day}", recent)[0] for day in range(3)]
             menus[name] = tuple(item["food_id"] for meals in days for meal in meals for item in meal["items"])
         self.assertEqual(len(set(menus.values())), len(menus))
+
+
+class DeploymentTests(unittest.TestCase):
+    def test_a_hosted_database_address_uses_the_installed_driver(self) -> None:
+        for scheme in ("postgres", "postgresql"):
+            with patch.dict("os.environ", {"PARAKH_DATABASE_URL": f"{scheme}://u:p@host/db", "PARAKH_ENV": "development"}):
+                self.assertEqual(Settings.from_environment().database_url, "postgresql+psycopg://u:p@host/db")
+
+
+class SingleServiceTests(unittest.TestCase):
+    def setUp(self) -> None:
+        folder = tempfile.TemporaryDirectory()
+        self.addCleanup(folder.cleanup)
+        (Path(folder.name) / "index.html").write_text("<title>Parakh</title>", encoding="utf-8")
+        self.client = TestClient(with_site(api_app, folder.name))
+
+    def test_the_api_is_under_api_and_pages_are_the_website(self) -> None:
+        self.assertEqual(self.client.get("/api/health").json()["status"], "ok")
+        for page in ("/", "/diet", "/products/8901058017793"):
+            self.assertIn("<title>Parakh</title>", self.client.get(page).text)
+        self.assertEqual(self.client.get("/assets/missing.js").status_code, 404)
+        self.assertEqual(self.client.get("/api/nothing").status_code, 404)
+
+    def test_private_api_answers_are_still_not_cached(self) -> None:
+        self.assertIn("no-store", self.client.get("/api/auth/me").headers.get("cache-control", ""))
+
+    def test_the_hosted_address_may_sign_in(self) -> None:
+        with patch.dict("os.environ", {"RENDER_EXTERNAL_URL": "https://parakh.onrender.com", "PARAKH_ENV": "development"}):
+            self.assertIn("https://parakh.onrender.com", Settings.from_environment().web_origins)
 
 
 class ReminderTests(unittest.TestCase):

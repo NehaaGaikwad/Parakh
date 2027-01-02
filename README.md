@@ -4,7 +4,7 @@
 
 It shows what a label says, where each value came from, and what is missing. It does not invent health scores, and it keeps unverified catalogue data and machine-read text separate from anything checked against a pack.
 
-> **Status:** version 0.1.0. The application runs locally and is covered by automated tests. It is not yet deployed as a public service.
+> **Status:** version 0.1.0. The application runs locally and is covered by automated tests. It includes a one-step Render deployment.
 
 ## Contents
 
@@ -135,7 +135,7 @@ Common settings are listed below; [.env.example](.env.example) has more. Never c
 | `PARAKH_WEB_ORIGINS` | Web origins allowed to call the API |
 | `PARAKH_STORAGE_DIR` | Private directory for uploaded images |
 | `PARAKH_STORAGE_SIGNING_KEY` | Signs short-lived image links; required in production, at least 32 characters |
-| `PARAKH_VAPID_PUBLIC_KEY`, `PARAKH_VAPID_PRIVATE_KEY`, `PARAKH_VAPID_SUBJECT` | Push notification keys. In development they are generated in `.local/` |
+| `PARAKH_VAPID_PUBLIC_KEY`, `PARAKH_VAPID_PRIVATE_KEY`, `PARAKH_VAPID_SUBJECT` | Push notification keys. Generated automatically if unset |
 | `PARAKH_DIET_SCHEDULER` | Set to `0` to turn off the reminder scheduler |
 | `PARAKH_OCR_PYTHON` | Python environment for label reading |
 
@@ -208,11 +208,7 @@ Packaging artwork and brand names remain the property of their owners. See [data
 
 ## Deployment
 
-The repository includes a Dockerfile and a Render Blueprint, with notes in [Render deployment](docs/deployment-render.md). **They have not yet been used for a live deployment and need changes first:**
-
-- A managed database URL beginning `postgresql://` must be converted to `postgresql+psycopg://`.
-- `PARAKH_STORAGE_SIGNING_KEY` must be set.
-- The web app and the API must share a site (a custom domain) for sign-in to work.
+[render.yaml](render.yaml) deploys Parakh to Render as one web service (website, API and label reading) with a PostgreSQL database. In Render choose **New + → Blueprint** and select this repository; no settings need to be typed in. The plans are paid. See [Render deployment](docs/deployment-render.md).
 
 ## Known limitations
 

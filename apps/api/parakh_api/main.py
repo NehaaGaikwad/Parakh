@@ -26,6 +26,7 @@ from .catalogue import CatalogueProvider, CatalogueUnavailableError, DiscoveryPr
 from .errors import ApiError, ErrorResponse, error_response
 from .diet.api import router as diet_router
 from .diet.reminders import run_scheduler
+from .privacy.retention import run_maintenance
 from .news import NewsService
 from .swaps import SwapContext, find_swaps, food_detail
 from .intelligence.additive_codes import consolidate
@@ -47,6 +48,18 @@ API_VERSION = "0.1.0"
 PRIVATE_PATH_PREFIXES = ("/auth", "/admin", "/reviewer", "/extraction-runs", "/extractions", "/scans", "/me", "/media", "/account", "/diet")
 
 
+async def run_cleanup(factory, store, settings, every_seconds: int = 3600) -> None:
+    """Expire old images and finish pending deletions, once at start and then hourly."""
+    while True:
+        try:
+            report = await asyncio.to_thread(run_maintenance, factory, store, settings)
+            if report["failures"]:
+                logger.warning("maintenance.incomplete failures=%s", report["failures"])
+        except Exception:  # one bad run must not stop the next
+            logger.exception("maintenance.failed")
+        await asyncio.sleep(every_seconds)
+
+
 @asynccontextmanager
 async def lifespan(_: FastAPI):
     logger.info("api.starting version=%s", API_VERSION)
@@ -56,9 +69,14 @@ async def lifespan(_: FastAPI):
     scheduler = None
     if settings.database_url and os.getenv("PARAKH_DIET_SCHEDULER", "1") != "0":
         scheduler = asyncio.create_task(run_scheduler(app.state.session_factory))
+    # A host's cron job cannot reach this service's disk, so photo clean-up runs here.
+    cleaner = None
+    if settings.database_url and settings.environment == "production":
+        cleaner = asyncio.create_task(run_cleanup(app.state.session_factory, app.state.object_store, settings))
     yield
-    if scheduler:
-        scheduler.cancel()
+    for task in (scheduler, cleaner):
+        if task:
+            task.cancel()
     logger.info("api.stopping")
 
 

@@ -28,13 +28,17 @@ def _b64(data: bytes) -> str:
 
 @lru_cache(maxsize=1)
 def keys() -> tuple[str, str] | None:
-    """(private, public) as URL-safe base64. Production must supply them; development makes its own."""
+    """(private, public) as URL-safe base64, from the environment or else made once and kept in a file."""
     private, public = os.getenv("PARAKH_VAPID_PRIVATE_KEY", "").strip(), os.getenv("PARAKH_VAPID_PUBLIC_KEY", "").strip()
     if private and public:
         return private, public
-    if os.getenv("PARAKH_ENV", "development") == "production":
+    storage = os.getenv("PARAKH_STORAGE_DIR", "").strip()
+    if os.getenv("PARAKH_ENV", "development") != "production":
+        path = Path(__file__).resolve().parents[4] / ".local" / "vapid.json"
+    elif storage:
+        path = Path(storage).parent / "vapid.json"  # beside the photos, on the persistent disk
+    else:
         return None
-    path = Path(__file__).resolve().parents[4] / ".local" / "vapid.json"
     if not path.exists():
         from cryptography.hazmat.primitives import serialization
         from cryptography.hazmat.primitives.asymmetric import ec
@@ -58,7 +62,7 @@ def send(endpoint: str, p256dh: str, auth: str, payload: dict) -> str:
     try:
         webpush(
             subscription_info={"endpoint": endpoint, "keys": {"p256dh": p256dh, "auth": auth}}, data=json.dumps(payload),
-            vapid_private_key=pair[0], vapid_claims={"sub": os.getenv("PARAKH_VAPID_SUBJECT", "mailto:admin@example.invalid")},
+            vapid_private_key=pair[0], vapid_claims={"sub": os.getenv("PARAKH_VAPID_SUBJECT") or os.getenv("RENDER_EXTERNAL_URL") or "mailto:admin@example.invalid"},
             ttl=3600, timeout=10,
         )
     except WebPushException as error:
