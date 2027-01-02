@@ -1,0 +1,146 @@
+# Home-style Indian dishes, one serving each. Nutrition is computed from these ingredients by
+# scripts/build_indian_dishes.py. Quantities are raw weights unless the name says boiled.
+# kind | id | name | regions (n s w e or all) | unit | units per serving | minutes | ingredients (name grams) | Wikipedia article | tags
+#
+# ---------- breakfast
+bf|poha|Kanda poha|w n|katori|2|15|poha 50, onion 30, peas 20, peanuts 8, oil 5, salt 0.8, lemon juice 5|Poha (rice)|
+bf|rava-upma|Vegetable rava upma|s w|katori|2|20|semolina 50, onion 25, carrot 20, beans 20, oil 6, salt 0.8|Upma|
+bf|ragi-dosa|Ragi dosa|s|dosa|2|20|ragi 40, urad dal 12, oil 5, salt 0.8|Dosa|millet
+bf|plain-dosa|Dosa|s|dosa|2|20|rice 45, urad dal 15, oil 5, salt 0.8|Dosa|
+bf|pesarattu|Pesarattu (green gram dosa)|s|dosa|2|20|moong 55, onion 25, ginger 4, oil 5, salt 0.8|Pesarattu|
+bf|idli|Idli|s|idli|3|25|rice 40, urad dal 15, salt 0.8|Idli|
+bf|rava-idli|Rava idli|s|idli|3|25|semolina 45, curd 50, carrot 15, oil 3, salt 0.8|Rava idli|
+bf|uttapam|Vegetable uttapam|s|uttapam|2|20|rice 45, urad dal 15, onion 30, tomato 30, capsicum 20, oil 5, salt 0.8|Uttapam|
+bf|appam-stew|Appam with vegetable stew|s|appam|2|30|rice 50, coconut 10, carrot 30, beans 30, peas 20, coconut milk 40, oil 3, salt 1|Appam|
+bf|ven-pongal|Ven pongal|s|katori|2|30|rice 35, moong dal 20, ghee 7, salt 1|Pongal (dish)|
+bf|ragi-porridge|Ragi porridge with milk|s w|bowl|1|15|ragi 35, milk 150, almonds 6|Ragi mudde|millet
+bf|thepla|Methi thepla|w|thepla|2|25|wheat flour 50, besan 10, spinach 40, curd 20, oil 6, salt 0.8|Thepla|
+bf|dhokla|Khaman dhokla|w|piece|4|25|besan 50, curd 30, oil 4, sugar 3, salt 1|Dhokla|
+bf|handvo|Handvo|w|slice|2|45|rice 30, toor dal 15, chana dal 10, bottle gourd 50, curd 20, oil 6, salt 1|Handvo|
+bf|misal|Sprouted matki usal with pav|w|plate|1|35|sprouted moong 100, onion 30, tomato 40, brown bread 60, oil 6, salt 1|Misal pav|
+bf|thalipeeth|Thalipeeth|w|piece|2|25|sorghum 20, wheat flour 20, besan 15, onion 25, oil 6, salt 0.8|Thalipeeth|millet
+bf|aloo-paratha|Aloo paratha|n|paratha|2|30|wheat flour 60, potato, boiled 70, oil 8, salt 0.8|Aloo paratha|
+bf|paneer-paratha|Paneer paratha|n|paratha|2|30|wheat flour 60, paneer 40, onion 10, oil 7, salt 0.8|Paratha|
+bf|gobi-paratha|Gobi paratha|n|paratha|2|30|wheat flour 60, cauliflower 70, oil 7, salt 0.8|Gobi paratha|
+bf|mooli-paratha|Mooli paratha|n|paratha|2|30|wheat flour 60, radish 70, oil 7, salt 0.8|Paratha|
+bf|besan-cheela|Besan chilla|n w|chilla|2|15|besan 50, onion 30, tomato 30, capsicum 20, oil 5, salt 0.8|Chilla (food)|
+bf|moong-dal-cheela|Moong dal chilla with paneer|n|chilla|2|25|moong dal 45, paneer 25, spinach 30, oil 5, salt 0.8|Cheela|
+bf|vegetable-dalia-khichdi|Vegetable dalia|n w|katori|2|25|bulgur 45, onion 25, carrot 30, peas 30, tomato 30, oil 5, salt 0.8|Daliya|
+bf|masala-oats-bowl|Vegetable masala oats|all|bowl|1|15|oats 40, onion 25, tomato 30, carrot 25, peas 25, oil 5, salt 0.8|Oat|
+bf|sattu-paratha|Sattu paratha|e n|paratha|2|30|wheat flour 60, sattu 25, onion 15, mustard oil 7, salt 0.8|Sattu|
+bf|chirer-pulao|Chirer pulao (Bengali poha)|e|katori|2|15|poha 50, potato, boiled 30, peas 25, peanuts 8, oil 5, salt 0.8|Poha (rice)|
+bf|luchi-free-ruti-torkari|Ruti with aloo-phulkopi torkari|e|ruti|2|30|wheat flour 50, potato, boiled 40, cauliflower 60, mustard oil 6, salt 0.8|Bengali cuisine|
+bf|doi-chira|Doi chira with banana|e|bowl|1|5|poha 40, curd 120, banana 60, jaggery 5|Chira (food)|sweet
+bf|egg-omelette-toast|Masala omelette with brown bread|all|plate|1|12|egg 100, onion 20, tomato 30, brown bread 60, oil 5, salt 0.7|Omelette|
+bf|egg-bhurji-roti|Egg bhurji with one roti|all|plate|1|15|egg 100, onion 30, tomato 40, wheat flour 30, oil 6, salt 0.8|Egg bhurji|
+bf|paneer-bhurji-toast|Paneer bhurji with brown bread|n|plate|1|15|paneer 70, onion 30, tomato 40, brown bread 60, oil 4, salt 0.7|Paneer|
+bf|sprouts-upma|Semiya upma with vegetables|s|katori|2|15|vermicelli 45, onion 25, carrot 20, peas 20, oil 5, salt 0.8|Seviyan|
+# ---------- breakfast accompaniments
+acc|tiffin-sambar|Sambar|s|katori|1|30|toor dal 20, tomato 30, onion 20, drumstick 20, carrot 15, tamarind 3, oil 3, salt 0.8|Sambar (dish)|
+acc|coconut-chutney|Coconut chutney|s|spoon|2|10|coconut 20, chana dal 5, salt 0.3|Coconut chutney|
+acc|green-chutney|Mint-coriander chutney|all|spoon|2|10|mint 10, coriander 15, lemon juice 5, salt 0.3|Green chutney|
+acc|side-curd|Curd|all|katori|1|0|curd 100|Dahi (curd)|dairy
+acc|tomato-chutney-side|Tomato chutney|s e|spoon|2|15|tomato 40, onion 10, oil 2, salt 0.3|Chutney|
+# ---------- rotis and rice
+roti|phulka|Wheat phulka|all|roti|2|20|wheat flour 50, salt 0.3|Roti|
+roti|jowar-bhakri|Jowar bhakri|w s|bhakri|1|20|sorghum 50, salt 0.3|Bhakri|millet
+roti|bajra-roti|Bajra roti|w n|roti|1|20|bajra 50, salt 0.3|Bajra|millet
+roti|ragi-roti|Ragi roti|s|roti|1|20|ragi 50, onion 15, salt 0.3|Ragi rotti|millet
+roti|missi-roti|Missi roti|n|roti|2|25|wheat flour 35, besan 20, onion 10, salt 0.5|Missi roti|
+rice|steamed-rice|Steamed rice|s e w|katori|1.5|20|rice 50|Cooked rice|whiterice
+rice|brown-rice|Brown rice|all|katori|1.5|35|brown rice, cooked 150|Brown rice|
+rice|jeera-rice|Jeera rice|n|katori|1.5|25|rice 50, ghee 4, salt 0.3|Jeera rice|whiterice
+# ---------- dals and vegetarian protein curries
+dal|toor-dal|Toor dal tadka|all|katori|1|30|toor dal 30, tomato 30, onion 15, ghee 4, salt 0.8|Dal|
+dal|moong-dal-tadka|Moong dal|all|katori|1|25|moong dal 30, tomato 30, oil 4, salt 0.8|Dal|
+dal|masoor-dal|Masoor dal|n e|katori|1|25|masoor 30, tomato 30, onion 20, oil 4, salt 0.8|Masoor dal|
+dal|chana-dal-lauki|Chana dal with lauki|n w|katori|1|40|chana dal 30, bottle gourd 60, tomato 30, oil 4, salt 0.8|Chana dal|
+dal|dal-palak-curry|Dal palak|n w|katori|1|30|toor dal 28, spinach 60, tomato 25, oil 4, salt 0.8|Dal|
+dal|dal-makhani-light|Dal makhani, light|n|katori|1|60|urad whole 25, rajma, boiled 20, tomato 50, onion 20, milk 30, ghee 5, salt 0.8|Dal makhani|
+dal|rajma-curry|Rajma|n|katori|1|45|rajma, boiled 110, onion 30, tomato 60, oil 5, salt 0.9|Rajma|
+dal|chole|Chole|n|katori|1|45|chickpeas, boiled 110, onion 30, tomato 60, oil 5, salt 0.9|Chana masala|
+dal|kadhi|Kadhi|n w|katori|1|30|curd 80, besan 12, onion 15, oil 4, salt 0.8|Kadhi|dairy
+dal|sambar-meal|Vegetable sambar|s|katori|1.5|35|toor dal 30, drumstick 30, carrot 25, eggplant 30, onion 25, tomato 40, tamarind 4, oil 4, salt 1|Sambar (dish)|
+dal|rasam-dal|Rasam with toor dal|s|katori|1.5|20|toor dal 20, tomato 60, tamarind 4, oil 2, salt 0.9|Rasam (dish)|
+dal|kootu|Moong dal vegetable kootu|s|katori|1|30|moong dal 25, bottle gourd 70, coconut 10, oil 3, salt 0.7|Kootu|
+dal|kala-chana-curry|Kala chana curry|n w|katori|1|40|chickpeas, boiled 110, onion 25, tomato 40, mustard oil 5, salt 0.9|Kala chana|
+dal|lobia-curry|Lobia curry|n s|katori|1|40|lobia, boiled 110, onion 25, tomato 50, oil 5, salt 0.9|Black-eyed pea|
+dal|matki-usal|Matki usal|w|katori|1|30|sprouted moong 90, onion 25, tomato 30, coconut 5, oil 5, salt 0.8|Usal|
+dal|amti|Maharashtrian amti|w|katori|1|30|toor dal 30, jaggery 4, tamarind 3, coconut 5, oil 4, salt 0.8|Amti|
+dal|cholar-dal|Cholar dal|e|katori|1|45|chana dal 30, coconut 8, jaggery 3, ghee 4, salt 0.8|Cholar dal|
+dal|ghugni|Ghugni (dried pea curry)|e|katori|1|40|split peas 30, potato, boiled 30, onion 25, tomato 30, mustard oil 5, salt 0.9|Ghugni|
+dal|palak-paneer|Palak paneer|n|katori|1|30|paneer 50, spinach 100, onion 25, tomato 30, oil 5, salt 0.8|Palak paneer|dairy
+dal|matar-paneer|Matar paneer|n|katori|1|30|paneer 45, peas 60, onion 30, tomato 60, oil 6, salt 0.8|Mattar paneer|dairy
+dal|paneer-bhurji|Paneer bhurji|n w|katori|1|15|paneer 70, onion 30, tomato 40, capsicum 25, oil 4, salt 0.7|Paneer|dairy
+dal|soya-curry|Soya chunk curry|all|katori|1|30|soya chunks 30, onion 30, tomato 60, oil 5, salt 0.9|Textured vegetable protein|
+dal|tofu-capsicum|Tofu capsicum sabzi|all|katori|1|20|tofu 100, capsicum 50, onion 30, tomato 30, oil 5, salt 0.8|Tofu|
+# ---------- egg, fish and meat
+nv|anda-curry|Egg curry|all|katori|1|30|egg 100, onion 35, tomato 60, oil 6, salt 0.9|Egg curry|
+nv|home-chicken-curry|Home-style chicken curry|n w e s|katori|1|45|chicken 110, onion 40, tomato 60, curd 20, oil 7, salt 1|Chicken curry|
+nv|chicken-chettinad|Chicken Chettinad, light|s|katori|1|50|chicken 110, onion 40, tomato 50, coconut 10, oil 7, salt 1|Chicken Chettinad|
+nv|tandoori-chicken|Tandoori chicken|n|piece|2|45|chicken 120, curd 25, lemon juice 8, oil 3, salt 0.9|Tandoori chicken|
+nv|machher-jhol|Machher jhol (fish curry)|e|katori|1|35|carp 100, potato, boiled 40, tomato 40, mustard oil 8, salt 1|Machher Jhol|
+nv|meen-curry|Kerala fish curry|s w|katori|1|35|mackerel 90, onion 25, tomato 30, tamarind 5, coconut milk 30, oil 4, salt 1|Fish curry|
+nv|prawn-masala|Prawn masala|w s|katori|1|30|shrimp 100, onion 40, tomato 60, oil 6, salt 0.9|Prawn curry|
+# ---------- vegetable dishes
+sabzi|bhindi-sabzi|Bhindi sabzi|all|katori|1|25|okra 100, onion 30, oil 6, salt 0.7|Okra|
+sabzi|lauki-sabzi|Lauki sabzi|n w|katori|1|25|bottle gourd 150, tomato 30, oil 5, salt 0.7|Calabash|
+sabzi|baingan-bharta|Baingan bharta|n w|katori|1|35|eggplant 150, onion 30, tomato 40, oil 6, salt 0.7|Baingan bharta|
+sabzi|aloo-gobi|Aloo gobi|n|katori|1|30|cauliflower 100, potato, boiled 40, tomato 30, oil 6, salt 0.7|Aloo gobi|
+sabzi|gajar-matar|Gajar matar|n|katori|1|25|carrot 80, peas 60, oil 5, salt 0.7|Gajar matar|
+sabzi|cabbage-poriyal|Cabbage poriyal|s|katori|1|20|cabbage 130, peas 20, coconut 10, oil 4, salt 0.7|Poriyal|
+sabzi|beans-poriyal|Beans poriyal|s|katori|1|20|beans 120, coconut 10, oil 4, salt 0.7|Green bean|
+sabzi|carrot-beetroot-poriyal|Beetroot poriyal|s|katori|1|25|beetroot 110, coconut 10, oil 4, salt 0.6|Beetroot|
+sabzi|avial|Avial|s|katori|1|30|drumstick 30, carrot 30, beans 30, pumpkin 40, coconut 15, curd 30, oil 3, salt 0.7|Avial|
+sabzi|kaddu-sabzi|Kaddu sabzi|n e|katori|1|25|pumpkin 150, oil 5, jaggery 3, salt 0.7|Pumpkin|
+sabzi|palak-sabzi|Palak sabzi|all|katori|1|20|spinach 150, onion 20, oil 5, salt 0.6|Saag|
+sabzi|sarson-saag|Sarson ka saag|n|katori|1|50|mustard greens 130, spinach 40, onion 25, ghee 5, salt 0.7|Sarson ka saag|
+sabzi|methi-aloo|Aloo palak|n w|katori|1|25|potato, boiled 60, spinach 90, oil 6, salt 0.7|Aloo palak|
+sabzi|turai-sabzi|Turai (ridge gourd) sabzi|n w s|katori|1|25|ridge gourd 150, onion 25, oil 5, salt 0.7|Luffa|
+sabzi|karela-sabzi|Karela sabzi|all|katori|1|30|bitter gourd 100, onion 40, oil 6, salt 0.7|Bitter melon|
+sabzi|mixed-veg-sabzi|Mixed vegetable sabzi|all|katori|1|30|carrot 40, beans 30, cauliflower 50, peas 30, tomato 30, oil 6, salt 0.7|Mixed vegetable curry|
+sabzi|shimla-mirch-besan|Capsicum besan sabzi|w n|katori|1|20|capsicum 100, besan 15, oil 6, salt 0.7|Bell pepper|
+sabzi|mushroom-masala|Mushroom masala|all|katori|1|25|mushroom 120, onion 30, tomato 40, oil 5, salt 0.7|Mushroom|
+sabzi|shukto|Shukto|e|katori|1|40|bitter gourd 30, drumstick 30, eggplant 40, potato, boiled 30, milk 40, mustard oil 5, salt 0.7|Shukto|
+sabzi|lau-ghonto|Lau ghonto|e|katori|1|30|bottle gourd 150, moong dal 8, milk 20, mustard oil 4, salt 0.6|Bengali cuisine|
+sabzi|begun-bhaja-light|Pan-cooked baingan slices|e|slice|3|20|eggplant 120, mustard oil 6, salt 0.6|Begun bhaja|
+sabzi|undhiyu-light|Undhiyu-style vegetables|w|katori|1|50|eggplant 40, potato, boiled 30, sweet potato 30, beans 50, coconut 10, oil 6, salt 0.7|Undhiyu|
+# ---------- curd sides and salads
+raita|cucumber-raita|Cucumber raita|all|katori|1|8|curd 90, cucumber 50, salt 0.3|Raita|dairy
+raita|onion-tomato-raita|Onion tomato raita|all|katori|1|8|curd 90, onion 20, tomato 30, salt 0.3|Raita|dairy
+raita|lauki-raita|Lauki raita|n w|katori|1|15|curd 90, bottle gourd 60, salt 0.3|Raita|dairy
+raita|plain-dahi|Dahi|all|katori|1|0|curd 100|Dahi (curd)|dairy
+raita|thayir-pachadi|Thayir pachadi|s|katori|1|10|curd 90, cucumber 40, coconut 5, salt 0.3|Pachadi|dairy
+salad|onion-cucumber-salad|Cucumber, carrot and onion salad|all|plate|1|8|cucumber 60, carrot 40, onion 20, lemon juice 5|Salad|
+salad|kosambari|Kosambari|s|katori|1|20|moong dal 12, cucumber 60, carrot 30, coconut 5, lemon juice 5, salt 0.2|Kosambari|
+salad|koshimbir-salad|Koshimbir|w|katori|1|10|cucumber 60, tomato 40, peanuts 6, curd 20, salt 0.2|Koshimbir|
+salad|tomato-onion-kachumber|Kachumber|n w e|katori|1|8|tomato 60, cucumber 50, onion 20, lemon juice 5|Kachumbari|
+salad|mooli-salad|Mooli and carrot salad|n e|plate|1|8|radish 60, carrot 50, lemon juice 5|Radish|
+# ---------- one-pot meals
+one|veg-biryani|Vegetable biryani|all|plate|1|45|rice 60, carrot 30, beans 30, peas 30, onion 30, curd 30, oil 8, salt 1.2|Biryani|whiterice
+one|chicken-biryani-home|Home-style chicken biryani|all|plate|1|60|rice 60, chicken 100, onion 40, curd 30, oil 8, salt 1.2|Biryani|whiterice
+one|bisi-bele-bath|Bisi bele bath|s|plate|1|45|rice 35, toor dal 25, carrot 30, beans 30, peas 20, tamarind 4, ghee 5, oil 3, salt 1.2|Bisi bele bath|
+one|lemon-rice-peanut|Lemon rice with peanuts|s|plate|1|20|rice 60, peanuts 15, lemon juice 10, oil 6, salt 1|Lemon rice|whiterice
+one|curd-rice-bowl|Curd rice|s|plate|1|20|rice 45, curd 130, cucumber 30, carrot 20, oil 3, salt 0.9|Curd rice|dairy whiterice
+one|moong-dal-khichdi|Moong dal vegetable khichdi|all|plate|1|30|rice 35, moong dal 30, carrot 30, peas 30, ghee 5, salt 1|Khichdi|
+one|bajra-khichdi|Bajra moong khichdi|n w|plate|1|45|bajra 35, moong dal 25, carrot 30, peas 30, ghee 5, salt 1|Bajra khichri|millet
+one|dalia-pulao|Dalia pulao with sprouts|all|plate|1|30|bulgur 50, sprouted moong 50, carrot 30, peas 30, onion 20, oil 5, salt 1|Bulgur|
+one|bhuni-khichuri|Bhuna khichuri|e|plate|1|40|rice 40, moong dal 30, cauliflower 40, peas 30, ghee 6, salt 1|Khichdi|whiterice
+one|quinoa-pulao-bowl|Quinoa vegetable pulao|all|plate|1|25|quinoa, cooked 170, carrot 30, beans 30, peas 30, paneer 30, oil 5, salt 0.9|Quinoa|
+# ---------- snacks
+snack|sprout-chaat-cup|Sprouted moong chaat|all|katori|1|10|sprouted moong 90, onion 20, tomato 30, lemon juice 5, salt 0.3|Sprouting|
+snack|chana-sundal|Chana sundal|s|katori|1|15|chickpeas, boiled 90, coconut 8, oil 3, salt 0.5|Sundal|
+snack|bhuna-chana|Bhuna chana|all|handful|1|0|chickpeas, boiled 70, oil 1|Roasted chickpea|
+snack|makhana-cup|Roasted makhana|n w e|bowl|1|10|makhana 20, ghee 3, salt 0.3|Euryale ferox|
+snack|peanut-chikki-free|Peanut and jaggery ladoo|all|ladoo|1|15|peanuts 20, jaggery 8|Chikki|sweet
+snack|ragi-ladoo|Ragi ladoo|s w|ladoo|1|30|ragi 20, jaggery 10, ghee 5, sesame 3|Laddu|sweet millet
+snack|sattu-drink|Sattu sharbat, salted|e n|glass|1|5|sattu 25, lemon juice 10, salt 0.5|Sattu|drink
+snack|chaas-glass|Masala chaas|all|glass|1|5|curd 70, mint 4, salt 0.5|Chaas|dairy drink
+snack|haldi-milk|Haldi milk|all|glass|1|8|milk 200|Golden milk|dairy drink
+snack|plain-milk|Warm milk|all|glass|1|3|milk 200|Milk|dairy drink
+snack|fruit-chaat-bowl|Fruit chaat|all|bowl|1|10|apple 60, banana 40, papaya 60, pomegranate 30, lemon juice 5|Fruit chaat|
+snack|corn-bhutta|Roasted bhutta with lemon|all|cob|1|10|corn, boiled 120, lemon juice 5, salt 0.3|Bhutta|
+snack|vegetable-soup-cup|Vegetable soup|all|bowl|1|20|carrot 30, cabbage 30, tomato 60, onion 20, mushroom 20, salt 0.8|Vegetable soup|
+snack|moong-sprout-tikki|Sprouted moong tikki|n w|tikki|2|25|sprouted moong 80, potato, boiled 30, oil 5, salt 0.5|Tikki|
+snack|boiled-egg-two|Boiled eggs|all|egg|2|12|egg 100, salt 0.3|Boiled egg|
+snack|paneer-tikka-cup|Paneer tikka|n|piece|5|25|paneer 60, curd 20, capsicum 30, onion 20, oil 3, salt 0.5|Paneer tikka|dairy

@@ -20,6 +20,7 @@ ROOT = Path(__file__).resolve().parents[1]
 PHOTOS = ROOT / "apps" / "web" / "public" / "assets" / "foods"
 LIBRARY = ROOT / "data" / "foods" / "alternatives.json"
 CREDITS = ROOT / "data" / "foods" / "photo-credits.json"
+DISHES = ROOT / "data" / "foods" / "indian-dishes.json"
 AGENT = {"User-Agent": "Parakh/0.1 (food photo fetch)"}
 OPEN = re.compile(r"^(CC0|CC BY(-SA)? \d|Public domain)", re.IGNORECASE)
 
@@ -73,10 +74,12 @@ def lead_pictures(articles: list[str]) -> dict[str, dict]:
     return {article: info[name] for article, name in files.items() if name in info}
 
 
-def candidates(lead: dict | None, article: str):
-    """The article's lead picture, then the other photographs on the same article."""
+def candidates(lead: dict | None, article: str, search: str | None):
+    """The article's lead picture, for a dish a search by its name, then the article's other photographs."""
     if lead:
         yield lead
+    if search:
+        yield from api("commons.wikimedia.org", generator="search", gsrsearch=f"filetype:bitmap {search}", gsrnamespace="6", gsrlimit="12", **INFO)
     # Listing an article's images needs no search, which Commons often refuses as too busy.
     yield from api("en.wikipedia.org", titles=article, redirects="1", generator="images", gimlimit="30", **INFO)
 
@@ -84,15 +87,21 @@ def candidates(lead: dict | None, article: str):
 def main() -> int:
     PHOTOS.mkdir(parents=True, exist_ok=True)
     foods = json.loads(LIBRARY.read_text(encoding="utf-8"))["foods"]
+    if DISHES.exists():
+        foods += json.loads(DISHES.read_text(encoding="utf-8"))["dishes"]
     credits = json.loads(CREDITS.read_text(encoding="utf-8")) if CREDITS.exists() else {}
     missing = [item for item in foods if item["id"] not in credits or not (PHOTOS / f"{item['id']}.jpg").exists()]
     leads = lead_pictures([item["article"] for item in missing])
     for item in missing:
         key, target = item["id"], PHOTOS / f"{item['id']}.jpg"
         try:
-            for page in candidates(leads.get(item["article"]), item["article"]):
+            search = re.sub(r"\(.*?\)|,.*| with .*", "", item["name"]).strip() if "kind" in item else None
+            used = {credit["source"] for credit in credits.values()}
+            for page in candidates(leads.get(item["article"]), item["article"], search):
                 info = (page.get("imageinfo") or [None])[0]
                 if not info or info.get("width", 0) < 600:
+                    continue
+                if "kind" in item and info["descriptionurl"] in used:
                     continue
                 meta = info["extmetadata"]
                 licence = meta.get("LicenseShortName", {}).get("value", "")

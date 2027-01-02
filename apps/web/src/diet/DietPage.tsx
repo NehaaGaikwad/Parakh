@@ -173,6 +173,20 @@ export function DietPage() {
                   {sources?.sources[care.source] && <p className="fineprint">Source: <a href={sources.sources[care.source].url} target="_blank" rel="noreferrer">{sources.sources[care.source].title}</a>, {sources.sources[care.source].organisation}</p>}
                 </div>
               ))}
+              {tab === "week" && plan?.days.some((entry) => entry.meals.length > 0) && (
+                <div className="diet-card week-glance">
+                  <h3>Your week at a glance</h3>
+                  {plan.days.map((entry) => (
+                    <button type="button" key={entry.day} className={day === entry.day ? "active" : ""} aria-pressed={day === entry.day} onClick={() => setDay(entry.day)}>
+                      <b>{dayLabel(entry.day)}<small>{entry.nutrition.values.energy} kcal</small></b>
+                      {["breakfast", "lunch", "dinner"].map((slot) => {
+                        const meal = entry.meals.find((found) => found.slot === slot);
+                        return meal && <span key={slot}><small>{meal.slot_name}</small>{meal.title ?? meal.items.map((item) => item.name).join(", ")}</span>;
+                      })}
+                    </button>
+                  ))}
+                </div>
+              )}
               {tab === "week" && <div className="chips">{Array.from({ length: 7 }, (_, index) => addDays(today, index)).map((entry) => <button type="button" key={entry} className={day === entry ? "active" : ""} onClick={() => setDay(entry)}>{dayLabel(entry)}</button>)}</div>}
               {tab === "today" && shown && shown.meals.length > 0 && (
                 <>

@@ -59,7 +59,7 @@ export function Onboarding({ initial, onSave, onCancel }: { initial: Profile | n
         <>
           <div className="diet-fields">{select("Diet", "diet", [["vegetarian", "Vegetarian"], ["vegan", "Vegan"], ["eggetarian", "Eggetarian"], ["nonvegetarian", "Non-vegetarian"], ["any", "No preference"]])}</div>
           <p className="diet-label">Allergies or intolerances</p>{chips("allergies", ALLERGIES)}
-          <p className="diet-label">Cuisine you enjoy</p>{chips("cuisines", [["north", "North Indian"], ["south", "South Indian"]])}
+          <p className="diet-label">Cuisine you enjoy</p>{chips("cuisines", [["north", "North Indian"], ["south", "South Indian"], ["west", "West Indian"], ["east", "East Indian"]])}
           <div className="diet-fields">
             <label>Foods you like (comma separated)<input value={favourites} onChange={(event) => setFavourites(event.target.value)} placeholder="rajma, banana" /></label>
             <label>Foods you avoid<input value={dislikes} onChange={(event) => setDislikes(event.target.value)} placeholder="tofu, beetroot" /></label>

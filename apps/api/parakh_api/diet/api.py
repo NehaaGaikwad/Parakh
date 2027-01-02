@@ -39,7 +39,7 @@ class ProfileIn(BaseModel):
     allergies: list[str] = Field(default_factory=list, max_length=10)
     dislikes: list[str] = Field(default_factory=list, max_length=30)
     favourites: list[str] = Field(default_factory=list, max_length=30)
-    cuisines: list[Literal["north", "south"]] = Field(default_factory=list)
+    cuisines: list[Literal["north", "south", "west", "east"]] = Field(default_factory=list)
     conditions: list[str] = Field(default_factory=list, max_length=12)
     trimester: Literal[1, 2, 3] = 1
     baby_months: int = Field(default=0, ge=0, le=36)
@@ -261,7 +261,12 @@ def generate(body: PlanIn, context: AuthContext = Depends(require_auth), db: Ses
         if (row.day, row.slot) not in keep:
             db.delete(row)
     db.flush()
-    recent: dict[str, int] = {}
+    # What was planned in the week before counts against repeating it.
+    earlier = [str(body.start - timedelta(days=index)) for index in range(1, 8)]
+    recent: dict[str, float] = {}
+    for row in db.scalars(select(DietMealModel).where(DietMealModel.user_id == context.user.id, DietMealModel.day.in_(earlier))).all():
+        for item in row.items:
+            recent[item["food_id"]] = recent.get(item["food_id"], 0) + 0.3
     notes: set[str] = set(screening["notes"])
     salt = datetime.now(UTC).timestamp() if body.replace else ""
     for day in days:
@@ -270,7 +275,8 @@ def generate(body: PlanIn, context: AuthContext = Depends(require_auth), db: Ses
         for meal in meals:
             if (day, meal["slot"]) not in keep:
                 db.add(DietMealModel(user_id=context.user.id, day=day, status="planned", substituted=False, **meal))
-        recent = {key: count - 1 for key, count in recent.items() if count > 1} if len(days) > 1 and days.index(day) % 3 == 2 else recent
+        # Older repeats matter less each day.
+        recent = {key: count * 0.8 for key, count in recent.items() if count > 0.2}
     db.commit()
     reminders.refresh(db, context.user.id)
     return {**read_plan(body.start, body.days, context, db), "notes": sorted(notes)}
@@ -353,7 +359,7 @@ def replace_item(
     current = planner.library().get(meal.items[item]["food_id"])
     energy = current["per_serving"]["energy"] * meal.items[item]["portion"] if current else food["per_serving"]["energy"]
     entries = list(meal.items)
-    entries[item] = planner.entry(body.food_id, min(2.0, max(0.5, round(energy / food["per_serving"]["energy"] * 4) / 4)), profile)
+    entries[item] = planner.entry(body.food_id, planner._fit(food, energy), profile)
     meal.items, meal.substituted = entries, True
     _event(db, context.user.id, "substituted")
     db.commit()

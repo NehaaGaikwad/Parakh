@@ -1,6 +1,6 @@
 export type Nutrients = Record<string, number>;
 export type PlanItem = {
-  food_id: string; portion: number; name: string; serving_g?: number | null; ingredients: { name: string; grams: number }[]; nutrients: Nutrients;
+  food_id: string; portion: number; name: string; measure?: string | null; has_page?: boolean; notes?: string[]; serving_g?: number | null; ingredients: { name: string; grams: number }[]; nutrients: Nutrients;
   prep_minutes?: number | null; method?: string; allergens?: string; image?: string | null; image_credit?: { author: string; license: string; source: string } | null;
 };
 export type Totals = { values: Nutrients; partial: string[] };

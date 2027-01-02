@@ -666,3 +666,9 @@ input[type="checkbox"] { width: 17px; height: 17px; accent-color: var(--forest);
 .food-backdrop svg { position: absolute; fill: none; stroke: var(--forest-2); stroke-width: 1.3; stroke-linecap: round; stroke-linejoin: round; opacity: .16; }
 .food-backdrop svg:nth-child(even) { stroke: var(--saffron); }
 @media (max-width: 620px) { .food-backdrop svg:nth-child(n+9) { display: none; } .food-backdrop svg { opacity: .11; } }
+
+.week-glance { display: grid; gap: 8px; }
+.week-glance > button { display: grid; grid-template-columns: 110px repeat(3, minmax(0, 1fr)); gap: 12px; text-align: left; align-items: start; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; background: #fcfbf7; font: inherit; font-size: 13px; color: inherit; cursor: pointer; }
+.week-glance > button.active { border-color: var(--forest); background: #f1f5ee; }
+.week-glance small { display: block; color: var(--muted); font-weight: 500; }
+@media (max-width: 720px) { .week-glance > button { grid-template-columns: 1fr; gap: 4px; } }

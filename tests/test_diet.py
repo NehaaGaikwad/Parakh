@@ -94,6 +94,48 @@ class PlannerTests(unittest.TestCase):
             self.assertNotIn(meals[0]["items"][0]["food_id"], {"dal-brown-rice", "dal-roti", "rajma-rice", "chicken-curry-rice"})
 
 
+class IndianMealTests(unittest.TestCase):
+    def week(self, **changes):
+        profile, recent, days = {**PROFILE, **changes}, {}, []
+        for day in range(7):
+            days.append({meal["slot"]: meal["items"] for meal in planner.build_day(profile, targets(profile), f"u:{day}", recent)[0]})
+            recent = {key: count * 0.8 for key, count in recent.items() if count > 0.2}
+        return days
+
+    def test_lunch_and_dinner_are_home_meals(self) -> None:
+        kinds = planner.library()
+        for day in self.week():
+            for slot in ("lunch", "dinner"):
+                found = {kinds[item["food_id"]].get("kind") for item in day[slot]}
+                self.assertTrue("one" in found or {"dal", "sabzi"} <= found and found & {"roti", "rice"}, found)
+
+    def test_dishes_do_not_keep_coming_back(self) -> None:
+        week, foods = self.week(), planner.library()
+        breakfasts = [day["breakfast"][0]["food_id"] for day in week]
+        self.assertGreaterEqual(len(set(breakfasts)), 6)
+        curries = [item["food_id"] for day in week for slot in ("lunch", "dinner") for item in day[slot] if foods[item["food_id"]].get("kind") in ("dal", "sabzi")]
+        self.assertGreaterEqual(len(set(curries)), 0.7 * len(curries))
+
+    def test_the_chosen_region_shapes_the_menu(self) -> None:
+        foods = planner.library()
+        for region in ("north", "south", "west", "east"):
+            for day in self.week(cuisines=[region]):
+                for slot in ("breakfast", "lunch", "dinner"):
+                    for item in day.get(slot, []):
+                        regions = foods[item["food_id"]].get("regions", ["all"])
+                        self.assertTrue("all" in regions or region[0] in regions, (region, item["food_id"]))
+
+    def test_portions_are_in_household_terms_and_stay_sensible(self) -> None:
+        for change in ({}, {"goal": "weight_loss", "weight_kg": 85}, {"sex": "male", "goal": "muscle", "weight_kg": 75, "height_cm": 178, "activity": "heavy"}):
+            for day in self.week(**change):
+                for items in day.values():
+                    for item in items:
+                        food = planner.library()[item["food_id"]]
+                        if food.get("kind"):
+                            self.assertLessEqual(item["portion"], planner._largest(food), item)
+                            self.assertTrue(planner.describe(item)["measure"])
+
+
 class ConditionTests(unittest.TestCase):
     def week(self, **profile):
         profile = {"diet": "any", "meals": {slot: "08:00" for slot in planner.SLOTS}, **profile}

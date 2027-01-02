@@ -49,7 +49,7 @@ The bundled catalogue holds 5,458 products sold in India across 13 aisles, 5,200
 
 ### Plan and stick to it
 
-- A daily meal plan built from published guidance, using your age, weight, height, activity, food preference, allergies and goal.
+- A weekly Indian meal plan from 133 home-style dishes (north, south, west and east), built from your age, weight, height, activity, food preference, region, allergies and goal, with portions in rotis and katori.
 - Plans that account for diabetes, high blood pressure, heart disease, fatty liver, pregnancy and breastfeeding.
 - Swap a meal, add your own, and track progress. A meal can be marked done only once its time has arrived.
 - Reminders for meals, preparation and water, daily and weekly summaries, quiet hours, pause and snooze, with browser push notifications.

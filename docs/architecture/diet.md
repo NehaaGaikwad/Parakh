@@ -1,7 +1,9 @@
 # Diet plan and reminders
 
 ## What it is
-A rules-based planner over the food library (`data/foods/alternatives.json`). No model writes meals or numbers.
+A rules-based planner. No model writes meals or numbers. It draws on 133 home-style Indian dishes
+(`scripts/indian_dishes.txt`, built into `data/foods/indian-dishes.json` by `scripts/build_indian_dishes.py`)
+and on the fruit and nuts of the food library.
 **No plan has been reviewed by a doctor or dietitian**; zero reviewed templates ship with the app.
 
 | Module | Job |
@@ -15,6 +17,17 @@ A rules-based planner over the food library (`data/foods/alternatives.json`). No
 | `diet/api.py` | `/diet` endpoints, all owner-scoped |
 
 Tables are added by migration `20270102_0008`. Deleting the account, or "Delete my diet data", removes them.
+
+## How a week is built
+- Lunch and dinner are roti or rice with a dal (or egg, fish, chicken), a sabzi and a salad or raita; some meals
+  are one-pot dishes such as khichdi. Breakfast is a regional dish with its usual accompaniment.
+- Dishes are filtered by diet, allergies, dislikes, conditions, region and cooking time, then ranked by goal and
+  favourites with a per-person random element. Recently eaten dishes, including last week's, rank lower.
+- Portions are scaled to the energy target in rotis, katori and pieces, with sensible upper limits.
+- Dal, sabzi and the rest are chosen dish by dish; no fixed menus are stored.
+
+The dishes are our own recipes. The Indian Nutrient Databank was considered and not used: no licence for
+redistribution was found.
 
 ## Evidence
 - ICMR-NIN 2020: energy per kg by activity, protein 0.83 g per kg.
@@ -37,5 +50,6 @@ atomically, so it is sent once. Reminders more than two hours late are marked mi
 - `PARAKH_DIET_SCHEDULER=0` turns the in-process loop off.
 
 ## Limits
-No price data, so budget is not used. Cuisine preference covers north and south Indian only. Values are
-estimates. Delivery to a real browser push service has not been verified end to end.
+No price data, so budget is not used. Dishes cover north, south, west and east
+Indian food; the north-east is not yet represented. Recipes give ingredients without cooking steps and have not
+been kitchen-tested. Values are estimates. Delivery to a real browser push service has not been verified end to end.

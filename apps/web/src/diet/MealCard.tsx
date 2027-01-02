@@ -5,7 +5,7 @@ import { diet } from "./api";
 import { dayLabel, isDue, localDay } from "./lib";
 import type { Meal, PlanItem } from "./types";
 
-const amount = (item: PlanItem) => `${formatNumber(item.portion)} serving${item.portion === 1 ? "" : "s"}${item.serving_g ? ` · ${item.serving_g} g` : ""}`;
+const amount = (item: PlanItem) => item.measure ?? `${formatNumber(item.portion)} serving${item.portion === 1 ? "" : "s"}${item.serving_g ? ` · ${item.serving_g} g` : ""}`;
 
 export function MealCard({ meal, onChange, reminder }: { meal: Meal; onChange: () => void; reminder?: boolean }) {
   const [swap, setSwap] = useState<number | null>(null);
@@ -35,13 +35,14 @@ export function MealCard({ meal, onChange, reminder }: { meal: Meal; onChange: (
         <div className="meal-item" key={item.food_id}>
           {item.image ? <img src={item.image} alt={item.name} loading="lazy" /> : <span className="meal-noimage">{item.name}</span>}
           <div>
-            <b><Link to={`/foods/${item.food_id}`}>{item.name}</Link></b>
+            <b>{item.has_page === false ? item.name : <Link to={`/foods/${item.food_id}`}>{item.name}</Link>}</b>
             <small>{amount(item)}{item.prep_minutes != null && ` · ${item.prep_minutes ? `${item.prep_minutes} min` : "no preparation"}`}</small>
             <small>{item.nutrients.energy != null && `${Math.round(item.nutrients.energy)} kcal`}{item.nutrients.protein != null && ` · ${formatNumber(item.nutrients.protein)} g protein`}</small>
             <details>
-              <summary>Ingredients and method</summary>
+              <summary>{item.method ? "Ingredients and method" : "Ingredients"}</summary>
               <p>{item.ingredients.map((part) => `${part.name} ${formatNumber(part.grams)} g`).join(", ")}</p>
-              <p>{item.method}</p>
+              {item.method && <p>{item.method}</p>}
+              {item.notes?.length ? <p className="fineprint">Estimate: {item.notes.join("; ")}.</p> : null}
               <p className="swap-note">{item.allergens}</p>
               {item.image_credit && <p className="fineprint">Photo: <a href={item.image_credit.source} target="_blank" rel="noreferrer">{item.image_credit.author}, {item.image_credit.license}</a></p>}
             </details>

@@ -1,0 +1,7906 @@
+{
+ "source": "Parakh home-style recipes; values from USDA FoodData Central, SR Legacy (public domain)",
+ "dishes": [
+  {
+   "id": "poha",
+   "kind": "bf",
+   "name": "Kanda poha",
+   "regions": [
+    "w",
+    "n"
+   ],
+   "unit": "katori",
+   "units": 2.0,
+   "prep_minutes": 15,
+   "article": "Poha (rice)",
+   "tags": [],
+   "group": "meal",
+   "traits": [],
+   "also": [],
+   "method": null,
+   "serving_g": 118.8,
+   "per_serving": {
+    "energy": 302.96,
+    "protein": 6.95,
+    "fat": 9.43,
+    "saturated_fat": 1.25,
+    "carbohydrates": 47.73,
+    "fiber": 2.99,
+    "sugars": 2.98,
+    "sodium": 315.63
+   },
+   "ingredients": [
+    {
+     "name": "poha",
+     "grams": 50.0,
+     "record": "Rice, white, long-grain, regular, raw, unenriched"
+    },
+    {
+     "name": "onion",
+     "grams": 30.0,
+     "record": "Onions, raw"
+    },
+    {
+     "name": "peas",
+     "grams": 20.0,
+     "record": "Peas, green, raw"
+    },
+    {
+     "name": "peanuts",
+     "grams": 8.0,
+     "record": "Peanuts, all types, dry-roasted, without salt"
+    },
+    {
+     "name": "oil",
+     "grams": 5.0,
+     "record": "Oil, sunflower, linoleic, (approx. 65%)"
+    },
+    {
+     "name": "salt",
+     "grams": 0.8,
+     "record": "Salt, table"
+    },
+    {
+     "name": "lemon juice",
+     "grams": 5.0,
+     "record": "Lemon juice, raw"
+    }
+   ],
+   "notes": [
+    "poha uses USDA raw white rice"
+   ],
+   "allergens": [
+    "peanuts"
+   ],
+   "diet": "vegan"
+  },
+  {
+   "id": "rava-upma",
+   "kind": "bf",
+   "name": "Vegetable rava upma",
+   "regions": [
+    "s",
+    "w"
+   ],
+   "unit": "katori",
+   "units": 2.0,
+   "prep_minutes": 20,
+   "article": "Upma",
+   "tags": [],
+   "group": "meal",
+   "traits": [],
+   "also": [],
+   "method": null,
+   "serving_g": 121.8,
+   "per_serving": {
+    "energy": 257.44,
+    "protein": 7.18,
+    "fat": 6.64,
+    "saturated_fat": 0.72,
+    "carbohydrates": 42.05,
+    "fiber": 3.48,
+    "sodium": 326.9
+   },
+   "ingredients": [
+    {
+     "name": "semolina",
+     "grams": 50.0,
+     "record": "Semolina, unenriched"
+    },
+    {
+     "name": "onion",
+     "grams": 25.0,
+     "record": "Onions, raw"
+    },
+    {
+     "name": "carrot",
+     "grams": 20.0,
+     "record": "Carrots, raw"
+    },
+    {
+     "name": "beans",
+     "grams": 20.0,
+     "record": "Beans, snap, green, raw"
+    },
+    {
+     "name": "oil",
+     "grams": 6.0,
+     "record": "Oil, sunflower, linoleic, (approx. 65%)"
+    },
+    {
+     "name": "salt",
+     "grams": 0.8,
+     "record": "Salt, table"
+    }
+   ],
+   "notes": [],
+   "allergens": [
+    "gluten"
+   ],
+   "diet": "vegan"
+  },
+  {
+   "id": "ragi-dosa",
+   "kind": "bf",
+   "name": "Ragi dosa",
+   "regions": [
+    "s"
+   ],
+   "unit": "dosa",
+   "units": 2.0,
+   "prep_minutes": 20,
+   "article": "Dosa",
+   "tags": [
+    "millet"
+   ],
+   "group": "meal",
+   "traits": [],
+   "also": [],
+   "method": null,
+   "serving_g": 57.8,
+   "per_serving": {
+    "energy": 236.32,
+    "protein": 7.42,
+    "fat": 6.88,
+    "saturated_fat": 0.82,
+    "carbohydrates": 36.2,
+    "fiber": 5.6,
+    "sodium": 316.96
+   },
+   "ingredients": [
+    {
+     "name": "ragi",
+     "grams": 40.0,
+     "record": "Millet, raw"
+    },
+    {
+     "name": "urad dal",
+     "grams": 12.0,
+     "record": "Mungo beans, mature seeds, raw"
+    },
+    {
+     "name": "oil",
+     "grams": 5.0,
+     "record": "Oil, sunflower, linoleic, (approx. 65%)"
+    },
+    {
+     "name": "salt",
+     "grams": 0.8,
+     "record": "Salt, table"
+    }
+   ],
+   "notes": [
+    "ragi uses USDA millet"
+   ],
+   "allergens": [],
+   "diet": "vegan"
+  },
+  {
+   "id": "plain-dosa",
+   "kind": "bf",
+   "name": "Dosa",
+   "regions": [
+    "s"
+   ],
+   "unit": "dosa",
+   "units": 2.0,
+   "prep_minutes": 20,
+   "article": "Dosa",
+   "tags": [],
+   "group": "meal",
+   "traits": [],
+   "also": [],
+   "method": null,
+   "serving_g": 65.8,
+   "per_serving": {
+    "energy": 259.6,
+    "protein": 6.99,
+    "fat": 5.54,
+    "saturated_fat": 0.61,
+    "carbohydrates": 44.85,
+    "fiber": 3.33,
+    "sodium": 318.35
+   },
+   "ingredients": [
+    {
+     "name": "rice",
+     "grams": 45.0,
+     "record": "Rice, white, long-grain, regular, raw, unenriched"
+    },
+    {
+     "name": "urad dal",
+     "grams": 15.0,
+     "record": "Mungo beans, mature seeds, raw"
+    },
+    {
+     "name": "oil",
+     "grams": 5.0,
+     "record": "Oil, sunflower, linoleic, (approx. 65%)"
+    },
+    {
+     "name": "salt",
+     "grams": 0.8,
+     "record": "Salt, table"
+    }
+   ],
+   "notes": [],
+   "allergens": [],
+   "diet": "vegan"
+  },
+  {
+   "id": "pesarattu",
+   "kind": "bf",
+   "name": "Pesarattu (green gram dosa)",
+   "regions": [
+    "s"
+   ],
+   "unit": "dosa",
+   "units": 2.0,
+   "prep_minutes": 20,
+   "article": "Pesarattu",
+   "tags": [],
+   "group": "meal",
+   "traits": [],
+   "also": [],
+   "method": null,
+   "serving_g": 89.8,
+   "per_serving": {
+    "energy": 248.25,
+    "protein": 13.49,
+    "fat": 5.69,
+    "saturated_fat": 0.73,
+    "carbohydrates": 37.48,
+    "fiber": 9.47,
+    "sugars": 4.76,
+    "sodium": 320.17
+   },
+   "ingredients": [
+    {
+     "name": "moong",
+     "grams": 55.0,
+     "record": "Mung beans, mature seeds, raw"
+    },
+    {
+     "name": "onion",
+     "grams": 25.0,
+     "record": "Onions, raw"
+    },
+    {
+     "name": "ginger",
+     "grams": 4.0,
+     "record": "Ginger root, raw"
+    },
+    {
+     "name": "oil",
+     "grams": 5.0,
+     "record": "Oil, sunflower, linoleic, (approx. 65%)"
+    },
+    {
+     "name": "salt",
+     "grams": 0.8,
+     "record": "Salt, table"
+    }
+   ],
+   "notes": [],
+   "allergens": [],
+   "diet": "vegan"
+  },
+  {
+   "id": "idli",
+   "kind": "bf",
+   "name": "Idli",
+   "regions": [
+    "s"
+   ],
+   "unit": "idli",
+   "units": 3.0,
+   "prep_minutes": 25,
+   "article": "Idli",
+   "tags": [],
+   "group": "meal",
+   "traits": [],
+   "also": [],
+   "method": null,
+   "serving_g": 55.8,
+   "per_serving": {
+    "energy": 197.15,
+    "protein": 6.63,
+    "fat": 0.51,
+    "saturated_fat": 0.09,
+    "carbohydrates": 40.85,
+    "fiber": 3.27,
+    "sodium": 318.1
+   },
+   "ingredients": [
+    {
+     "name": "rice",
+     "grams": 40.0,
+     "record": "Rice, white, long-grain, regular, raw, unenriched"
+    },
+    {
+     "name": "urad dal",
+     "grams": 15.0,
+     "record": "Mungo beans, mature seeds, raw"
+    },
+    {
+     "name": "salt",
+     "grams": 0.8,
+     "record": "Salt, table"
+    }
+   ],
+   "notes": [],
+   "allergens": [],
+   "diet": "vegan"
+  },
+  {
+   "id": "rava-idli",
+   "kind": "bf",
+   "name": "Rava idli",
+   "regions": [
+    "s"
+   ],
+   "unit": "idli",
+   "units": 3.0,
+   "prep_minutes": 25,
+   "article": "Rava idli",
+   "tags": [],
+   "group": "meal",
+   "traits": [],
+   "also": [],
+   "method": null,
+   "serving_g": 113.8,
+   "per_serving": {
+    "energy": 226.17,
+    "protein": 8.48,
+    "fat": 4.28,
+    "saturated_fat": 0.88,
+    "carbohydrates": 37.72,
+    "fiber": 2.17,
+    "sodium": 356.2
+   },
+   "ingredients": [
+    {
+     "name": "semolina",
+     "grams": 45.0,
+     "record": "Semolina, unenriched"
+    },
+    {
+     "name": "curd",
+     "grams": 50.0,
+     "record": "Yogurt, plain, low fat"
+    },
+    {
+     "name": "carrot",
+     "grams": 15.0,
+     "record": "Carrots, raw"
+    },
+    {
+     "name": "oil",
+     "grams": 3.0,
+     "record": "Oil, sunflower, linoleic, (approx. 65%)"
+    },
+    {
+     "name": "salt",
+     "grams": 0.8,
+     "record": "Salt, table"
+    }
+   ],
+   "notes": [],
+   "allergens": [
+    "gluten",
+    "milk"
+   ],
+   "diet": "vegetarian"
+  },
+  {
+   "id": "uttapam",
+   "kind": "bf",
+   "name": "Vegetable uttapam",
+   "regions": [
+    "s"
+   ],
+   "unit": "uttapam",
+   "units": 2.0,
+   "prep_minutes": 20,
+   "article": "Uttapam",
+   "tags": [],
+   "group": "meal",
+   "traits": [],
+   "also": [],
+   "method": null,
+   "serving_g": 145.8,
+   "per_serving": {
+    "energy": 281.0,
+    "protein": 7.75,
+    "fat": 5.67,
+    "saturated_fat": 0.65,
+    "carbohydrates": 49.75,
+    "fiber": 4.54,
+    "sodium": 321.65
+   },
+   "ingredients": [
+    {
+     "name": "rice",
+     "grams": 45.0,
+     "record": "Rice, white, long-grain, regular, raw, unenriched"
+    },
+    {
+     "name": "urad dal",
+     "grams": 15.0,
+     "record": "Mungo beans, mature seeds, raw"
+    },
+    {
+     "name": "onion",
+     "grams": 30.0,
+     "record": "Onions, raw"
+    },
+    {
+     "name": "tomato",
+     "grams": 30.0,
+     "record": "Tomatoes, red, ripe, raw, year round average"
+    },
+    {
+     "name": "capsicum",
+     "grams": 20.0,
+     "record": "Peppers, sweet, green, raw"
+    },
+    {
+     "name": "oil",
+     "grams": 5.0,
+     "record": "Oil, sunflower, linoleic, (approx. 65%)"
+    },
+    {
+     "name": "salt",
+     "grams": 0.8,
+     "record": "Salt, table"
+    }
+   ],
+   "notes": [],
+   "allergens": [],
+   "diet": "vegan"
+  },
+  {
+   "id": "appam-stew",
+   "kind": "bf",
+   "name": "Appam with vegetable stew",
+   "regions": [
+    "s"
+   ],
+   "unit": "appam",
+   "units": 2.0,
+   "prep_minutes": 30,
+   "article": "Appam",
+   "tags": [],
+   "group": "meal",
+   "traits": [],
+   "also": [],
+   "method": null,
+   "serving_g": 184.0,
+   "per_serving": {
+    "energy": 361.02,
+    "protein": 6.62,
+    "fat": 15.42,
+    "saturated_fat": 10.97,
+    "carbohydrates": 50.49,
+    "sodium": 421.2
+   },
+   "ingredients": [
+    {
+     "name": "rice",
+     "grams": 50.0,
+     "record": "Rice, white, long-grain, regular, raw, unenriched"
+    },
+    {
+     "name": "coconut",
+     "grams": 10.0,
+     "record": "Nuts, coconut meat, raw"
+    },
+    {
+     "name": "carrot",
+     "grams": 30.0,
+     "record": "Carrots, raw"
+    },
+    {
+     "name": "beans",
+     "grams": 30.0,
+     "record": "Beans, snap, green, raw"
+    },
+    {
+     "name": "peas",
+     "grams": 20.0,
+     "record": "Peas, green, raw"
+    },
+    {
+     "name": "coconut milk",
+     "grams": 40.0,
+     "record": "Nuts, coconut milk, canned (liquid expressed from grated meat and water)"
+    },
+    {
+     "name": "oil",
+     "grams": 3.0,
+     "record": "Oil, sunflower, linoleic, (approx. 65%)"
+    },
+    {
+     "name": "salt",
+     "grams": 1.0,
+     "record": "Salt, table"
+    }
+   ],
+   "notes": [],
+   "allergens": [],
+   "diet": "vegan"
+  },
+  {
+   "id": "ven-pongal",
+   "kind": "bf",
+   "name": "Ven pongal",
+   "regions": [
+    "s"
+   ],
+   "unit": "katori",
+   "units": 2.0,
+   "prep_minutes": 30,
+   "article": "Pongal (dish)",
+   "tags": [],
+   "group": "meal",
+   "traits": [],
+   "also": [],
+   "method": null,
+   "serving_g": 63.0,
+   "per_serving": {
+    "energy": 258.47,
+    "protein": 7.3,
+    "fat": 7.43,
+    "saturated_fat": 4.47,
+    "carbohydrates": 40.52,
+    "fiber": 3.71,
+    "sugars": 1.36,
+    "sodium": 392.89
+   },
+   "ingredients": [
+    {
+     "name": "rice",
+     "grams": 35.0,
+     "record": "Rice, white, long-grain, regular, raw, unenriched"
+    },
+    {
+     "name": "moong dal",
+     "grams": 20.0,
+     "record": "Mung beans, mature seeds, raw"
+    },
+    {
+     "name": "ghee",
+     "grams": 7.0,
+     "record": "Butter oil, anhydrous"
+    },
+    {
+     "name": "salt",
+     "grams": 1.0,
+     "record": "Salt, table"
+    }
+   ],
+   "notes": [
+    "moong dal uses USDA whole mung beans"
+   ],
+   "allergens": [
+    "milk"
+   ],
+   "diet": "vegetarian"
+  },
+  {
+   "id": "ragi-porridge",
+   "kind": "bf",
+   "name": "Ragi porridge with milk",
+   "regions": [
+    "s",
+    "w"
+   ],
+   "unit": "bowl",
+   "units": 1.0,
+   "prep_minutes": 15,
+   "article": "Ragi mudde",
+   "tags": [
+    "millet"
+   ],
+   "group": "meal",
+   "traits": [],
+   "also": [],
+   "method": null,
+   "serving_g": 191.0,
+   "per_serving": {
+    "energy": 230.04,
+    "protein": 10.18,
+    "fat": 5.93,
+    "saturated_fat": 1.43,
+    "carbohydrates": 34.26,
+    "fiber": 3.73,
+    "sodium": 67.81
+   },
+   "ingredients": [
+    {
+     "name": "ragi",
+     "grams": 35.0,
+     "record": "Millet, raw"
+    },
+    {
+     "name": "milk",
+     "grams": 150.0,
+     "record": "Milk, lowfat, fluid, 1% milkfat, with added vitamin A and vitamin D"
+    },
+    {
+     "name": "almonds",
+     "grams": 6.0,
+     "record": "Nuts, almonds"
+    }
+   ],
+   "notes": [
+    "ragi uses USDA millet"
+   ],
+   "allergens": [
+    "milk",
+    "nuts"
+   ],
+   "diet": "vegetarian"
+  },
+  {
+   "id": "thepla",
+   "kind": "bf",
+   "name": "Methi thepla",
+   "regions": [
+    "w"
+   ],
+   "unit": "thepla",
+   "units": 2.0,
+   "prep_minutes": 25,
+   "article": "Thepla",
+   "tags": [],
+   "group": "meal",
+   "traits": [],
+   "also": [],
+   "method": null,
+   "serving_g": 126.8,
+   "per_serving": {
+    "energy": 283.54,
+    "protein": 11.03,
+    "fat": 8.38,
+    "saturated_fat": 1.13,
+    "carbohydrates": 44.64,
+    "fiber": 7.31,
+    "sugars": 2.86,
+    "sodium": 363.4
+   },
+   "ingredients": [
+    {
+     "name": "wheat flour",
+     "grams": 50.0,
+     "record": "Wheat flour, whole-grain (Includes foods for USDA's Food Distribution Program)"
+    },
+    {
+     "name": "besan",
+     "grams": 10.0,
+     "record": "Chickpea flour (besan)"
+    },
+    {
+     "name": "spinach",
+     "grams": 40.0,
+     "record": "Spinach, raw"
+    },
+    {
+     "name": "curd",
+     "grams": 20.0,
+     "record": "Yogurt, plain, low fat"
+    },
+    {
+     "name": "oil",
+     "grams": 6.0,
+     "record": "Oil, sunflower, linoleic, (approx. 65%)"
+    },
+    {
+     "name": "salt",
+     "grams": 0.8,
+     "record": "Salt, table"
+    }
+   ],
+   "notes": [],
+   "allergens": [
+    "gluten",
+    "milk"
+   ],
+   "diet": "vegetarian"
+  },
+  {
+   "id": "dhokla",
+   "kind": "bf",
+   "name": "Khaman dhokla",
+   "regions": [
+    "w"
+   ],
+   "unit": "piece",
+   "units": 4.0,
+   "prep_minutes": 25,
+   "article": "Dhokla",
+   "tags": [],
+   "group": "meal",
+   "traits": [],
+   "also": [],
+   "method": null,
+   "serving_g": 88.0,
+   "per_serving": {
+    "energy": 259.37,
+    "protein": 12.77,
+    "fat": 7.81,
+    "saturated_fat": 1.06,
+    "carbohydrates": 34.01,
+    "fiber": 5.4,
+    "sugars": 10.51,
+    "sodium": 441.03
+   },
+   "ingredients": [
+    {
+     "name": "besan",
+     "grams": 50.0,
+     "record": "Chickpea flour (besan)"
+    },
+    {
+     "name": "curd",
+     "grams": 30.0,
+     "record": "Yogurt, plain, low fat"
+    },
+    {
+     "name": "oil",
+     "grams": 4.0,
+     "record": "Oil, sunflower, linoleic, (approx. 65%)"
+    },
+    {
+     "name": "sugar",
+     "grams": 3.0,
+     "record": "Sugars, granulated"
+    },
+    {
+     "name": "salt",
+     "grams": 1.0,
+     "record": "Salt, table"
+    }
+   ],
+   "notes": [],
+   "allergens": [
+    "milk"
+   ],
+   "diet": "vegetarian"
+  },
+  {
+   "id": "handvo",
+   "kind": "bf",
+   "name": "Handvo",
+   "regions": [
+    "w"
+   ],
+   "unit": "slice",
+   "units": 2.0,
+   "prep_minutes": 45,
+   "article": "Handvo",
+   "tags": [],
+   "group": "meal",
+   "traits": [],
+   "also": [],
+   "method": null,
+   "serving_g": 132.0,
+   "per_serving": {
+    "energy": 271.39,
+    "protein": 8.8,
+    "fat": 7.35,
+    "saturated_fat": 0.98,
+    "carbohydrates": 42.82,
+    "fiber": 4.11,
+    "sodium": 409.45
+   },
+   "ingredients": [
+    {
+     "name": "rice",
+     "grams": 30.0,
+     "record": "Rice, white, long-grain, regular, raw, unenriched"
+    },
+    {
+     "name": "toor dal",
+     "grams": 15.0,
+     "record": "Pigeon peas (red gram), mature seeds, raw"
+    },
+    {
+     "name": "chana dal",
+     "grams": 10.0,
+     "record": "Chickpeas (garbanzo beans, bengal gram), mature seeds, raw"
+    },
+    {
+     "name": "bottle gourd",
+     "grams": 50.0,
+     "record": "Gourd, white-flowered (calabash), raw"
+    },
+    {
+     "name": "curd",
+     "grams": 20.0,
+     "record": "Yogurt, plain, low fat"
+    },
+    {
+     "name": "oil",
+     "grams": 6.0,
+     "record": "Oil, sunflower, linoleic, (approx. 65%)"
+    },
+    {
+     "name": "salt",
+     "grams": 1.0,
+     "record": "Salt, table"
+    }
+   ],
+   "notes": [
+    "chana dal uses USDA chickpeas"
+   ],
+   "allergens": [
+    "milk"
+   ],
+   "diet": "vegetarian"
+  },
+  {
+   "id": "misal",
+   "kind": "bf",
+   "name": "Sprouted matki usal with pav",
+   "regions": [
+    "w"
+   ],
+   "unit": "plate",
+   "units": 1.0,
+   "prep_minutes": 35,
+   "article": "Misal pav",
+   "tags": [],
+   "group": "meal",
+   "traits": [],
+   "also": [],
+   "method": null,
+   "serving_g": 237.0,
+   "per_serving": {
+    "energy": 253.44,
+    "protein": 11.16,
+    "fat": 8.39,
+    "saturated_fat": 1.12,
+    "carbohydrates": 35.92,
+    "fiber": 6.39,
+    "sugars": 9.06,
+    "sodium": 670.2
+   },
+   "ingredients": [
+    {
+     "name": "sprouted moong",
+     "grams": 100.0,
+     "record": "Mung beans, mature seeds, sprouted, raw"
+    },
+    {
+     "name": "onion",
+     "grams": 30.0,
+     "record": "Onions, raw"
+    },
+    {
+     "name": "tomato",
+     "grams": 40.0,
+     "record": "Tomatoes, red, ripe, raw, year round average"
+    },
+    {
+     "name": "brown bread",
+     "grams": 60.0,
+     "record": "Bread, whole-wheat, commercially prepared"
+    },
+    {
+     "name": "oil",
+     "grams": 6.0,
+     "record": "Oil, sunflower, linoleic, (approx. 65%)"
+    },
+    {
+     "name": "salt",
+     "grams": 1.0,
+     "record": "Salt, table"
+    }
+   ],
+   "notes": [],
+   "allergens": [
+    "gluten"
+   ],
+   "diet": "vegan"
+  },
+  {
+   "id": "thalipeeth",
+   "kind": "bf",
+   "name": "Thalipeeth",
+   "regions": [
+    "w"
+   ],
+   "unit": "piece",
+   "units": 2.0,
+   "prep_minutes": 25,
+   "article": "Thalipeeth",
+   "tags": [
+    "millet"
+   ],
+   "group": "meal",
+   "traits": [],
+   "also": [],
+   "method": null,
+   "serving_g": 86.8,
+   "per_serving": {
+    "energy": 254.89,
+    "protein": 8.39,
+    "fat": 8.22,
+    "saturated_fat": 0.94,
+    "carbohydrates": 39.83,
+    "fiber": 5.53,
+    "sugars": 3.27,
+    "sodium": 321.8
+   },
+   "ingredients": [
+    {
+     "name": "sorghum",
+     "grams": 20.0,
+     "record": "Sorghum grain"
+    },
+    {
+     "name": "wheat flour",
+     "grams": 20.0,
+     "record": "Wheat flour, whole-grain (Includes foods for USDA's Food Distribution Program)"
+    },
+    {
+     "name": "besan",
+     "grams": 15.0,
+     "record": "Chickpea flour (besan)"
+    },
+    {
+     "name": "onion",
+     "grams": 25.0,
+     "record": "Onions, raw"
+    },
+    {
+     "name": "oil",
+     "grams": 6.0,
+     "record": "Oil, sunflower, linoleic, (approx. 65%)"
+    },
+    {
+     "name": "salt",
+     "grams": 0.8,
+     "record": "Salt, table"
+    }
+   ],
+   "notes": [],
+   "allergens": [
+    "gluten"
+   ],
+   "diet": "vegan"
+  },
+  {
+   "id": "aloo-paratha",
+   "kind": "bf",
+   "name": "Aloo paratha",
+   "regions": [
+    "n"
+   ],
+   "unit": "paratha",
+   "units": 2.0,
+   "prep_minutes": 30,
+   "article": "Aloo paratha",
+   "tags": [],
+   "group": "meal",
+   "traits": [],
+   "also": [],
+   "method": null,
+   "serving_g": 138.8,
+   "per_serving": {
+    "energy": 334.92,
+    "protein": 9.12,
+    "fat": 9.57,
+    "saturated_fat": 1.1,
+    "carbohydrates": 57.2,
+    "fiber": 7.68,
+    "sugars": 0.87,
+    "sodium": 315.1
+   },
+   "ingredients": [
+    {
+     "name": "wheat flour",
+     "grams": 60.0,
+     "record": "Wheat flour, whole-grain (Includes foods for USDA's Food Distribution Program)"
+    },
+    {
+     "name": "potato, boiled",
+     "grams": 70.0,
+     "record": "Potatoes, boiled, cooked without skin, flesh, without salt"
+    },
+    {
+     "name": "oil",
+     "grams": 8.0,
+     "record": "Oil, sunflower, linoleic, (approx. 65%)"
+    },
+    {
+     "name": "salt",
+     "grams": 0.8,
+     "record": "Salt, table"
+    }
+   ],
+   "notes": [],
+   "allergens": [
+    "gluten"
+   ],
+   "diet": "vegan"
+  },
+  {
+   "id": "paneer-paratha",
+   "kind": "bf",
+   "name": "Paneer paratha",
+   "regions": [
+    "n"
+   ],
+   "unit": "paratha",
+   "units": 2.0,
+   "prep_minutes": 30,
+   "article": "Paratha",
+   "tags": [],
+   "group": "meal",
+   "traits": [],
+   "also": [],
+   "method": null,
+   "serving_g": 117.8,
+   "per_serving": {
+    "energy": 329.88,
+    "protein": 11.05,
+    "fat": 12.59,
+    "saturated_fat": 3.55,
+    "carbohydrates": 47.04,
+    "fiber": 6.59,
+    "sugars": 0.78,
+    "sodium": 356.0
+   },
+   "ingredients": [
+    {
+     "name": "wheat flour",
+     "grams": 60.0,
+     "record": "Wheat flour, whole-grain (Includes foods for USDA's Food Distribution Program)"
+    },
+    {
+     "name": "paneer",
+     "grams": 40.0,
+     "record": "Cheese, ricotta, whole milk"
+    },
+    {
+     "name": "onion",
+     "grams": 10.0,
+     "record": "Onions, raw"
+    },
+    {
+     "name": "oil",
+     "grams": 7.0,
+     "record": "Oil, sunflower, linoleic, (approx. 65%)"
+    },
+    {
+     "name": "salt",
+     "grams": 0.8,
+     "record": "Salt, table"
+    }
+   ],
+   "notes": [
+    "paneer uses USDA whole-milk ricotta, which is moister than paneer"
+   ],
+   "allergens": [
+    "gluten",
+    "milk"
+   ],
+   "diet": "vegetarian"
+  },
+  {
+   "id": "gobi-paratha",
+   "kind": "bf",
+   "name": "Gobi paratha",
+   "regions": [
+    "n"
+   ],
+   "unit": "paratha",
+   "units": 2.0,
+   "prep_minutes": 30,
+   "article": "Gobi paratha",
+   "tags": [],
+   "group": "meal",
+   "traits": [],
+   "also": [],
+   "method": null,
+   "serving_g": 137.8,
+   "per_serving": {
+    "energy": 283.38,
+    "protein": 9.26,
+    "fat": 8.7,
+    "saturated_fat": 1.07,
+    "carbohydrates": 46.68,
+    "fiber": 7.82,
+    "sugars": 1.58,
+    "sodium": 332.6
+   },
+   "ingredients": [
+    {
+     "name": "wheat flour",
+     "grams": 60.0,
+     "record": "Wheat flour, whole-grain (Includes foods for USDA's Food Distribution Program)"
+    },
+    {
+     "name": "cauliflower",
+     "grams": 70.0,
+     "record": "Cauliflower, raw"
+    },
+    {
+     "name": "oil",
+     "grams": 7.0,
+     "record": "Oil, sunflower, linoleic, (approx. 65%)"
+    },
+    {
+     "name": "salt",
+     "grams": 0.8,
+     "record": "Salt, table"
+    }
+   ],
+   "notes": [],
+   "allergens": [
+    "gluten"
+   ],
+   "diet": "vegan"
+  },
+  {
+   "id": "mooli-paratha",
+   "kind": "bf",
+   "name": "Mooli paratha",
+   "regions": [
+    "n"
+   ],
+   "unit": "paratha",
+   "units": 2.0,
+   "prep_minutes": 30,
+   "article": "Paratha",
+   "tags": [],
+   "group": "meal",
+   "traits": [],
+   "also": [],
+   "method": null,
+   "serving_g": 137.8,
+   "per_serving": {
+    "energy": 277.08,
+    "protein": 8.4,
+    "fat": 8.57,
+    "saturated_fat": 1.0,
+    "carbohydrates": 45.58,
+    "fiber": 7.54,
+    "sugars": 1.55,
+    "sodium": 338.9
+   },
+   "ingredients": [
+    {
+     "name": "wheat flour",
+     "grams": 60.0,
+     "record": "Wheat flour, whole-grain (Includes foods for USDA's Food Distribution Program)"
+    },
+    {
+     "name": "radish",
+     "grams": 70.0,
+     "record": "Radishes, raw"
+    },
+    {
+     "name": "oil",
+     "grams": 7.0,
+     "record": "Oil, sunflower, linoleic, (approx. 65%)"
+    },
+    {
+     "name": "salt",
+     "grams": 0.8,
+     "record": "Salt, table"
+    }
+   ],
+   "notes": [],
+   "allergens": [
+    "gluten"
+   ],
+   "diet": "vegan"
+  },
+  {
+   "id": "besan-cheela",
+   "kind": "bf",
+   "name": "Besan chilla",
+   "regions": [
+    "n",
+    "w"
+   ],
+   "unit": "chilla",
+   "units": 2.0,
+   "prep_minutes": 15,
+   "article": "Chilla (food)",
+   "tags": [],
+   "group": "meal",
+   "traits": [],
+   "also": [],
+   "method": null,
+   "serving_g": 135.8,
+   "per_serving": {
+    "energy": 259.1,
+    "protein": 11.97,
+    "fat": 8.47,
+    "saturated_fat": 0.89,
+    "carbohydrates": 33.8,
+    "fiber": 6.61,
+    "sugars": 7.94,
+    "sodium": 345.7
+   },
+   "ingredients": [
+    {
+     "name": "besan",
+     "grams": 50.0,
+     "record": "Chickpea flour (besan)"
+    },
+    {
+     "name": "onion",
+     "grams": 30.0,
+     "record": "Onions, raw"
+    },
+    {
+     "name": "tomato",
+     "grams": 30.0,
+     "record": "Tomatoes, red, ripe, raw, year round average"
+    },
+    {
+     "name": "capsicum",
+     "grams": 20.0,
+     "record": "Peppers, sweet, green, raw"
+    },
+    {
+     "name": "oil",
+     "grams": 5.0,
+     "record": "Oil, sunflower, linoleic, (approx. 65%)"
+    },
+    {
+     "name": "salt",
+     "grams": 0.8,
+     "record": "Salt, table"
+    }
+   ],
+   "notes": [],
+   "allergens": [],
+   "diet": "vegan"
+  },
+  {
+   "id": "moong-dal-cheela",
+   "kind": "bf",
+   "name": "Moong dal chilla with paneer",
+   "regions": [
+    "n"
+   ],
+   "unit": "chilla",
+   "units": 2.0,
+   "prep_minutes": 25,
+   "article": "Cheela",
+   "tags": [],
+   "group": "meal",
+   "traits": [],
+   "also": [],
+   "method": null,
+   "serving_g": 105.8,
+   "per_serving": {
+    "energy": 244.75,
+    "protein": 13.5,
+    "fat": 8.18,
+    "saturated_fat": 2.3,
+    "carbohydrates": 31.08,
+    "fiber": 8.0,
+    "sugars": 3.16,
+    "sodium": 368.35
+   },
+   "ingredients": [
+    {
+     "name": "moong dal",
+     "grams": 45.0,
+     "record": "Mung beans, mature seeds, raw"
+    },
+    {
+     "name": "paneer",
+     "grams": 25.0,
+     "record": "Cheese, ricotta, whole milk"
+    },
+    {
+     "name": "spinach",
+     "grams": 30.0,
+     "record": "Spinach, raw"
+    },
+    {
+     "name": "oil",
+     "grams": 5.0,
+     "record": "Oil, sunflower, linoleic, (approx. 65%)"
+    },
+    {
+     "name": "salt",
+     "grams": 0.8,
+     "record": "Salt, table"
+    }
+   ],
+   "notes": [
+    "moong dal uses USDA whole mung beans",
+    "paneer uses USDA whole-milk ricotta, which is moister than paneer"
+   ],
+   "allergens": [
+    "milk"
+   ],
+   "diet": "vegetarian"
+  },
+  {
+   "id": "vegetable-dalia-khichdi",
+   "kind": "bf",
+   "name": "Vegetable dalia",
+   "regions": [
+    "n",
+    "w"
+   ],
+   "unit": "katori",
+   "units": 2.0,
+   "prep_minutes": 25,
+   "article": "Daliya",
+   "tags": [],
+   "group": "meal",
+   "traits": [],
+   "also": [],
+   "method": null,
+   "serving_g": 165.8,
+   "per_serving": {
+    "energy": 250.1,
+    "protein": 7.98,
+    "fat": 5.88,
+    "saturated_fat": 0.67,
+    "carbohydrates": 44.85,
+    "fiber": 8.96,
+    "sugars": 5.16,
+    "sodium": 342.75
+   },
+   "ingredients": [
+    {
+     "name": "bulgur",
+     "grams": 45.0,
+     "record": "Bulgur, dry"
+    },
+    {
+     "name": "onion",
+     "grams": 25.0,
+     "record": "Onions, raw"
+    },
+    {
+     "name": "carrot",
+     "grams": 30.0,
+     "record": "Carrots, raw"
+    },
+    {
+     "name": "peas",
+     "grams": 30.0,
+     "record": "Peas, green, raw"
+    },
+    {
+     "name": "tomato",
+     "grams": 30.0,
+     "record": "Tomatoes, red, ripe, raw, year round average"
+    },
+    {
+     "name": "oil",
+     "grams": 5.0,
+     "record": "Oil, sunflower, linoleic, (approx. 65%)"
+    },
+    {
+     "name": "salt",
+     "grams": 0.8,
+     "record": "Salt, table"
+    }
+   ],
+   "notes": [],
+   "allergens": [
+    "gluten"
+   ],
+   "diet": "vegan"
+  },
+  {
+   "id": "masala-oats-bowl",
+   "kind": "bf",
+   "name": "Vegetable masala oats",
+   "regions": [
+    "all"
+   ],
+   "unit": "bowl",
+   "units": 1.0,
+   "prep_minutes": 15,
+   "article": "Oat",
+   "tags": [],
+   "group": "meal",
+   "traits": [],
+   "also": [],
+   "method": null,
+   "serving_g": 150.8,
+   "per_serving": {
+    "energy": 241.7,
+    "protein": 7.41,
+    "fat": 7.85,
+    "saturated_fat": 1.0,
+    "carbohydrates": 36.58,
+    "fiber": 6.95,
+    "sugars": 4.85,
+    "sodium": 333.8
+   },
+   "ingredients": [
+    {
+     "name": "oats",
+     "grams": 40.0,
+     "record": "Cereals, oats, regular and quick, not fortified, dry"
+    },
+    {
+     "name": "onion",
+     "grams": 25.0,
+     "record": "Onions, raw"
+    },
+    {
+     "name": "tomato",
+     "grams": 30.0,
+     "record": "Tomatoes, red, ripe, raw, year round average"
+    },
+    {
+     "name": "carrot",
+     "grams": 25.0,
+     "record": "Carrots, raw"
+    },
+    {
+     "name": "peas",
+     "grams": 25.0,
+     "record": "Peas, green, raw"
+    },
+    {
+     "name": "oil",
+     "grams": 5.0,
+     "record": "Oil, sunflower, linoleic, (approx. 65%)"
+    },
+    {
+     "name": "salt",
+     "grams": 0.8,
+     "record": "Salt, table"
+    }
+   ],
+   "notes": [],
+   "allergens": [
+    "gluten"
+   ],
+   "diet": "vegan"
+  },
+  {
+   "id": "sattu-paratha",
+   "kind": "bf",
+   "name": "Sattu paratha",
+   "regions": [
+    "e",
+    "n"
+   ],
+   "unit": "paratha",
+   "units": 2.0,
+   "prep_minutes": 30,
+   "article": "Sattu",
+   "tags": [],
+   "group": "meal",
+   "traits": [],
+   "also": [],
+   "method": null,
+   "serving_g": 107.8,
+   "per_serving": {
+    "energy": 368.63,
+    "protein": 13.68,
+    "fat": 10.19,
+    "saturated_fat": 1.25,
+    "carbohydrates": 59.05,
+    "fiber": 9.38,
+    "sodium": 328.2
+   },
+   "ingredients": [
+    {
+     "name": "wheat flour",
+     "grams": 60.0,
+     "record": "Wheat flour, whole-grain (Includes foods for USDA's Food Distribution Program)"
+    },
+    {
+     "name": "sattu",
+     "grams": 25.0,
+     "record": "Chickpea flour (besan)"
+    },
+    {
+     "name": "onion",
+     "grams": 15.0,
+     "record": "Onions, raw"
+    },
+    {
+     "name": "mustard oil",
+     "grams": 7.0,
+     "record": "Oil, mustard"
+    },
+    {
+     "name": "salt",
+     "grams": 0.8,
+     "record": "Salt, table"
+    }
+   ],
+   "notes": [
+    "sattu uses USDA chickpea flour"
+   ],
+   "allergens": [
+    "gluten",
+    "mustard"
+   ],
+   "diet": "vegan"
+  },
+  {
+   "id": "chirer-pulao",
+   "kind": "bf",
+   "name": "Chirer pulao (Bengali poha)",
+   "regions": [
+    "e"
+   ],
+   "unit": "katori",
+   "units": 2.0,
+   "prep_minutes": 15,
+   "article": "Poha (rice)",
+   "tags": [],
+   "group": "meal",
+   "traits": [],
+   "also": [],
+   "method": null,
+   "serving_g": 118.8,
+   "per_serving": {
+    "energy": 319.71,
+    "protein": 7.38,
+    "fat": 9.44,
+    "saturated_fat": 1.25,
+    "carbohydrates": 51.3,
+    "fiber": 3.29,
+    "sugars": 2.14,
+    "sodium": 316.13
+   },
+   "ingredients": [
+    {
+     "name": "poha",
+     "grams": 50.0,
+     "record": "Rice, white, long-grain, regular, raw, unenriched"
+    },
+    {
+     "name": "potato, boiled",
+     "grams": 30.0,
+     "record": "Potatoes, boiled, cooked without skin, flesh, without salt"
+    },
+    {
+     "name": "peas",
+     "grams": 25.0,
+     "record": "Peas, green, raw"
+    },
+    {
+     "name": "peanuts",
+     "grams": 8.0,
+     "record": "Peanuts, all types, dry-roasted, without salt"
+    },
+    {
+     "name": "oil",
+     "grams": 5.0,
+     "record": "Oil, sunflower, linoleic, (approx. 65%)"
+    },
+    {
+     "name": "salt",
+     "grams": 0.8,
+     "record": "Salt, table"
+    }
+   ],
+   "notes": [
+    "poha uses USDA raw white rice"
+   ],
+   "allergens": [
+    "peanuts"
+   ],
+   "diet": "vegan"
+  },
+  {
+   "id": "luchi-free-ruti-torkari",
+   "kind": "bf",
+   "name": "Ruti with aloo-phulkopi torkari",
+   "regions": [
+    "e"
+   ],
+   "unit": "ruti",
+   "units": 2.0,
+   "prep_minutes": 30,
+   "article": "Bengali cuisine",
+   "tags": [],
+   "group": "meal",
+   "traits": [],
+   "also": [],
+   "method": null,
+   "serving_g": 156.8,
+   "per_serving": {
+    "energy": 272.44,
+    "protein": 8.44,
+    "fat": 7.46,
+    "saturated_fat": 1.0,
+    "carbohydrates": 46.98,
+    "fiber": 7.27,
+    "sodium": 331.4
+   },
+   "ingredients": [
+    {
+     "name": "wheat flour",
+     "grams": 50.0,
+     "record": "Wheat flour, whole-grain (Includes foods for USDA's Food Distribution Program)"
+    },
+    {
+     "name": "potato, boiled",
+     "grams": 40.0,
+     "record": "Potatoes, boiled, cooked without skin, flesh, without salt"
+    },
+    {
+     "name": "cauliflower",
+     "grams": 60.0,
+     "record": "Cauliflower, raw"
+    },
+    {
+     "name": "mustard oil",
+     "grams": 6.0,
+     "record": "Oil, mustard"
+    },
+    {
+     "name": "salt",
+     "grams": 0.8,
+     "record": "Salt, table"
+    }
+   ],
+   "notes": [],
+   "allergens": [
+    "gluten",
+    "mustard"
+   ],
+   "diet": "vegan"
+  },
+  {
+   "id": "doi-chira",
+   "kind": "bf",
+   "name": "Doi chira with banana",
+   "regions": [
+    "e"
+   ],
+   "unit": "bowl",
+   "units": 1.0,
+   "prep_minutes": 5,
+   "article": "Chira (food)",
+   "tags": [
+    "sweet"
+   ],
+   "group": "meal",
+   "traits": [],
+   "also": [],
+   "method": null,
+   "serving_g": 225.0,
+   "per_serving": {
+    "energy": 294.0,
+    "protein": 9.81,
+    "fat": 2.32,
+    "saturated_fat": 1.34,
+    "carbohydrates": 59.03,
+    "fiber": 2.08,
+    "sugars": 20.67,
+    "sodium": 88.0
+   },
+   "ingredients": [
+    {
+     "name": "poha",
+     "grams": 40.0,
+     "record": "Rice, white, long-grain, regular, raw, unenriched"
+    },
+    {
+     "name": "curd",
+     "grams": 120.0,
+     "record": "Yogurt, plain, low fat"
+    },
+    {
+     "name": "banana",
+     "grams": 60.0,
+     "record": "Bananas, raw"
+    },
+    {
+     "name": "jaggery",
+     "grams": 5.0,
+     "record": "Sugars, brown"
+    }
+   ],
+   "notes": [
+    "jaggery uses USDA brown sugar",
+    "poha uses USDA raw white rice"
+   ],
+   "allergens": [
+    "milk"
+   ],
+   "diet": "vegetarian"
+  },
+  {
+   "id": "egg-omelette-toast",
+   "kind": "bf",
+   "name": "Masala omelette with brown bread",
+   "regions": [
+    "all"
+   ],
+   "unit": "plate",
+   "units": 1.0,
+   "prep_minutes": 12,
+   "article": "Omelette",
+   "tags": [],
+   "group": "meal",
+   "traits": [],
+   "also": [],
+   "method": null,
+   "serving_g": 215.7,
+   "per_serving": {
+    "energy": 363.8,
+    "protein": 20.52,
+    "fat": 17.78,
+    "saturated_fat": 4.24,
+    "carbohydrates": 29.78,
+    "fiber": 4.3,
+    "sugars": 5.36,
+    "sodium": 670.9
+   },
+   "ingredients": [
+    {
+     "name": "egg",
+     "grams": 100.0,
+     "record": "Egg, whole, cooked, hard-boiled"
+    },
+    {
+     "name": "onion",
+     "grams": 20.0,
+     "record": "Onions, raw"
+    },
+    {
+     "name": "tomato",
+     "grams": 30.0,
+     "record": "Tomatoes, red, ripe, raw, year round average"
+    },
+    {
+     "name": "brown bread",
+     "grams": 60.0,
+     "record": "Bread, whole-wheat, commercially prepared"
+    },
+    {
+     "name": "oil",
+     "grams": 5.0,
+     "record": "Oil, sunflower, linoleic, (approx. 65%)"
+    },
+    {
+     "name": "salt",
+     "grams": 0.7,
+     "record": "Salt, table"
+    }
+   ],
+   "notes": [],
+   "allergens": [
+    "egg",
+    "gluten"
+   ],
+   "diet": "egg"
+  },
+  {
+   "id": "egg-bhurji-roti",
+   "kind": "bf",
+   "name": "Egg bhurji with one roti",
+   "regions": [
+    "all"
+   ],
+   "unit": "plate",
+   "units": 1.0,
+   "prep_minutes": 15,
+   "article": "Egg bhurji",
+   "tags": [],
+   "group": "meal",
+   "traits": [],
+   "also": [],
+   "method": null,
+   "serving_g": 206.8,
+   "per_serving": {
+    "energy": 329.24,
+    "protein": 17.24,
+    "fat": 17.46,
+    "saturated_fat": 4.04,
+    "carbohydrates": 27.08,
+    "fiber": 4.2,
+    "sugars": 3.57,
+    "sodium": 438.2
+   },
+   "ingredients": [
+    {
+     "name": "egg",
+     "grams": 100.0,
+     "record": "Egg, whole, cooked, hard-boiled"
+    },
+    {
+     "name": "onion",
+     "grams": 30.0,
+     "record": "Onions, raw"
+    },
+    {
+     "name": "tomato",
+     "grams": 40.0,
+     "record": "Tomatoes, red, ripe, raw, year round average"
+    },
+    {
+     "name": "wheat flour",
+     "grams": 30.0,
+     "record": "Wheat flour, whole-grain (Includes foods for USDA's Food Distribution Program)"
+    },
+    {
+     "name": "oil",
+     "grams": 6.0,
+     "record": "Oil, sunflower, linoleic, (approx. 65%)"
+    },
+    {
+     "name": "salt",
+     "grams": 0.8,
+     "record": "Salt, table"
+    }
+   ],
+   "notes": [],
+   "allergens": [
+    "egg",
+    "gluten"
+   ],
+   "diet": "egg"
+  },
+  {
+   "id": "paneer-bhurji-toast",
+   "kind": "bf",
+   "name": "Paneer bhurji with brown bread",
+   "regions": [
+    "n"
+   ],
+   "unit": "plate",
+   "units": 1.0,
+   "prep_minutes": 15,
+   "article": "Paneer",
+   "tags": [],
+   "group": "meal",
+   "traits": [],
+   "also": [],
+   "method": null,
+   "serving_g": 204.7,
+   "per_serving": {
+    "energy": 310.76,
+    "protein": 13.4,
+    "fat": 13.35,
+    "saturated_fat": 5.36,
+    "carbohydrates": 35.07,
+    "fiber": 4.59,
+    "sugars": 5.12,
+    "sodium": 624.8
+   },
+   "ingredients": [
+    {
+     "name": "paneer",
+     "grams": 70.0,
+     "record": "Cheese, ricotta, whole milk"
+    },
+    {
+     "name": "onion",
+     "grams": 30.0,
+     "record": "Onions, raw"
+    },
+    {
+     "name": "tomato",
+     "grams": 40.0,
+     "record": "Tomatoes, red, ripe, raw, year round average"
+    },
+    {
+     "name": "brown bread",
+     "grams": 60.0,
+     "record": "Bread, whole-wheat, commercially prepared"
+    },
+    {
+     "name": "oil",
+     "grams": 4.0,
+     "record": "Oil, sunflower, linoleic, (approx. 65%)"
+    },
+    {
+     "name": "salt",
+     "grams": 0.7,
+     "record": "Salt, table"
+    }
+   ],
+   "notes": [
+    "paneer uses USDA whole-milk ricotta, which is moister than paneer"
+   ],
+   "allergens": [
+    "gluten",
+    "milk"
+   ],
+   "diet": "vegetarian"
+  },
+  {
+   "id": "sprouts-upma",
+   "kind": "bf",
+   "name": "Semiya upma with vegetables",
+   "regions": [
+    "s"
+   ],
+   "unit": "katori",
+   "units": 2.0,
+   "prep_minutes": 15,
+   "article": "Seviyan",
+   "tags": [],
+   "group": "meal",
+   "traits": [],
+   "also": [],
+   "method": null,
+   "serving_g": 115.8,
+   "per_serving": {
+    "energy": 240.6,
+    "protein": 7.26,
+    "fat": 5.63,
+    "saturated_fat": 0.61,
+    "carbohydrates": 39.89,
+    "fiber": 3.88,
+    "sodium": 326.65
+   },
+   "ingredients": [
+    {
+     "name": "vermicelli",
+     "grams": 45.0,
+     "record": "Semolina, unenriched"
+    },
+    {
+     "name": "onion",
+     "grams": 25.0,
+     "record": "Onions, raw"
+    },
+    {
+     "name": "carrot",
+     "grams": 20.0,
+     "record": "Carrots, raw"
+    },
+    {
+     "name": "peas",
+     "grams": 20.0,
+     "record": "Peas, green, raw"
+    },
+    {
+     "name": "oil",
+     "grams": 5.0,
+     "record": "Oil, sunflower, linoleic, (approx. 65%)"
+    },
+    {
+     "name": "salt",
+     "grams": 0.8,
+     "record": "Salt, table"
+    }
+   ],
+   "notes": [
+    "vermicelli uses USDA semolina"
+   ],
+   "allergens": [
+    "gluten"
+   ],
+   "diet": "vegan"
+  },
+  {
+   "id": "tiffin-sambar",
+   "kind": "acc",
+   "name": "Sambar",
+   "regions": [
+    "s"
+   ],
+   "unit": "katori",
+   "units": 1.0,
+   "prep_minutes": 30,
+   "article": "Sambar (dish)",
+   "tags": [],
+   "group": "accompaniment",
+   "traits": [],
+   "also": [],
+   "method": null,
+   "serving_g": 111.8,
+   "per_serving": {
+    "energy": 129.24,
+    "protein": 5.47,
+    "fat": 3.47,
+    "saturated_fat": 0.41,
+    "carbohydrates": 20.61,
+    "fiber": 4.91,
+    "sodium": 335.69
+   },
+   "ingredients": [
+    {
+     "name": "toor dal",
+     "grams": 20.0,
+     "record": "Pigeon peas (red gram), mature seeds, raw"
+    },
+    {
+     "name": "tomato",
+     "grams": 30.0,
+     "record": "Tomatoes, red, ripe, raw, year round average"
+    },
+    {
+     "name": "onion",
+     "grams": 20.0,
+     "record": "Onions, raw"
+    },
+    {
+     "name": "drumstick",
+     "grams": 20.0,
+     "record": "Drumstick pods, raw"
+    },
+    {
+     "name": "carrot",
+     "grams": 15.0,
+     "record": "Carrots, raw"
+    },
+    {
+     "name": "tamarind",
+     "grams": 3.0,
+     "record": "Tamarinds, raw"
+    },
+    {
+     "name": "oil",
+     "grams": 3.0,
+     "record": "Oil, sunflower, linoleic, (approx. 65%)"
+    },
+    {
+     "name": "salt",
+     "grams": 0.8,
+     "record": "Salt, table"
+    }
+   ],
+   "notes": [],
+   "allergens": [],
+   "diet": "vegan"
+  },
+  {
+   "id": "coconut-chutney",
+   "kind": "acc",
+   "name": "Coconut chutney",
+   "regions": [
+    "s"
+   ],
+   "unit": "spoon",
+   "units": 2.0,
+   "prep_minutes": 10,
+   "article": "Coconut chutney",
+   "tags": [],
+   "group": "accompaniment",
+   "traits": [],
+   "also": [],
+   "method": null,
+   "serving_g": 25.3,
+   "per_serving": {
+    "energy": 89.7,
+    "protein": 1.69,
+    "fat": 7.0,
+    "saturated_fat": 5.97,
+    "carbohydrates": 6.19,
+    "fiber": 2.41,
+    "sugars": 1.78,
+    "sodium": 121.6
+   },
+   "ingredients": [
+    {
+     "name": "coconut",
+     "grams": 20.0,
+     "record": "Nuts, coconut meat, raw"
+    },
+    {
+     "name": "chana dal",
+     "grams": 5.0,
+     "record": "Chickpeas (garbanzo beans, bengal gram), mature seeds, raw"
+    },
+    {
+     "name": "salt",
+     "grams": 0.3,
+     "record": "Salt, table"
+    }
+   ],
+   "notes": [
+    "chana dal uses USDA chickpeas"
+   ],
+   "allergens": [],
+   "diet": "vegan"
+  },
+  {
+   "id": "green-chutney",
+   "kind": "acc",
+   "name": "Mint-coriander chutney",
+   "regions": [
+    "all"
+   ],
+   "unit": "spoon",
+   "units": 2.0,
+   "prep_minutes": 10,
+   "article": "Green chutney",
+   "tags": [],
+   "group": "accompaniment",
+   "traits": [],
+   "also": [],
+   "method": null,
+   "serving_g": 30.3,
+   "per_serving": {
+    "energy": 8.95,
+    "protein": 0.67,
+    "fat": 0.16,
+    "saturated_fat": 0.02,
+    "trans_fat": 0.0,
+    "carbohydrates": 1.74,
+    "fiber": 1.11,
+    "sodium": 126.35
+   },
+   "ingredients": [
+    {
+     "name": "mint",
+     "grams": 10.0,
+     "record": "Spearmint, fresh"
+    },
+    {
+     "name": "coriander",
+     "grams": 15.0,
+     "record": "Coriander (cilantro) leaves, raw"
+    },
+    {
+     "name": "lemon juice",
+     "grams": 5.0,
+     "record": "Lemon juice, raw"
+    },
+    {
+     "name": "salt",
+     "grams": 0.3,
+     "record": "Salt, table"
+    }
+   ],
+   "notes": [],
+   "allergens": [],
+   "diet": "vegan"
+  },
+  {
+   "id": "side-curd",
+   "kind": "acc",
+   "name": "Curd",
+   "regions": [
+    "all"
+   ],
+   "unit": "katori",
+   "units": 1.0,
+   "prep_minutes": 0,
+   "article": "Dahi (curd)",
+   "tags": [
+    "dairy"
+   ],
+   "group": "accompaniment",
+   "traits": [],
+   "also": [],
+   "method": null,
+   "serving_g": 100.0,
+   "per_serving": {
+    "energy": 63.0,
+    "protein": 5.25,
+    "fat": 1.55,
+    "saturated_fat": 1.0,
+    "carbohydrates": 7.04,
+    "fiber": 0.0,
+    "sugars": 7.04,
+    "sodium": 70.0
+   },
+   "ingredients": [
+    {
+     "name": "curd",
+     "grams": 100.0,
+     "record": "Yogurt, plain, low fat"
+    }
+   ],
+   "notes": [],
+   "allergens": [
+    "milk"
+   ],
+   "diet": "vegetarian"
+  },
+  {
+   "id": "tomato-chutney-side",
+   "kind": "acc",
+   "name": "Tomato chutney",
+   "regions": [
+    "s",
+    "e"
+   ],
+   "unit": "spoon",
+   "units": 2.0,
+   "prep_minutes": 15,
+   "article": "Chutney",
+   "tags": [],
+   "group": "accompaniment",
+   "traits": [],
+   "also": [],
+   "method": null,
+   "serving_g": 52.3,
+   "per_serving": {
+    "energy": 28.88,
+    "protein": 0.46,
+    "fat": 2.09,
+    "saturated_fat": 0.22,
+    "carbohydrates": 2.49,
+    "fiber": 0.65,
+    "sugars": 1.48,
+    "sodium": 118.8
+   },
+   "ingredients": [
+    {
+     "name": "tomato",
+     "grams": 40.0,
+     "record": "Tomatoes, red, ripe, raw, year round average"
+    },
+    {
+     "name": "onion",
+     "grams": 10.0,
+     "record": "Onions, raw"
+    },
+    {
+     "name": "oil",
+     "grams": 2.0,
+     "record": "Oil, sunflower, linoleic, (approx. 65%)"
+    },
+    {
+     "name": "salt",
+     "grams": 0.3,
+     "record": "Salt, table"
+    }
+   ],
+   "notes": [],
+   "allergens": [],
+   "diet": "vegan"
+  },
+  {
+   "id": "phulka",
+   "kind": "roti",
+   "name": "Wheat phulka",
+   "regions": [
+    "all"
+   ],
+   "unit": "roti",
+   "units": 2.0,
+   "prep_minutes": 20,
+   "article": "Roti",
+   "tags": [],
+   "group": "staple",
+   "traits": [],
+   "also": [],
+   "method": null,
+   "serving_g": 50.3,
+   "per_serving": {
+    "energy": 170.0,
+    "protein": 6.6,
+    "fat": 1.25,
+    "saturated_fat": 0.21,
+    "carbohydrates": 36.0,
+    "fiber": 5.35,
+    "sugars": 0.2,
+    "sodium": 117.4
+   },
+   "ingredients": [
+    {
+     "name": "wheat flour",
+     "grams": 50.0,
+     "record": "Wheat flour, whole-grain (Includes foods for USDA's Food Distribution Program)"
+    },
+    {
+     "name": "salt",
+     "grams": 0.3,
+     "record": "Salt, table"
+    }
+   ],
+   "notes": [],
+   "allergens": [
+    "gluten"
+   ],
+   "diet": "vegan"
+  },
+  {
+   "id": "jowar-bhakri",
+   "kind": "roti",
+   "name": "Jowar bhakri",
+   "regions": [
+    "w",
+    "s"
+   ],
+   "unit": "bhakri",
+   "units": 1.0,
+   "prep_minutes": 20,
+   "article": "Bhakri",
+   "tags": [
+    "millet"
+   ],
+   "group": "staple",
+   "traits": [],
+   "also": [],
+   "method": null,
+   "serving_g": 50.3,
+   "per_serving": {
+    "energy": 164.5,
+    "protein": 5.3,
+    "fat": 1.73,
+    "saturated_fat": 0.3,
+    "trans_fat": 0.0,
+    "carbohydrates": 36.05,
+    "fiber": 3.35,
+    "sugars": 1.26,
+    "sodium": 117.4
+   },
+   "ingredients": [
+    {
+     "name": "sorghum",
+     "grams": 50.0,
+     "record": "Sorghum grain"
+    },
+    {
+     "name": "salt",
+     "grams": 0.3,
+     "record": "Salt, table"
+    }
+   ],
+   "notes": [],
+   "allergens": [],
+   "diet": "vegan"
+  },
+  {
+   "id": "bajra-roti",
+   "kind": "roti",
+   "name": "Bajra roti",
+   "regions": [
+    "w",
+    "n"
+   ],
+   "unit": "roti",
+   "units": 1.0,
+   "prep_minutes": 20,
+   "article": "Bajra",
+   "tags": [
+    "millet"
+   ],
+   "group": "staple",
+   "traits": [],
+   "also": [],
+   "method": null,
+   "serving_g": 50.3,
+   "per_serving": {
+    "energy": 189.0,
+    "protein": 5.5,
+    "fat": 2.11,
+    "saturated_fat": 0.36,
+    "carbohydrates": 36.4,
+    "fiber": 4.25,
+    "sodium": 118.9
+   },
+   "ingredients": [
+    {
+     "name": "bajra",
+     "grams": 50.0,
+     "record": "Millet, raw"
+    },
+    {
+     "name": "salt",
+     "grams": 0.3,
+     "record": "Salt, table"
+    }
+   ],
+   "notes": [
+    "bajra uses USDA millet"
+   ],
+   "allergens": [],
+   "diet": "vegan"
+  },
+  {
+   "id": "ragi-roti",
+   "kind": "roti",
+   "name": "Ragi roti",
+   "regions": [
+    "s"
+   ],
+   "unit": "roti",
+   "units": 1.0,
+   "prep_minutes": 20,
+   "article": "Ragi rotti",
+   "tags": [
+    "millet"
+   ],
+   "group": "staple",
+   "traits": [],
+   "also": [],
+   "method": null,
+   "serving_g": 65.3,
+   "per_serving": {
+    "energy": 195.0,
+    "protein": 5.67,
+    "fat": 2.12,
+    "saturated_fat": 0.37,
+    "carbohydrates": 37.8,
+    "fiber": 4.5,
+    "sodium": 119.5
+   },
+   "ingredients": [
+    {
+     "name": "ragi",
+     "grams": 50.0,
+     "record": "Millet, raw"
+    },
+    {
+     "name": "onion",
+     "grams": 15.0,
+     "record": "Onions, raw"
+    },
+    {
+     "name": "salt",
+     "grams": 0.3,
+     "record": "Salt, table"
+    }
+   ],
+   "notes": [
+    "ragi uses USDA millet"
+   ],
+   "allergens": [],
+   "diet": "vegan"
+  },
+  {
+   "id": "missi-roti",
+   "kind": "roti",
+   "name": "Missi roti",
+   "regions": [
+    "n"
+   ],
+   "unit": "roti",
+   "units": 2.0,
+   "prep_minutes": 25,
+   "article": "Missi roti",
+   "tags": [],
+   "group": "staple",
+   "traits": [],
+   "also": [],
+   "method": null,
+   "serving_g": 65.5,
+   "per_serving": {
+    "energy": 200.4,
+    "protein": 9.21,
+    "fat": 2.22,
+    "saturated_fat": 0.29,
+    "carbohydrates": 37.69,
+    "fiber": 6.08,
+    "sugars": 2.73,
+    "sodium": 207.9
+   },
+   "ingredients": [
+    {
+     "name": "wheat flour",
+     "grams": 35.0,
+     "record": "Wheat flour, whole-grain (Includes foods for USDA's Food Distribution Program)"
+    },
+    {
+     "name": "besan",
+     "grams": 20.0,
+     "record": "Chickpea flour (besan)"
+    },
+    {
+     "name": "onion",
+     "grams": 10.0,
+     "record": "Onions, raw"
+    },
+    {
+     "name": "salt",
+     "grams": 0.5,
+     "record": "Salt, table"
+    }
+   ],
+   "notes": [],
+   "allergens": [
+    "gluten"
+   ],
+   "diet": "vegan"
+  },
+  {
+   "id": "steamed-rice",
+   "kind": "rice",
+   "name": "Steamed rice",
+   "regions": [
+    "s",
+    "e",
+    "w"
+   ],
+   "unit": "katori",
+   "units": 1.5,
+   "prep_minutes": 20,
+   "article": "Cooked rice",
+   "tags": [
+    "whiterice"
+   ],
+   "group": "staple",
+   "traits": [],
+   "also": [],
+   "method": null,
+   "serving_g": 50.0,
+   "per_serving": {
+    "energy": 182.5,
+    "protein": 3.56,
+    "fat": 0.33,
+    "saturated_fat": 0.09,
+    "carbohydrates": 40.0,
+    "fiber": 0.65,
+    "sugars": 0.06,
+    "sodium": 2.5
+   },
+   "ingredients": [
+    {
+     "name": "rice",
+     "grams": 50.0,
+     "record": "Rice, white, long-grain, regular, raw, unenriched"
+    }
+   ],
+   "notes": [],
+   "allergens": [],
+   "diet": "vegan"
+  },
+  {
+   "id": "brown-rice",
+   "kind": "rice",
+   "name": "Brown rice",
+   "regions": [
+    "all"
+   ],
+   "unit": "katori",
+   "units": 1.5,
+   "prep_minutes": 35,
+   "article": "Brown rice",
+   "tags": [],
+   "group": "staple",
+   "traits": [],
+   "also": [],
+   "method": null,
+   "serving_g": 150.0,
+   "per_serving": {
+    "energy": 184.5,
+    "protein": 4.11,
+    "fat": 1.46,
+    "saturated_fat": 0.39,
+    "trans_fat": 0.0,
+    "carbohydrates": 38.4,
+    "fiber": 2.4,
+    "sugars": 0.36,
+    "sodium": 6.0
+   },
+   "ingredients": [
+    {
+     "name": "brown rice, cooked",
+     "grams": 150.0,
+     "record": "Rice, brown, long-grain, cooked (Includes foods for USDA's Food Distribution Program)"
+    }
+   ],
+   "notes": [],
+   "allergens": [],
+   "diet": "vegan"
+  },
+  {
+   "id": "jeera-rice",
+   "kind": "rice",
+   "name": "Jeera rice",
+   "regions": [
+    "n"
+   ],
+   "unit": "katori",
+   "units": 1.5,
+   "prep_minutes": 25,
+   "article": "Jeera rice",
+   "tags": [
+    "whiterice"
+   ],
+   "group": "staple",
+   "traits": [],
+   "also": [],
+   "method": null,
+   "serving_g": 54.3,
+   "per_serving": {
+    "energy": 217.54,
+    "protein": 3.58,
+    "fat": 4.31,
+    "saturated_fat": 2.57,
+    "carbohydrates": 40.0,
+    "fiber": 0.65,
+    "sugars": 0.06,
+    "sodium": 118.98
+   },
+   "ingredients": [
+    {
+     "name": "rice",
+     "grams": 50.0,
+     "record": "Rice, white, long-grain, regular, raw, unenriched"
+    },
+    {
+     "name": "ghee",
+     "grams": 4.0,
+     "record": "Butter oil, anhydrous"
+    },
+    {
+     "name": "salt",
+     "grams": 0.3,
+     "record": "Salt, table"
+    }
+   ],
+   "notes": [],
+   "allergens": [
+    "milk"
+   ],
+   "diet": "vegetarian"
+  },
+  {
+   "id": "toor-dal",
+   "kind": "dal",
+   "name": "Toor dal tadka",
+   "regions": [
+    "all"
+   ],
+   "unit": "katori",
+   "units": 1.0,
+   "prep_minutes": 30,
+   "article": "Dal",
+   "tags": [],
+   "group": "protein",
+   "traits": [],
+   "also": [],
+   "method": null,
+   "serving_g": 79.8,
+   "per_serving": {
+    "energy": 149.34,
+    "protein": 6.95,
+    "fat": 4.5,
+    "saturated_fat": 2.59,
+    "carbohydrates": 21.41,
+    "fiber": 5.12,
+    "sodium": 317.68
+   },
+   "ingredients": [
+    {
+     "name": "toor dal",
+     "grams": 30.0,
+     "record": "Pigeon peas (red gram), mature seeds, raw"
+    },
+    {
+     "name": "tomato",
+     "grams": 30.0,
+     "record": "Tomatoes, red, ripe, raw, year round average"
+    },
+    {
+     "name": "onion",
+     "grams": 15.0,
+     "record": "Onions, raw"
+    },
+    {
+     "name": "ghee",
+     "grams": 4.0,
+     "record": "Butter oil, anhydrous"
+    },
+    {
+     "name": "salt",
+     "grams": 0.8,
+     "record": "Salt, table"
+    }
+   ],
+   "notes": [],
+   "allergens": [
+    "milk"
+   ],
+   "diet": "vegetarian"
+  },
+  {
+   "id": "moong-dal-tadka",
+   "kind": "dal",
+   "name": "Moong dal",
+   "regions": [
+    "all"
+   ],
+   "unit": "katori",
+   "units": 1.0,
+   "prep_minutes": 25,
+   "article": "Dal",
+   "tags": [],
+   "group": "protein",
+   "traits": [],
+   "also": [],
+   "method": null,
+   "serving_g": 64.8,
+   "per_serving": {
+    "energy": 144.86,
+    "protein": 7.43,
+    "fat": 4.41,
+    "saturated_fat": 0.52,
+    "carbohydrates": 19.95,
+    "fiber": 5.25,
+    "sugars": 2.77,
+    "sodium": 316.4
+   },
+   "ingredients": [
+    {
+     "name": "moong dal",
+     "grams": 30.0,
+     "record": "Mung beans, mature seeds, raw"
+    },
+    {
+     "name": "tomato",
+     "grams": 30.0,
+     "record": "Tomatoes, red, ripe, raw, year round average"
+    },
+    {
+     "name": "oil",
+     "grams": 4.0,
+     "record": "Oil, sunflower, linoleic, (approx. 65%)"
+    },
+    {
+     "name": "salt",
+     "grams": 0.8,
+     "record": "Salt, table"
+    }
+   ],
+   "notes": [
+    "moong dal uses USDA whole mung beans"
+   ],
+   "allergens": [],
+   "diet": "vegan"
+  },
+  {
+   "id": "masoor-dal",
+   "kind": "dal",
+   "name": "Masoor dal",
+   "regions": [
+    "n",
+    "e"
+   ],
+   "unit": "katori",
+   "units": 1.0,
+   "prep_minutes": 25,
+   "article": "Masoor dal",
+   "tags": [],
+   "group": "protein",
+   "traits": [],
+   "also": [],
+   "method": null,
+   "serving_g": 84.8,
+   "per_serving": {
+    "energy": 154.36,
+    "protein": 7.86,
+    "fat": 4.4,
+    "saturated_fat": 0.48,
+    "carbohydrates": 22.05,
+    "fiber": 3.91,
+    "sugars": 2.25,
+    "sodium": 314.5
+   },
+   "ingredients": [
+    {
+     "name": "masoor",
+     "grams": 30.0,
+     "record": "Lentils, raw"
+    },
+    {
+     "name": "tomato",
+     "grams": 30.0,
+     "record": "Tomatoes, red, ripe, raw, year round average"
+    },
+    {
+     "name": "onion",
+     "grams": 20.0,
+     "record": "Onions, raw"
+    },
+    {
+     "name": "oil",
+     "grams": 4.0,
+     "record": "Oil, sunflower, linoleic, (approx. 65%)"
+    },
+    {
+     "name": "salt",
+     "grams": 0.8,
+     "record": "Salt, table"
+    }
+   ],
+   "notes": [],
+   "allergens": [],
+   "diet": "vegan"
+  },
+  {
+   "id": "chana-dal-lauki",
+   "kind": "dal",
+   "name": "Chana dal with lauki",
+   "regions": [
+    "n",
+    "w"
+   ],
+   "unit": "katori",
+   "units": 1.0,
+   "prep_minutes": 40,
+   "article": "Chana dal",
+   "tags": [],
+   "group": "protein",
+   "traits": [],
+   "also": [],
+   "method": null,
+   "serving_g": 124.8,
+   "per_serving": {
+    "energy": 162.56,
+    "protein": 6.79,
+    "fat": 5.88,
+    "saturated_fat": 0.6,
+    "carbohydrates": 22.1,
+    "fiber": 4.32,
+    "sodium": 320.3
+   },
+   "ingredients": [
+    {
+     "name": "chana dal",
+     "grams": 30.0,
+     "record": "Chickpeas (garbanzo beans, bengal gram), mature seeds, raw"
+    },
+    {
+     "name": "bottle gourd",
+     "grams": 60.0,
+     "record": "Gourd, white-flowered (calabash), raw"
+    },
+    {
+     "name": "tomato",
+     "grams": 30.0,
+     "record": "Tomatoes, red, ripe, raw, year round average"
+    },
+    {
+     "name": "oil",
+     "grams": 4.0,
+     "record": "Oil, sunflower, linoleic, (approx. 65%)"
+    },
+    {
+     "name": "salt",
+     "grams": 0.8,
+     "record": "Salt, table"
+    }
+   ],
+   "notes": [
+    "chana dal uses USDA chickpeas"
+   ],
+   "allergens": [],
+   "diet": "vegan"
+  },
+  {
+   "id": "dal-palak-curry",
+   "kind": "dal",
+   "name": "Dal palak",
+   "regions": [
+    "n",
+    "w"
+   ],
+   "unit": "katori",
+   "units": 1.0,
+   "prep_minutes": 30,
+   "article": "Dal",
+   "tags": [],
+   "group": "protein",
+   "traits": [],
+   "also": [],
+   "method": null,
+   "serving_g": 117.8,
+   "per_serving": {
+    "energy": 149.7,
+    "protein": 8.01,
+    "fat": 4.7,
+    "saturated_fat": 0.55,
+    "carbohydrates": 20.73,
+    "fiber": 5.82,
+    "sodium": 363.81
+   },
+   "ingredients": [
+    {
+     "name": "toor dal",
+     "grams": 28.0,
+     "record": "Pigeon peas (red gram), mature seeds, raw"
+    },
+    {
+     "name": "spinach",
+     "grams": 60.0,
+     "record": "Spinach, raw"
+    },
+    {
+     "name": "tomato",
+     "grams": 25.0,
+     "record": "Tomatoes, red, ripe, raw, year round average"
+    },
+    {
+     "name": "oil",
+     "grams": 4.0,
+     "record": "Oil, sunflower, linoleic, (approx. 65%)"
+    },
+    {
+     "name": "salt",
+     "grams": 0.8,
+     "record": "Salt, table"
+    }
+   ],
+   "notes": [],
+   "allergens": [],
+   "diet": "vegan"
+  },
+  {
+   "id": "dal-makhani-light",
+   "kind": "dal",
+   "name": "Dal makhani, light",
+   "regions": [
+    "n"
+   ],
+   "unit": "katori",
+   "units": 1.0,
+   "prep_minutes": 60,
+   "article": "Dal makhani",
+   "tags": [],
+   "group": "protein",
+   "traits": [],
+   "also": [],
+   "method": null,
+   "serving_g": 150.8,
+   "per_serving": {
+    "energy": 184.05,
+    "protein": 9.72,
+    "fat": 5.9,
+    "saturated_fat": 3.35,
+    "carbohydrates": 24.62,
+    "fiber": 7.0,
+    "sodium": 336.9
+   },
+   "ingredients": [
+    {
+     "name": "urad whole",
+     "grams": 25.0,
+     "record": "Mungo beans, mature seeds, raw"
+    },
+    {
+     "name": "rajma, boiled",
+     "grams": 20.0,
+     "record": "Beans, kidney, red, mature seeds, cooked, boiled, without salt"
+    },
+    {
+     "name": "tomato",
+     "grams": 50.0,
+     "record": "Tomatoes, red, ripe, raw, year round average"
+    },
+    {
+     "name": "onion",
+     "grams": 20.0,
+     "record": "Onions, raw"
+    },
+    {
+     "name": "milk",
+     "grams": 30.0,
+     "record": "Milk, lowfat, fluid, 1% milkfat, with added vitamin A and vitamin D"
+    },
+    {
+     "name": "ghee",
+     "grams": 5.0,
+     "record": "Butter oil, anhydrous"
+    },
+    {
+     "name": "salt",
+     "grams": 0.8,
+     "record": "Salt, table"
+    }
+   ],
+   "notes": [],
+   "allergens": [
+    "milk"
+   ],
+   "diet": "vegetarian"
+  },
+  {
+   "id": "rajma-curry",
+   "kind": "dal",
+   "name": "Rajma",
+   "regions": [
+    "n"
+   ],
+   "unit": "katori",
+   "units": 1.0,
+   "prep_minutes": 45,
+   "article": "Rajma",
+   "tags": [],
+   "group": "protein",
+   "traits": [],
+   "also": [],
+   "method": null,
+   "serving_g": 205.9,
+   "per_serving": {
+    "energy": 206.7,
+    "protein": 10.4,
+    "fat": 5.7,
+    "saturated_fat": 0.62,
+    "carbohydrates": 30.22,
+    "fiber": 9.37,
+    "sugars": 3.2,
+    "sodium": 355.6
+   },
+   "ingredients": [
+    {
+     "name": "rajma, boiled",
+     "grams": 110.0,
+     "record": "Beans, kidney, red, mature seeds, cooked, boiled, without salt"
+    },
+    {
+     "name": "onion",
+     "grams": 30.0,
+     "record": "Onions, raw"
+    },
+    {
+     "name": "tomato",
+     "grams": 60.0,
+     "record": "Tomatoes, red, ripe, raw, year round average"
+    },
+    {
+     "name": "oil",
+     "grams": 5.0,
+     "record": "Oil, sunflower, linoleic, (approx. 65%)"
+    },
+    {
+     "name": "salt",
+     "grams": 0.9,
+     "record": "Salt, table"
+    }
+   ],
+   "notes": [],
+   "allergens": [],
+   "diet": "vegan"
+  },
+  {
+   "id": "chole",
+   "kind": "dal",
+   "name": "Chole",
+   "regions": [
+    "n"
+   ],
+   "unit": "katori",
+   "units": 1.0,
+   "prep_minutes": 45,
+   "article": "Chana masala",
+   "tags": [],
+   "group": "protein",
+   "traits": [],
+   "also": [],
+   "method": null,
+   "serving_g": 205.9,
+   "per_serving": {
+    "energy": 247.4,
+    "protein": 10.6,
+    "fat": 8.0,
+    "saturated_fat": 0.84,
+    "carbohydrates": 35.28,
+    "fiber": 9.59,
+    "sugars": 8.13,
+    "sodium": 361.1
+   },
+   "ingredients": [
+    {
+     "name": "chickpeas, boiled",
+     "grams": 110.0,
+     "record": "Chickpeas (garbanzo beans, bengal gram), mature seeds, cooked, boiled, without salt"
+    },
+    {
+     "name": "onion",
+     "grams": 30.0,
+     "record": "Onions, raw"
+    },
+    {
+     "name": "tomato",
+     "grams": 60.0,
+     "record": "Tomatoes, red, ripe, raw, year round average"
+    },
+    {
+     "name": "oil",
+     "grams": 5.0,
+     "record": "Oil, sunflower, linoleic, (approx. 65%)"
+    },
+    {
+     "name": "salt",
+     "grams": 0.9,
+     "record": "Salt, table"
+    }
+   ],
+   "notes": [],
+   "allergens": [],
+   "diet": "vegan"
+  },
+  {
+   "id": "kadhi",
+   "kind": "dal",
+   "name": "Kadhi",
+   "regions": [
+    "n",
+    "w"
+   ],
+   "unit": "katori",
+   "units": 1.0,
+   "prep_minutes": 30,
+   "article": "Kadhi",
+   "tags": [
+    "dairy"
+   ],
+   "group": "protein",
+   "traits": [],
+   "also": [],
+   "method": null,
+   "serving_g": 111.8,
+   "per_serving": {
+    "energy": 138.2,
+    "protein": 7.05,
+    "fat": 6.06,
+    "saturated_fat": 1.3,
+    "carbohydrates": 13.97,
+    "fiber": 1.55,
+    "sugars": 7.56,
+    "sodium": 374.68
+   },
+   "ingredients": [
+    {
+     "name": "curd",
+     "grams": 80.0,
+     "record": "Yogurt, plain, low fat"
+    },
+    {
+     "name": "besan",
+     "grams": 12.0,
+     "record": "Chickpea flour (besan)"
+    },
+    {
+     "name": "onion",
+     "grams": 15.0,
+     "record": "Onions, raw"
+    },
+    {
+     "name": "oil",
+     "grams": 4.0,
+     "record": "Oil, sunflower, linoleic, (approx. 65%)"
+    },
+    {
+     "name": "salt",
+     "grams": 0.8,
+     "record": "Salt, table"
+    }
+   ],
+   "notes": [],
+   "allergens": [
+    "milk"
+   ],
+   "diet": "vegetarian"
+  },
+  {
+   "id": "sambar-meal",
+   "kind": "dal",
+   "name": "Vegetable sambar",
+   "regions": [
+    "s"
+   ],
+   "unit": "katori",
+   "units": 1.5,
+   "prep_minutes": 35,
+   "article": "Sambar (dish)",
+   "tags": [],
+   "group": "protein",
+   "traits": [],
+   "also": [],
+   "method": null,
+   "serving_g": 189.0,
+   "per_serving": {
+    "energy": 193.87,
+    "protein": 8.41,
+    "fat": 4.75,
+    "saturated_fat": 0.57,
+    "carbohydrates": 31.95,
+    "fiber": 8.17,
+    "sodium": 427.67
+   },
+   "ingredients": [
+    {
+     "name": "toor dal",
+     "grams": 30.0,
+     "record": "Pigeon peas (red gram), mature seeds, raw"
+    },
+    {
+     "name": "drumstick",
+     "grams": 30.0,
+     "record": "Drumstick pods, raw"
+    },
+    {
+     "name": "carrot",
+     "grams": 25.0,
+     "record": "Carrots, raw"
+    },
+    {
+     "name": "eggplant",
+     "grams": 30.0,
+     "record": "Eggplant, raw"
+    },
+    {
+     "name": "onion",
+     "grams": 25.0,
+     "record": "Onions, raw"
+    },
+    {
+     "name": "tomato",
+     "grams": 40.0,
+     "record": "Tomatoes, red, ripe, raw, year round average"
+    },
+    {
+     "name": "tamarind",
+     "grams": 4.0,
+     "record": "Tamarinds, raw"
+    },
+    {
+     "name": "oil",
+     "grams": 4.0,
+     "record": "Oil, sunflower, linoleic, (approx. 65%)"
+    },
+    {
+     "name": "salt",
+     "grams": 1.0,
+     "record": "Salt, table"
+    }
+   ],
+   "notes": [],
+   "allergens": [],
+   "diet": "vegan"
+  },
+  {
+   "id": "rasam-dal",
+   "kind": "dal",
+   "name": "Rasam with toor dal",
+   "regions": [
+    "s"
+   ],
+   "unit": "katori",
+   "units": 1.5,
+   "prep_minutes": 20,
+   "article": "Rasam (dish)",
+   "tags": [],
+   "group": "protein",
+   "traits": [],
+   "also": [],
+   "method": null,
+   "serving_g": 86.9,
+   "per_serving": {
+    "energy": 106.64,
+    "protein": 4.98,
+    "fat": 2.44,
+    "saturated_fat": 0.3,
+    "carbohydrates": 17.39,
+    "fiber": 3.92,
+    "sodium": 356.72
+   },
+   "ingredients": [
+    {
+     "name": "toor dal",
+     "grams": 20.0,
+     "record": "Pigeon peas (red gram), mature seeds, raw"
+    },
+    {
+     "name": "tomato",
+     "grams": 60.0,
+     "record": "Tomatoes, red, ripe, raw, year round average"
+    },
+    {
+     "name": "tamarind",
+     "grams": 4.0,
+     "record": "Tamarinds, raw"
+    },
+    {
+     "name": "oil",
+     "grams": 2.0,
+     "record": "Oil, sunflower, linoleic, (approx. 65%)"
+    },
+    {
+     "name": "salt",
+     "grams": 0.9,
+     "record": "Salt, table"
+    }
+   ],
+   "notes": [],
+   "allergens": [],
+   "diet": "vegan"
+  },
+  {
+   "id": "kootu",
+   "kind": "dal",
+   "name": "Moong dal vegetable kootu",
+   "regions": [
+    "s"
+   ],
+   "unit": "katori",
+   "units": 1.0,
+   "prep_minutes": 30,
+   "article": "Kootu",
+   "tags": [],
+   "group": "protein",
+   "traits": [],
+   "also": [],
+   "method": null,
+   "serving_g": 108.7,
+   "per_serving": {
+    "energy": 158.47,
+    "protein": 6.74,
+    "fat": 6.65,
+    "saturated_fat": 3.37,
+    "carbohydrates": 19.54,
+    "fiber": 5.33,
+    "sodium": 278.75
+   },
+   "ingredients": [
+    {
+     "name": "moong dal",
+     "grams": 25.0,
+     "record": "Mung beans, mature seeds, raw"
+    },
+    {
+     "name": "bottle gourd",
+     "grams": 70.0,
+     "record": "Gourd, white-flowered (calabash), raw"
+    },
+    {
+     "name": "coconut",
+     "grams": 10.0,
+     "record": "Nuts, coconut meat, raw"
+    },
+    {
+     "name": "oil",
+     "grams": 3.0,
+     "record": "Oil, sunflower, linoleic, (approx. 65%)"
+    },
+    {
+     "name": "salt",
+     "grams": 0.7,
+     "record": "Salt, table"
+    }
+   ],
+   "notes": [
+    "moong dal uses USDA whole mung beans"
+   ],
+   "allergens": [],
+   "diet": "vegan"
+  },
+  {
+   "id": "kala-chana-curry",
+   "kind": "dal",
+   "name": "Kala chana curry",
+   "regions": [
+    "n",
+    "w"
+   ],
+   "unit": "katori",
+   "units": 1.0,
+   "prep_minutes": 40,
+   "article": "Kala chana",
+   "tags": [],
+   "group": "protein",
+   "traits": [],
+   "also": [],
+   "method": null,
+   "serving_g": 180.9,
+   "per_serving": {
+    "energy": 241.8,
+    "protein": 10.37,
+    "fat": 7.95,
+    "saturated_fat": 0.9,
+    "carbohydrates": 34.03,
+    "fiber": 9.26,
+    "sodium": 359.9
+   },
+   "ingredients": [
+    {
+     "name": "chickpeas, boiled",
+     "grams": 110.0,
+     "record": "Chickpeas (garbanzo beans, bengal gram), mature seeds, cooked, boiled, without salt"
+    },
+    {
+     "name": "onion",
+     "grams": 25.0,
+     "record": "Onions, raw"
+    },
+    {
+     "name": "tomato",
+     "grams": 40.0,
+     "record": "Tomatoes, red, ripe, raw, year round average"
+    },
+    {
+     "name": "mustard oil",
+     "grams": 5.0,
+     "record": "Oil, mustard"
+    },
+    {
+     "name": "salt",
+     "grams": 0.9,
+     "record": "Salt, table"
+    }
+   ],
+   "notes": [],
+   "allergens": [
+    "mustard"
+   ],
+   "diet": "vegan"
+  },
+  {
+   "id": "lobia-curry",
+   "kind": "dal",
+   "name": "Lobia curry",
+   "regions": [
+    "n",
+    "s"
+   ],
+   "unit": "katori",
+   "units": 1.0,
+   "prep_minutes": 40,
+   "article": "Black-eyed pea",
+   "tags": [],
+   "group": "protein",
+   "traits": [],
+   "also": [],
+   "method": null,
+   "serving_g": 190.9,
+   "per_serving": {
+    "energy": 190.8,
+    "protein": 9.22,
+    "fat": 5.71,
+    "saturated_fat": 0.69,
+    "carbohydrates": 27.16,
+    "fiber": 8.18,
+    "sugars": 6.0,
+    "sodium": 357.1
+   },
+   "ingredients": [
+    {
+     "name": "lobia, boiled",
+     "grams": 110.0,
+     "record": "Cowpeas, common (blackeyes, crowder, southern), mature seeds, cooked, boiled, without salt"
+    },
+    {
+     "name": "onion",
+     "grams": 25.0,
+     "record": "Onions, raw"
+    },
+    {
+     "name": "tomato",
+     "grams": 50.0,
+     "record": "Tomatoes, red, ripe, raw, year round average"
+    },
+    {
+     "name": "oil",
+     "grams": 5.0,
+     "record": "Oil, sunflower, linoleic, (approx. 65%)"
+    },
+    {
+     "name": "salt",
+     "grams": 0.9,
+     "record": "Salt, table"
+    }
+   ],
+   "notes": [],
+   "allergens": [],
+   "diet": "vegan"
+  },
+  {
+   "id": "matki-usal",
+   "kind": "dal",
+   "name": "Matki usal",
+   "regions": [
+    "w"
+   ],
+   "unit": "katori",
+   "units": 1.0,
+   "prep_minutes": 30,
+   "article": "Usal",
+   "tags": [],
+   "group": "protein",
+   "traits": [],
+   "also": [],
+   "method": null,
+   "serving_g": 155.8,
+   "per_serving": {
+    "energy": 104.3,
+    "protein": 3.44,
+    "fat": 6.92,
+    "saturated_fat": 2.06,
+    "carbohydrates": 9.61,
+    "fiber": 2.85,
+    "sugars": 5.88,
+    "sodium": 319.3
+   },
+   "ingredients": [
+    {
+     "name": "sprouted moong",
+     "grams": 90.0,
+     "record": "Mung beans, mature seeds, sprouted, raw"
+    },
+    {
+     "name": "onion",
+     "grams": 25.0,
+     "record": "Onions, raw"
+    },
+    {
+     "name": "tomato",
+     "grams": 30.0,
+     "record": "Tomatoes, red, ripe, raw, year round average"
+    },
+    {
+     "name": "coconut",
+     "grams": 5.0,
+     "record": "Nuts, coconut meat, raw"
+    },
+    {
+     "name": "oil",
+     "grams": 5.0,
+     "record": "Oil, sunflower, linoleic, (approx. 65%)"
+    },
+    {
+     "name": "salt",
+     "grams": 0.8,
+     "record": "Salt, table"
+    }
+   ],
+   "notes": [],
+   "allergens": [],
+   "diet": "vegan"
+  },
+  {
+   "id": "amti",
+   "kind": "dal",
+   "name": "Maharashtrian amti",
+   "regions": [
+    "w"
+   ],
+   "unit": "katori",
+   "units": 1.0,
+   "prep_minutes": 30,
+   "article": "Amti",
+   "tags": [],
+   "group": "protein",
+   "traits": [],
+   "also": [],
+   "method": null,
+   "serving_g": 46.8,
+   "per_serving": {
+    "energy": 178.33,
+    "protein": 6.77,
+    "fat": 6.14,
+    "saturated_fat": 2.0,
+    "carbohydrates": 25.4,
+    "fiber": 5.1,
+    "sodium": 318.46
+   },
+   "ingredients": [
+    {
+     "name": "toor dal",
+     "grams": 30.0,
+     "record": "Pigeon peas (red gram), mature seeds, raw"
+    },
+    {
+     "name": "jaggery",
+     "grams": 4.0,
+     "record": "Sugars, brown"
+    },
+    {
+     "name": "tamarind",
+     "grams": 3.0,
+     "record": "Tamarinds, raw"
+    },
+    {
+     "name": "coconut",
+     "grams": 5.0,
+     "record": "Nuts, coconut meat, raw"
+    },
+    {
+     "name": "oil",
+     "grams": 4.0,
+     "record": "Oil, sunflower, linoleic, (approx. 65%)"
+    },
+    {
+     "name": "salt",
+     "grams": 0.8,
+     "record": "Salt, table"
+    }
+   ],
+   "notes": [
+    "jaggery uses USDA brown sugar"
+   ],
+   "allergens": [],
+   "diet": "vegan"
+  },
+  {
+   "id": "cholar-dal",
+   "kind": "dal",
+   "name": "Cholar dal",
+   "regions": [
+    "e"
+   ],
+   "unit": "katori",
+   "units": 1.0,
+   "prep_minutes": 45,
+   "article": "Cholar dal",
+   "tags": [],
+   "group": "protein",
+   "traits": [],
+   "also": [],
+   "method": null,
+   "serving_g": 45.8,
+   "per_serving": {
+    "energy": 188.16,
+    "protein": 6.43,
+    "fat": 8.47,
+    "saturated_fat": 5.03,
+    "carbohydrates": 23.06,
+    "fiber": 4.38,
+    "sugars": 6.62,
+    "sodium": 320.12
+   },
+   "ingredients": [
+    {
+     "name": "chana dal",
+     "grams": 30.0,
+     "record": "Chickpeas (garbanzo beans, bengal gram), mature seeds, raw"
+    },
+    {
+     "name": "coconut",
+     "grams": 8.0,
+     "record": "Nuts, coconut meat, raw"
+    },
+    {
+     "name": "jaggery",
+     "grams": 3.0,
+     "record": "Sugars, brown"
+    },
+    {
+     "name": "ghee",
+     "grams": 4.0,
+     "record": "Butter oil, anhydrous"
+    },
+    {
+     "name": "salt",
+     "grams": 0.8,
+     "record": "Salt, table"
+    }
+   ],
+   "notes": [
+    "chana dal uses USDA chickpeas",
+    "jaggery uses USDA brown sugar"
+   ],
+   "allergens": [
+    "milk"
+   ],
+   "diet": "vegetarian"
+  },
+  {
+   "id": "ghugni",
+   "kind": "dal",
+   "name": "Ghugni (dried pea curry)",
+   "regions": [
+    "e"
+   ],
+   "unit": "katori",
+   "units": 1.0,
+   "prep_minutes": 40,
+   "article": "Ghugni",
+   "tags": [],
+   "group": "protein",
+   "traits": [],
+   "also": [],
+   "method": null,
+   "serving_g": 120.9,
+   "per_serving": {
+    "energy": 194.6,
+    "protein": 7.98,
+    "fat": 6.28,
+    "saturated_fat": 0.73,
+    "carbohydrates": 27.98,
+    "fiber": 7.99,
+    "sodium": 354.7
+   },
+   "ingredients": [
+    {
+     "name": "split peas",
+     "grams": 30.0,
+     "record": "Peas, green, split, mature seeds, raw"
+    },
+    {
+     "name": "potato, boiled",
+     "grams": 30.0,
+     "record": "Potatoes, boiled, cooked without skin, flesh, without salt"
+    },
+    {
+     "name": "onion",
+     "grams": 25.0,
+     "record": "Onions, raw"
+    },
+    {
+     "name": "tomato",
+     "grams": 30.0,
+     "record": "Tomatoes, red, ripe, raw, year round average"
+    },
+    {
+     "name": "mustard oil",
+     "grams": 5.0,
+     "record": "Oil, mustard"
+    },
+    {
+     "name": "salt",
+     "grams": 0.9,
+     "record": "Salt, table"
+    }
+   ],
+   "notes": [],
+   "allergens": [
+    "mustard"
+   ],
+   "diet": "vegan"
+  },
+  {
+   "id": "palak-paneer",
+   "kind": "dal",
+   "name": "Palak paneer",
+   "regions": [
+    "n"
+   ],
+   "unit": "katori",
+   "units": 1.0,
+   "prep_minutes": 30,
+   "article": "Palak paneer",
+   "tags": [
+    "dairy"
+   ],
+   "group": "protein",
+   "traits": [],
+   "also": [],
+   "method": null,
+   "serving_g": 210.8,
+   "per_serving": {
+    "energy": 157.6,
+    "protein": 7.17,
+    "fat": 10.57,
+    "saturated_fat": 3.81,
+    "carbohydrates": 10.77,
+    "fiber": 2.99,
+    "sugars": 2.4,
+    "sodium": 446.9
+   },
+   "ingredients": [
+    {
+     "name": "paneer",
+     "grams": 50.0,
+     "record": "Cheese, ricotta, whole milk"
+    },
+    {
+     "name": "spinach",
+     "grams": 100.0,
+     "record": "Spinach, raw"
+    },
+    {
+     "name": "onion",
+     "grams": 25.0,
+     "record": "Onions, raw"
+    },
+    {
+     "name": "tomato",
+     "grams": 30.0,
+     "record": "Tomatoes, red, ripe, raw, year round average"
+    },
+    {
+     "name": "oil",
+     "grams": 5.0,
+     "record": "Oil, sunflower, linoleic, (approx. 65%)"
+    },
+    {
+     "name": "salt",
+     "grams": 0.8,
+     "record": "Salt, table"
+    }
+   ],
+   "notes": [
+    "paneer uses USDA whole-milk ricotta, which is moister than paneer"
+   ],
+   "allergens": [
+    "milk"
+   ],
+   "diet": "vegetarian"
+  },
+  {
+   "id": "matar-paneer",
+   "kind": "dal",
+   "name": "Matar paneer",
+   "regions": [
+    "n"
+   ],
+   "unit": "katori",
+   "units": 1.0,
+   "prep_minutes": 30,
+   "article": "Mattar paneer",
+   "tags": [
+    "dairy"
+   ],
+   "group": "protein",
+   "traits": [],
+   "also": [],
+   "method": null,
+   "serving_g": 201.8,
+   "per_serving": {
+    "energy": 191.94,
+    "protein": 7.5,
+    "fat": 10.98,
+    "saturated_fat": 3.58,
+    "carbohydrates": 17.05,
+    "fiber": 4.65,
+    "sugars": 6.37,
+    "sodium": 367.1
+   },
+   "ingredients": [
+    {
+     "name": "paneer",
+     "grams": 45.0,
+     "record": "Cheese, ricotta, whole milk"
+    },
+    {
+     "name": "peas",
+     "grams": 60.0,
+     "record": "Peas, green, raw"
+    },
+    {
+     "name": "onion",
+     "grams": 30.0,
+     "record": "Onions, raw"
+    },
+    {
+     "name": "tomato",
+     "grams": 60.0,
+     "record": "Tomatoes, red, ripe, raw, year round average"
+    },
+    {
+     "name": "oil",
+     "grams": 6.0,
+     "record": "Oil, sunflower, linoleic, (approx. 65%)"
+    },
+    {
+     "name": "salt",
+     "grams": 0.8,
+     "record": "Salt, table"
+    }
+   ],
+   "notes": [
+    "paneer uses USDA whole-milk ricotta, which is moister than paneer"
+   ],
+   "allergens": [
+    "milk"
+   ],
+   "diet": "vegetarian"
+  },
+  {
+   "id": "paneer-bhurji",
+   "kind": "dal",
+   "name": "Paneer bhurji",
+   "regions": [
+    "n",
+    "w"
+   ],
+   "unit": "katori",
+   "units": 1.0,
+   "prep_minutes": 15,
+   "article": "Paneer",
+   "tags": [
+    "dairy"
+   ],
+   "group": "protein",
+   "traits": [],
+   "also": [],
+   "method": null,
+   "serving_g": 169.7,
+   "per_serving": {
+    "energy": 164.56,
+    "protein": 6.17,
+    "fat": 11.29,
+    "saturated_fat": 4.94,
+    "carbohydrates": 10.61,
+    "fiber": 1.42,
+    "sugars": 3.11,
+    "sodium": 352.55
+   },
+   "ingredients": [
+    {
+     "name": "paneer",
+     "grams": 70.0,
+     "record": "Cheese, ricotta, whole milk"
+    },
+    {
+     "name": "onion",
+     "grams": 30.0,
+     "record": "Onions, raw"
+    },
+    {
+     "name": "tomato",
+     "grams": 40.0,
+     "record": "Tomatoes, red, ripe, raw, year round average"
+    },
+    {
+     "name": "capsicum",
+     "grams": 25.0,
+     "record": "Peppers, sweet, green, raw"
+    },
+    {
+     "name": "oil",
+     "grams": 4.0,
+     "record": "Oil, sunflower, linoleic, (approx. 65%)"
+    },
+    {
+     "name": "salt",
+     "grams": 0.7,
+     "record": "Salt, table"
+    }
+   ],
+   "notes": [
+    "paneer uses USDA whole-milk ricotta, which is moister than paneer"
+   ],
+   "allergens": [
+    "milk"
+   ],
+   "diet": "vegetarian"
+  },
+  {
+   "id": "soya-curry",
+   "kind": "dal",
+   "name": "Soya chunk curry",
+   "regions": [
+    "all"
+   ],
+   "unit": "katori",
+   "units": 1.0,
+   "prep_minutes": 30,
+   "article": "Textured vegetable protein",
+   "tags": [],
+   "group": "protein",
+   "traits": [],
+   "also": [],
+   "method": null,
+   "serving_g": 125.9,
+   "per_serving": {
+    "energy": 165.1,
+    "protein": 16.31,
+    "fat": 5.52,
+    "saturated_fat": 0.59,
+    "carbohydrates": 15.31,
+    "fiber": 6.48,
+    "sugars": 7.77,
+    "sodium": 359.4
+   },
+   "ingredients": [
+    {
+     "name": "soya chunks",
+     "grams": 30.0,
+     "record": "Soy flour, defatted"
+    },
+    {
+     "name": "onion",
+     "grams": 30.0,
+     "record": "Onions, raw"
+    },
+    {
+     "name": "tomato",
+     "grams": 60.0,
+     "record": "Tomatoes, red, ripe, raw, year round average"
+    },
+    {
+     "name": "oil",
+     "grams": 5.0,
+     "record": "Oil, sunflower, linoleic, (approx. 65%)"
+    },
+    {
+     "name": "salt",
+     "grams": 0.9,
+     "record": "Salt, table"
+    }
+   ],
+   "notes": [
+    "soya chunks use USDA defatted soy flour"
+   ],
+   "allergens": [
+    "soybeans"
+   ],
+   "diet": "vegan"
+  },
+  {
+   "id": "tofu-capsicum",
+   "kind": "dal",
+   "name": "Tofu capsicum sabzi",
+   "regions": [
+    "all"
+   ],
+   "unit": "katori",
+   "units": 1.0,
+   "prep_minutes": 20,
+   "article": "Tofu",
+   "tags": [],
+   "group": "protein",
+   "traits": [],
+   "also": [],
+   "method": null,
+   "serving_g": 215.8,
+   "per_serving": {
+    "energy": 215.6,
+    "protein": 18.32,
+    "fat": 13.9,
+    "saturated_fat": 1.82,
+    "carbohydrates": 9.07,
+    "fiber": 4.02,
+    "sodium": 328.6
+   },
+   "ingredients": [
+    {
+     "name": "tofu",
+     "grams": 100.0,
+     "record": "Tofu, raw, firm, prepared with calcium sulfate"
+    },
+    {
+     "name": "capsicum",
+     "grams": 50.0,
+     "record": "Peppers, sweet, green, raw"
+    },
+    {
+     "name": "onion",
+     "grams": 30.0,
+     "record": "Onions, raw"
+    },
+    {
+     "name": "tomato",
+     "grams": 30.0,
+     "record": "Tomatoes, red, ripe, raw, year round average"
+    },
+    {
+     "name": "oil",
+     "grams": 5.0,
+     "record": "Oil, sunflower, linoleic, (approx. 65%)"
+    },
+    {
+     "name": "salt",
+     "grams": 0.8,
+     "record": "Salt, table"
+    }
+   ],
+   "notes": [],
+   "allergens": [
+    "soybeans"
+   ],
+   "diet": "vegan"
+  },
+  {
+   "id": "anda-curry",
+   "kind": "nv",
+   "name": "Egg curry",
+   "regions": [
+    "all"
+   ],
+   "unit": "katori",
+   "units": 1.0,
+   "prep_minutes": 30,
+   "article": "Egg curry",
+   "tags": [],
+   "group": "protein",
+   "traits": [],
+   "also": [],
+   "method": null,
+   "serving_g": 201.9,
+   "per_serving": {
+    "energy": 232.84,
+    "protein": 13.51,
+    "fat": 16.75,
+    "saturated_fat": 3.92,
+    "carbohydrates": 6.72,
+    "fiber": 1.31,
+    "sugars": 4.18,
+    "sodium": 477.6
+   },
+   "ingredients": [
+    {
+     "name": "egg",
+     "grams": 100.0,
+     "record": "Egg, whole, cooked, hard-boiled"
+    },
+    {
+     "name": "onion",
+     "grams": 35.0,
+     "record": "Onions, raw"
+    },
+    {
+     "name": "tomato",
+     "grams": 60.0,
+     "record": "Tomatoes, red, ripe, raw, year round average"
+    },
+    {
+     "name": "oil",
+     "grams": 6.0,
+     "record": "Oil, sunflower, linoleic, (approx. 65%)"
+    },
+    {
+     "name": "salt",
+     "grams": 0.9,
+     "record": "Salt, table"
+    }
+   ],
+   "notes": [],
+   "allergens": [
+    "egg"
+   ],
+   "diet": "egg"
+  },
+  {
+   "id": "home-chicken-curry",
+   "kind": "nv",
+   "name": "Home-style chicken curry",
+   "regions": [
+    "n",
+    "w",
+    "e",
+    "s"
+   ],
+   "unit": "katori",
+   "units": 1.0,
+   "prep_minutes": 45,
+   "article": "Chicken curry",
+   "tags": [],
+   "group": "protein",
+   "traits": [],
+   "also": [],
+   "method": null,
+   "serving_g": 238.0,
+   "per_serving": {
+    "energy": 282.78,
+    "protein": 36.12,
+    "fat": 11.4,
+    "saturated_fat": 2.07,
+    "carbohydrates": 7.48,
+    "fiber": 1.4,
+    "sugars": 4.68,
+    "sodium": 488.0
+   },
+   "ingredients": [
+    {
+     "name": "chicken",
+     "grams": 110.0,
+     "record": "Chicken, broilers or fryers, breast, meat only, cooked, roasted"
+    },
+    {
+     "name": "onion",
+     "grams": 40.0,
+     "record": "Onions, raw"
+    },
+    {
+     "name": "tomato",
+     "grams": 60.0,
+     "record": "Tomatoes, red, ripe, raw, year round average"
+    },
+    {
+     "name": "curd",
+     "grams": 20.0,
+     "record": "Yogurt, plain, low fat"
+    },
+    {
+     "name": "oil",
+     "grams": 7.0,
+     "record": "Oil, sunflower, linoleic, (approx. 65%)"
+    },
+    {
+     "name": "salt",
+     "grams": 1.0,
+     "record": "Salt, table"
+    }
+   ],
+   "notes": [],
+   "allergens": [
+    "milk"
+   ],
+   "diet": "nonveg"
+  },
+  {
+   "id": "chicken-chettinad",
+   "kind": "nv",
+   "name": "Chicken Chettinad, light",
+   "regions": [
+    "s"
+   ],
+   "unit": "katori",
+   "units": 1.0,
+   "prep_minutes": 50,
+   "article": "Chicken Chettinad",
+   "tags": [],
+   "group": "protein",
+   "traits": [],
+   "also": [],
+   "method": null,
+   "serving_g": 218.0,
+   "per_serving": {
+    "energy": 303.78,
+    "protein": 35.31,
+    "fat": 14.42,
+    "saturated_fat": 4.83,
+    "carbohydrates": 7.2,
+    "fiber": 2.18,
+    "sugars": 3.63,
+    "sodium": 475.5
+   },
+   "ingredients": [
+    {
+     "name": "chicken",
+     "grams": 110.0,
+     "record": "Chicken, broilers or fryers, breast, meat only, cooked, roasted"
+    },
+    {
+     "name": "onion",
+     "grams": 40.0,
+     "record": "Onions, raw"
+    },
+    {
+     "name": "tomato",
+     "grams": 50.0,
+     "record": "Tomatoes, red, ripe, raw, year round average"
+    },
+    {
+     "name": "coconut",
+     "grams": 10.0,
+     "record": "Nuts, coconut meat, raw"
+    },
+    {
+     "name": "oil",
+     "grams": 7.0,
+     "record": "Oil, sunflower, linoleic, (approx. 65%)"
+    },
+    {
+     "name": "salt",
+     "grams": 1.0,
+     "record": "Salt, table"
+    }
+   ],
+   "notes": [],
+   "allergens": [],
+   "diet": "nonveg"
+  },
+  {
+   "id": "tandoori-chicken",
+   "kind": "nv",
+   "name": "Tandoori chicken",
+   "regions": [
+    "n"
+   ],
+   "unit": "piece",
+   "units": 2.0,
+   "prep_minutes": 45,
+   "article": "Tandoori chicken",
+   "tags": [],
+   "group": "protein",
+   "traits": [],
+   "also": [],
+   "method": null,
+   "serving_g": 156.9,
+   "per_serving": {
+    "energy": 242.03,
+    "protein": 38.54,
+    "fat": 7.69,
+    "saturated_fat": 1.77,
+    "carbohydrates": 2.31,
+    "fiber": 0.02,
+    "sugars": 1.96,
+    "sodium": 455.58
+   },
+   "ingredients": [
+    {
+     "name": "chicken",
+     "grams": 120.0,
+     "record": "Chicken, broilers or fryers, breast, meat only, cooked, roasted"
+    },
+    {
+     "name": "curd",
+     "grams": 25.0,
+     "record": "Yogurt, plain, low fat"
+    },
+    {
+     "name": "lemon juice",
+     "grams": 8.0,
+     "record": "Lemon juice, raw"
+    },
+    {
+     "name": "oil",
+     "grams": 3.0,
+     "record": "Oil, sunflower, linoleic, (approx. 65%)"
+    },
+    {
+     "name": "salt",
+     "grams": 0.9,
+     "record": "Salt, table"
+    }
+   ],
+   "notes": [],
+   "allergens": [
+    "milk"
+   ],
+   "diet": "nonveg"
+  },
+  {
+   "id": "machher-jhol",
+   "kind": "nv",
+   "name": "Machher jhol (fish curry)",
+   "regions": [
+    "e"
+   ],
+   "unit": "katori",
+   "units": 1.0,
+   "prep_minutes": 35,
+   "article": "Machher Jhol",
+   "tags": [],
+   "group": "protein",
+   "traits": [],
+   "also": [],
+   "method": null,
+   "serving_g": 189.0,
+   "per_serving": {
+    "energy": 239.32,
+    "protein": 18.84,
+    "fat": 13.72,
+    "saturated_fat": 2.03,
+    "carbohydrates": 9.56,
+    "fiber": 1.2,
+    "sodium": 441.0
+   },
+   "ingredients": [
+    {
+     "name": "carp",
+     "grams": 100.0,
+     "record": "Fish, carp, raw"
+    },
+    {
+     "name": "potato, boiled",
+     "grams": 40.0,
+     "record": "Potatoes, boiled, cooked without skin, flesh, without salt"
+    },
+    {
+     "name": "tomato",
+     "grams": 40.0,
+     "record": "Tomatoes, red, ripe, raw, year round average"
+    },
+    {
+     "name": "mustard oil",
+     "grams": 8.0,
+     "record": "Oil, mustard"
+    },
+    {
+     "name": "salt",
+     "grams": 1.0,
+     "record": "Salt, table"
+    }
+   ],
+   "notes": [
+    "fish uses USDA carp"
+   ],
+   "allergens": [
+    "fish",
+    "mustard"
+   ],
+   "diet": "nonveg"
+  },
+  {
+   "id": "meen-curry",
+   "kind": "nv",
+   "name": "Kerala fish curry",
+   "regions": [
+    "s",
+    "w"
+   ],
+   "unit": "katori",
+   "units": 1.0,
+   "prep_minutes": 35,
+   "article": "Fish curry",
+   "tags": [],
+   "group": "protein",
+   "traits": [],
+   "also": [],
+   "method": null,
+   "serving_g": 185.0,
+   "per_serving": {
+    "energy": 306.31,
+    "protein": 18.03,
+    "fat": 23.02,
+    "saturated_fat": 9.05,
+    "carbohydrates": 7.47,
+    "sodium": 476.8
+   },
+   "ingredients": [
+    {
+     "name": "mackerel",
+     "grams": 90.0,
+     "record": "Fish, mackerel, Atlantic, raw"
+    },
+    {
+     "name": "onion",
+     "grams": 25.0,
+     "record": "Onions, raw"
+    },
+    {
+     "name": "tomato",
+     "grams": 30.0,
+     "record": "Tomatoes, red, ripe, raw, year round average"
+    },
+    {
+     "name": "tamarind",
+     "grams": 5.0,
+     "record": "Tamarinds, raw"
+    },
+    {
+     "name": "coconut milk",
+     "grams": 30.0,
+     "record": "Nuts, coconut milk, canned (liquid expressed from grated meat and water)"
+    },
+    {
+     "name": "oil",
+     "grams": 4.0,
+     "record": "Oil, sunflower, linoleic, (approx. 65%)"
+    },
+    {
+     "name": "salt",
+     "grams": 1.0,
+     "record": "Salt, table"
+    }
+   ],
+   "notes": [
+    "fish uses USDA mackerel"
+   ],
+   "allergens": [
+    "fish"
+   ],
+   "diet": "nonveg"
+  },
+  {
+   "id": "prawn-masala",
+   "kind": "nv",
+   "name": "Prawn masala",
+   "regions": [
+    "w",
+    "s"
+   ],
+   "unit": "katori",
+   "units": 1.0,
+   "prep_minutes": 30,
+   "article": "Prawn curry",
+   "tags": [],
+   "group": "protein",
+   "traits": [],
+   "also": [],
+   "method": null,
+   "serving_g": 206.9,
+   "per_serving": {
+    "energy": 164.84,
+    "protein": 21.07,
+    "fat": 6.67,
+    "saturated_fat": 0.75,
+    "carbohydrates": 6.07,
+    "sodium": 472.8
+   },
+   "ingredients": [
+    {
+     "name": "shrimp",
+     "grams": 100.0,
+     "record": "Crustaceans, shrimp, raw"
+    },
+    {
+     "name": "onion",
+     "grams": 40.0,
+     "record": "Onions, raw"
+    },
+    {
+     "name": "tomato",
+     "grams": 60.0,
+     "record": "Tomatoes, red, ripe, raw, year round average"
+    },
+    {
+     "name": "oil",
+     "grams": 6.0,
+     "record": "Oil, sunflower, linoleic, (approx. 65%)"
+    },
+    {
+     "name": "salt",
+     "grams": 0.9,
+     "record": "Salt, table"
+    }
+   ],
+   "notes": [],
+   "allergens": [
+    "shellfish"
+   ],
+   "diet": "nonveg"
+  },
+  {
+   "id": "bhindi-sabzi",
+   "kind": "sabzi",
+   "name": "Bhindi sabzi",
+   "regions": [
+    "all"
+   ],
+   "unit": "katori",
+   "units": 1.0,
+   "prep_minutes": 25,
+   "article": "Okra",
+   "tags": [],
+   "group": "vegetable",
+   "traits": [],
+   "also": [],
+   "method": null,
+   "serving_g": 136.7,
+   "per_serving": {
+    "energy": 98.04,
+    "protein": 2.26,
+    "fat": 6.22,
+    "saturated_fat": 0.66,
+    "carbohydrates": 10.25,
+    "fiber": 3.71,
+    "sugars": 2.75,
+    "sodium": 279.8
+   },
+   "ingredients": [
+    {
+     "name": "okra",
+     "grams": 100.0,
+     "record": "Okra, raw"
+    },
+    {
+     "name": "onion",
+     "grams": 30.0,
+     "record": "Onions, raw"
+    },
+    {
+     "name": "oil",
+     "grams": 6.0,
+     "record": "Oil, sunflower, linoleic, (approx. 65%)"
+    },
+    {
+     "name": "salt",
+     "grams": 0.7,
+     "record": "Salt, table"
+    }
+   ],
+   "notes": [],
+   "allergens": [],
+   "diet": "vegan"
+  },
+  {
+   "id": "lauki-sabzi",
+   "kind": "sabzi",
+   "name": "Lauki sabzi",
+   "regions": [
+    "n",
+    "w"
+   ],
+   "unit": "katori",
+   "units": 1.0,
+   "prep_minutes": 25,
+   "article": "Calabash",
+   "tags": [],
+   "group": "vegetable",
+   "traits": [],
+   "also": [],
+   "method": null,
+   "serving_g": 185.7,
+   "per_serving": {
+    "energy": 70.6,
+    "protein": 1.19,
+    "fat": 5.09,
+    "saturated_fat": 0.53,
+    "carbohydrates": 6.25,
+    "fiber": 1.11,
+    "sodium": 276.1
+   },
+   "ingredients": [
+    {
+     "name": "bottle gourd",
+     "grams": 150.0,
+     "record": "Gourd, white-flowered (calabash), raw"
+    },
+    {
+     "name": "tomato",
+     "grams": 30.0,
+     "record": "Tomatoes, red, ripe, raw, year round average"
+    },
+    {
+     "name": "oil",
+     "grams": 5.0,
+     "record": "Oil, sunflower, linoleic, (approx. 65%)"
+    },
+    {
+     "name": "salt",
+     "grams": 0.7,
+     "record": "Salt, table"
+    }
+   ],
+   "notes": [],
+   "allergens": [],
+   "diet": "vegan"
+  },
+  {
+   "id": "baingan-bharta",
+   "kind": "sabzi",
+   "name": "Baingan bharta",
+   "regions": [
+    "n",
+    "w"
+   ],
+   "unit": "katori",
+   "units": 1.0,
+   "prep_minutes": 35,
+   "article": "Baingan bharta",
+   "tags": [],
+   "group": "vegetable",
+   "traits": [],
+   "also": [],
+   "method": null,
+   "serving_g": 226.7,
+   "per_serving": {
+    "energy": 109.74,
+    "protein": 2.15,
+    "fat": 6.38,
+    "saturated_fat": 0.69,
+    "carbohydrates": 13.18,
+    "fiber": 5.49,
+    "sugars": 7.62,
+    "sodium": 277.8
+   },
+   "ingredients": [
+    {
+     "name": "eggplant",
+     "grams": 150.0,
+     "record": "Eggplant, raw"
+    },
+    {
+     "name": "onion",
+     "grams": 30.0,
+     "record": "Onions, raw"
+    },
+    {
+     "name": "tomato",
+     "grams": 40.0,
+     "record": "Tomatoes, red, ripe, raw, year round average"
+    },
+    {
+     "name": "oil",
+     "grams": 6.0,
+     "record": "Oil, sunflower, linoleic, (approx. 65%)"
+    },
+    {
+     "name": "salt",
+     "grams": 0.7,
+     "record": "Salt, table"
+    }
+   ],
+   "notes": [],
+   "allergens": [],
+   "diet": "vegan"
+  },
+  {
+   "id": "aloo-gobi",
+   "kind": "sabzi",
+   "name": "Aloo gobi",
+   "regions": [
+    "n"
+   ],
+   "unit": "katori",
+   "units": 1.0,
+   "prep_minutes": 30,
+   "article": "Aloo gobi",
+   "tags": [],
+   "group": "vegetable",
+   "traits": [],
+   "also": [],
+   "method": null,
+   "serving_g": 176.7,
+   "per_serving": {
+    "energy": 117.84,
+    "protein": 2.87,
+    "fat": 6.38,
+    "saturated_fat": 0.77,
+    "carbohydrates": 14.14,
+    "fiber": 3.08,
+    "sugars": 3.05,
+    "sodium": 305.1
+   },
+   "ingredients": [
+    {
+     "name": "cauliflower",
+     "grams": 100.0,
+     "record": "Cauliflower, raw"
+    },
+    {
+     "name": "potato, boiled",
+     "grams": 40.0,
+     "record": "Potatoes, boiled, cooked without skin, flesh, without salt"
+    },
+    {
+     "name": "tomato",
+     "grams": 30.0,
+     "record": "Tomatoes, red, ripe, raw, year round average"
+    },
+    {
+     "name": "oil",
+     "grams": 6.0,
+     "record": "Oil, sunflower, linoleic, (approx. 65%)"
+    },
+    {
+     "name": "salt",
+     "grams": 0.7,
+     "record": "Salt, table"
+    }
+   ],
+   "notes": [],
+   "allergens": [],
+   "diet": "vegan"
+  },
+  {
+   "id": "gajar-matar",
+   "kind": "sabzi",
+   "name": "Gajar matar",
+   "regions": [
+    "n"
+   ],
+   "unit": "katori",
+   "units": 1.0,
+   "prep_minutes": 25,
+   "article": "Gajar matar",
+   "tags": [],
+   "group": "vegetable",
+   "traits": [],
+   "also": [],
+   "method": null,
+   "serving_g": 145.7,
+   "per_serving": {
+    "energy": 125.6,
+    "protein": 4.0,
+    "fat": 5.43,
+    "saturated_fat": 0.58,
+    "carbohydrates": 16.3,
+    "fiber": 5.66,
+    "sugars": 7.19,
+    "sodium": 329.8
+   },
+   "ingredients": [
+    {
+     "name": "carrot",
+     "grams": 80.0,
+     "record": "Carrots, raw"
+    },
+    {
+     "name": "peas",
+     "grams": 60.0,
+     "record": "Peas, green, raw"
+    },
+    {
+     "name": "oil",
+     "grams": 5.0,
+     "record": "Oil, sunflower, linoleic, (approx. 65%)"
+    },
+    {
+     "name": "salt",
+     "grams": 0.7,
+     "record": "Salt, table"
+    }
+   ],
+   "notes": [],
+   "allergens": [],
+   "diet": "vegan"
+  },
+  {
+   "id": "cabbage-poriyal",
+   "kind": "sabzi",
+   "name": "Cabbage poriyal",
+   "regions": [
+    "s"
+   ],
+   "unit": "katori",
+   "units": 1.0,
+   "prep_minutes": 20,
+   "article": "Poriyal",
+   "tags": [],
+   "group": "vegetable",
+   "traits": [],
+   "also": [],
+   "method": null,
+   "serving_g": 164.7,
+   "per_serving": {
+    "energy": 119.46,
+    "protein": 3.08,
+    "fat": 7.56,
+    "saturated_fat": 3.44,
+    "carbohydrates": 11.94,
+    "fiber": 5.29,
+    "sugars": 5.92,
+    "sodium": 298.0
+   },
+   "ingredients": [
+    {
+     "name": "cabbage",
+     "grams": 130.0,
+     "record": "Cabbage, raw"
+    },
+    {
+     "name": "peas",
+     "grams": 20.0,
+     "record": "Peas, green, raw"
+    },
+    {
+     "name": "coconut",
+     "grams": 10.0,
+     "record": "Nuts, coconut meat, raw"
+    },
+    {
+     "name": "oil",
+     "grams": 4.0,
+     "record": "Oil, sunflower, linoleic, (approx. 65%)"
+    },
+    {
+     "name": "salt",
+     "grams": 0.7,
+     "record": "Salt, table"
+    }
+   ],
+   "notes": [],
+   "allergens": [],
+   "diet": "vegan"
+  },
+  {
+   "id": "beans-poriyal",
+   "kind": "sabzi",
+   "name": "Beans poriyal",
+   "regions": [
+    "s"
+   ],
+   "unit": "katori",
+   "units": 1.0,
+   "prep_minutes": 20,
+   "article": "Green bean",
+   "tags": [],
+   "group": "vegetable",
+   "traits": [],
+   "also": [],
+   "method": null,
+   "serving_g": 134.7,
+   "per_serving": {
+    "energy": 107.96,
+    "protein": 2.53,
+    "fat": 7.61,
+    "saturated_fat": 3.44,
+    "carbohydrates": 9.88,
+    "fiber": 4.14,
+    "sugars": 4.54,
+    "sodium": 280.8
+   },
+   "ingredients": [
+    {
+     "name": "beans",
+     "grams": 120.0,
+     "record": "Beans, snap, green, raw"
+    },
+    {
+     "name": "coconut",
+     "grams": 10.0,
+     "record": "Nuts, coconut meat, raw"
+    },
+    {
+     "name": "oil",
+     "grams": 4.0,
+     "record": "Oil, sunflower, linoleic, (approx. 65%)"
+    },
+    {
+     "name": "salt",
+     "grams": 0.7,
+     "record": "Salt, table"
+    }
+   ],
+   "notes": [],
+   "allergens": [],
+   "diet": "vegan"
+  },
+  {
+   "id": "carrot-beetroot-poriyal",
+   "kind": "sabzi",
+   "name": "Beetroot poriyal",
+   "regions": [
+    "s"
+   ],
+   "unit": "katori",
+   "units": 1.0,
+   "prep_minutes": 25,
+   "article": "Beetroot",
+   "tags": [],
+   "group": "vegetable",
+   "traits": [],
+   "also": [],
+   "method": null,
+   "serving_g": 124.6,
+   "per_serving": {
+    "energy": 118.06,
+    "protein": 2.1,
+    "fat": 7.54,
+    "saturated_fat": 3.41,
+    "carbohydrates": 12.04,
+    "fiber": 3.98,
+    "sugars": 8.06,
+    "sodium": 320.6
+   },
+   "ingredients": [
+    {
+     "name": "beetroot",
+     "grams": 110.0,
+     "record": "Beets, raw"
+    },
+    {
+     "name": "coconut",
+     "grams": 10.0,
+     "record": "Nuts, coconut meat, raw"
+    },
+    {
+     "name": "oil",
+     "grams": 4.0,
+     "record": "Oil, sunflower, linoleic, (approx. 65%)"
+    },
+    {
+     "name": "salt",
+     "grams": 0.6,
+     "record": "Salt, table"
+    }
+   ],
+   "notes": [],
+   "allergens": [],
+   "diet": "vegan"
+  },
+  {
+   "id": "avial",
+   "kind": "sabzi",
+   "name": "Avial",
+   "regions": [
+    "s"
+   ],
+   "unit": "katori",
+   "units": 1.0,
+   "prep_minutes": 30,
+   "article": "Avial",
+   "tags": [],
+   "group": "vegetable",
+   "traits": [],
+   "also": [],
+   "method": null,
+   "serving_g": 178.7,
+   "per_serving": {
+    "energy": 141.62,
+    "protein": 3.93,
+    "fat": 8.73,
+    "saturated_fat": 5.12,
+    "carbohydrates": 14.52,
+    "fiber": 4.16,
+    "sodium": 331.1
+   },
+   "ingredients": [
+    {
+     "name": "drumstick",
+     "grams": 30.0,
+     "record": "Drumstick pods, raw"
+    },
+    {
+     "name": "carrot",
+     "grams": 30.0,
+     "record": "Carrots, raw"
+    },
+    {
+     "name": "beans",
+     "grams": 30.0,
+     "record": "Beans, snap, green, raw"
+    },
+    {
+     "name": "pumpkin",
+     "grams": 40.0,
+     "record": "Pumpkin, raw"
+    },
+    {
+     "name": "coconut",
+     "grams": 15.0,
+     "record": "Nuts, coconut meat, raw"
+    },
+    {
+     "name": "curd",
+     "grams": 30.0,
+     "record": "Yogurt, plain, low fat"
+    },
+    {
+     "name": "oil",
+     "grams": 3.0,
+     "record": "Oil, sunflower, linoleic, (approx. 65%)"
+    },
+    {
+     "name": "salt",
+     "grams": 0.7,
+     "record": "Salt, table"
+    }
+   ],
+   "notes": [],
+   "allergens": [
+    "milk"
+   ],
+   "diet": "vegetarian"
+  },
+  {
+   "id": "kaddu-sabzi",
+   "kind": "sabzi",
+   "name": "Kaddu sabzi",
+   "regions": [
+    "n",
+    "e"
+   ],
+   "unit": "katori",
+   "units": 1.0,
+   "prep_minutes": 25,
+   "article": "Pumpkin",
+   "tags": [],
+   "group": "vegetable",
+   "traits": [],
+   "also": [],
+   "method": null,
+   "serving_g": 158.7,
+   "per_serving": {
+    "energy": 94.6,
+    "protein": 1.5,
+    "fat": 5.15,
+    "saturated_fat": 0.59,
+    "carbohydrates": 12.69,
+    "fiber": 0.75,
+    "sugars": 7.05,
+    "sodium": 273.94
+   },
+   "ingredients": [
+    {
+     "name": "pumpkin",
+     "grams": 150.0,
+     "record": "Pumpkin, raw"
+    },
+    {
+     "name": "oil",
+     "grams": 5.0,
+     "record": "Oil, sunflower, linoleic, (approx. 65%)"
+    },
+    {
+     "name": "jaggery",
+     "grams": 3.0,
+     "record": "Sugars, brown"
+    },
+    {
+     "name": "salt",
+     "grams": 0.7,
+     "record": "Salt, table"
+    }
+   ],
+   "notes": [
+    "jaggery uses USDA brown sugar"
+   ],
+   "allergens": [],
+   "diet": "vegan"
+  },
+  {
+   "id": "palak-sabzi",
+   "kind": "sabzi",
+   "name": "Palak sabzi",
+   "regions": [
+    "all"
+   ],
+   "unit": "katori",
+   "units": 1.0,
+   "prep_minutes": 20,
+   "article": "Saag",
+   "tags": [],
+   "group": "vegetable",
+   "traits": [],
+   "also": [],
+   "method": null,
+   "serving_g": 175.6,
+   "per_serving": {
+    "energy": 86.7,
+    "protein": 4.51,
+    "fat": 5.6,
+    "saturated_fat": 0.62,
+    "carbohydrates": 7.31,
+    "fiber": 3.64,
+    "sugars": 1.48,
+    "sodium": 352.1
+   },
+   "ingredients": [
+    {
+     "name": "spinach",
+     "grams": 150.0,
+     "record": "Spinach, raw"
+    },
+    {
+     "name": "onion",
+     "grams": 20.0,
+     "record": "Onions, raw"
+    },
+    {
+     "name": "oil",
+     "grams": 5.0,
+     "record": "Oil, sunflower, linoleic, (approx. 65%)"
+    },
+    {
+     "name": "salt",
+     "grams": 0.6,
+     "record": "Salt, table"
+    }
+   ],
+   "notes": [],
+   "allergens": [],
+   "diet": "vegan"
+  },
+  {
+   "id": "sarson-saag",
+   "kind": "sabzi",
+   "name": "Sarson ka saag",
+   "regions": [
+    "n"
+   ],
+   "unit": "katori",
+   "units": 1.0,
+   "prep_minutes": 50,
+   "article": "Sarson ka saag",
+   "tags": [],
+   "group": "vegetable",
+   "traits": [],
+   "also": [],
+   "method": null,
+   "serving_g": 200.7,
+   "per_serving": {
+    "energy": 98.1,
+    "protein": 5.15,
+    "fat": 5.7,
+    "saturated_fat": 3.14,
+    "carbohydrates": 9.86,
+    "fiber": 5.46,
+    "sugars": 2.94,
+    "sodium": 330.3
+   },
+   "ingredients": [
+    {
+     "name": "mustard greens",
+     "grams": 130.0,
+     "record": "Mustard greens, raw"
+    },
+    {
+     "name": "spinach",
+     "grams": 40.0,
+     "record": "Spinach, raw"
+    },
+    {
+     "name": "onion",
+     "grams": 25.0,
+     "record": "Onions, raw"
+    },
+    {
+     "name": "ghee",
+     "grams": 5.0,
+     "record": "Butter oil, anhydrous"
+    },
+    {
+     "name": "salt",
+     "grams": 0.7,
+     "record": "Salt, table"
+    }
+   ],
+   "notes": [],
+   "allergens": [
+    "milk"
+   ],
+   "diet": "vegetarian"
+  },
+  {
+   "id": "methi-aloo",
+   "kind": "sabzi",
+   "name": "Aloo palak",
+   "regions": [
+    "n",
+    "w"
+   ],
+   "unit": "katori",
+   "units": 1.0,
+   "prep_minutes": 25,
+   "article": "Aloo palak",
+   "tags": [],
+   "group": "vegetable",
+   "traits": [],
+   "also": [],
+   "method": null,
+   "serving_g": 156.7,
+   "per_serving": {
+    "energy": 125.34,
+    "protein": 3.6,
+    "fat": 6.41,
+    "saturated_fat": 0.69,
+    "carbohydrates": 15.27,
+    "fiber": 3.06,
+    "sugars": 0.91,
+    "sodium": 345.7
+   },
+   "ingredients": [
+    {
+     "name": "potato, boiled",
+     "grams": 60.0,
+     "record": "Potatoes, boiled, cooked without skin, flesh, without salt"
+    },
+    {
+     "name": "spinach",
+     "grams": 90.0,
+     "record": "Spinach, raw"
+    },
+    {
+     "name": "oil",
+     "grams": 6.0,
+     "record": "Oil, sunflower, linoleic, (approx. 65%)"
+    },
+    {
+     "name": "salt",
+     "grams": 0.7,
+     "record": "Salt, table"
+    }
+   ],
+   "notes": [],
+   "allergens": [],
+   "diet": "vegan"
+  },
+  {
+   "id": "turai-sabzi",
+   "kind": "sabzi",
+   "name": "Turai (ridge gourd) sabzi",
+   "regions": [
+    "n",
+    "w",
+    "s"
+   ],
+   "unit": "katori",
+   "units": 1.0,
+   "prep_minutes": 25,
+   "article": "Luffa",
+   "tags": [],
+   "group": "vegetable",
+   "traits": [],
+   "also": [],
+   "method": null,
+   "serving_g": 180.7,
+   "per_serving": {
+    "energy": 84.2,
+    "protein": 2.08,
+    "fat": 5.33,
+    "saturated_fat": 0.55,
+    "carbohydrates": 8.86,
+    "fiber": 2.07,
+    "sugars": 4.09,
+    "sodium": 277.1
+   },
+   "ingredients": [
+    {
+     "name": "ridge gourd",
+     "grams": 150.0,
+     "record": "Gourd, dishcloth (towelgourd), raw"
+    },
+    {
+     "name": "onion",
+     "grams": 25.0,
+     "record": "Onions, raw"
+    },
+    {
+     "name": "oil",
+     "grams": 5.0,
+     "record": "Oil, sunflower, linoleic, (approx. 65%)"
+    },
+    {
+     "name": "salt",
+     "grams": 0.7,
+     "record": "Salt, table"
+    }
+   ],
+   "notes": [],
+   "allergens": [],
+   "diet": "vegan"
+  },
+  {
+   "id": "karela-sabzi",
+   "kind": "sabzi",
+   "name": "Karela sabzi",
+   "regions": [
+    "all"
+   ],
+   "unit": "katori",
+   "units": 1.0,
+   "prep_minutes": 30,
+   "article": "Bitter melon",
+   "tags": [],
+   "group": "vegetable",
+   "traits": [],
+   "also": [],
+   "method": null,
+   "serving_g": 146.7,
+   "per_serving": {
+    "energy": 86.04,
+    "protein": 1.44,
+    "fat": 6.21,
+    "carbohydrates": 7.44,
+    "fiber": 3.48,
+    "sodium": 278.2
+   },
+   "ingredients": [
+    {
+     "name": "bitter gourd",
+     "grams": 100.0,
+     "record": "Balsam-pear (bitter gourd), pods, raw"
+    },
+    {
+     "name": "onion",
+     "grams": 40.0,
+     "record": "Onions, raw"
+    },
+    {
+     "name": "oil",
+     "grams": 6.0,
+     "record": "Oil, sunflower, linoleic, (approx. 65%)"
+    },
+    {
+     "name": "salt",
+     "grams": 0.7,
+     "record": "Salt, table"
+    }
+   ],
+   "notes": [],
+   "allergens": [],
+   "diet": "vegan"
+  },
+  {
+   "id": "mixed-veg-sabzi",
+   "kind": "sabzi",
+   "name": "Mixed vegetable sabzi",
+   "regions": [
+    "all"
+   ],
+   "unit": "katori",
+   "units": 1.0,
+   "prep_minutes": 30,
+   "article": "Mixed vegetable curry",
+   "tags": [],
+   "group": "vegetable",
+   "traits": [],
+   "also": [],
+   "method": null,
+   "serving_g": 186.7,
+   "per_serving": {
+    "energy": 120.94,
+    "protein": 3.77,
+    "fat": 6.48,
+    "saturated_fat": 0.74,
+    "carbohydrates": 13.89,
+    "fiber": 5.0,
+    "sugars": 6.32,
+    "sodium": 319.0
+   },
+   "ingredients": [
+    {
+     "name": "carrot",
+     "grams": 40.0,
+     "record": "Carrots, raw"
+    },
+    {
+     "name": "beans",
+     "grams": 30.0,
+     "record": "Beans, snap, green, raw"
+    },
+    {
+     "name": "cauliflower",
+     "grams": 50.0,
+     "record": "Cauliflower, raw"
+    },
+    {
+     "name": "peas",
+     "grams": 30.0,
+     "record": "Peas, green, raw"
+    },
+    {
+     "name": "tomato",
+     "grams": 30.0,
+     "record": "Tomatoes, red, ripe, raw, year round average"
+    },
+    {
+     "name": "oil",
+     "grams": 6.0,
+     "record": "Oil, sunflower, linoleic, (approx. 65%)"
+    },
+    {
+     "name": "salt",
+     "grams": 0.7,
+     "record": "Salt, table"
+    }
+   ],
+   "notes": [],
+   "allergens": [],
+   "diet": "vegan"
+  },
+  {
+   "id": "shimla-mirch-besan",
+   "kind": "sabzi",
+   "name": "Capsicum besan sabzi",
+   "regions": [
+    "w",
+    "n"
+   ],
+   "unit": "katori",
+   "units": 1.0,
+   "prep_minutes": 20,
+   "article": "Bell pepper",
+   "tags": [],
+   "group": "vegetable",
+   "traits": [],
+   "also": [],
+   "method": null,
+   "serving_g": 121.7,
+   "per_serving": {
+    "energy": 131.09,
+    "protein": 4.22,
+    "fat": 7.17,
+    "saturated_fat": 0.78,
+    "carbohydrates": 13.31,
+    "fiber": 3.32,
+    "sugars": 4.02,
+    "sodium": 284.2
+   },
+   "ingredients": [
+    {
+     "name": "capsicum",
+     "grams": 100.0,
+     "record": "Peppers, sweet, green, raw"
+    },
+    {
+     "name": "besan",
+     "grams": 15.0,
+     "record": "Chickpea flour (besan)"
+    },
+    {
+     "name": "oil",
+     "grams": 6.0,
+     "record": "Oil, sunflower, linoleic, (approx. 65%)"
+    },
+    {
+     "name": "salt",
+     "grams": 0.7,
+     "record": "Salt, table"
+    }
+   ],
+   "notes": [],
+   "allergens": [],
+   "diet": "vegan"
+  },
+  {
+   "id": "mushroom-masala",
+   "kind": "sabzi",
+   "name": "Mushroom masala",
+   "regions": [
+    "all"
+   ],
+   "unit": "katori",
+   "units": 1.0,
+   "prep_minutes": 25,
+   "article": "Mushroom",
+   "tags": [],
+   "group": "vegetable",
+   "traits": [],
+   "also": [],
+   "method": null,
+   "serving_g": 195.7,
+   "per_serving": {
+    "energy": 89.8,
+    "protein": 4.39,
+    "fat": 5.52,
+    "saturated_fat": 0.6,
+    "carbohydrates": 8.27,
+    "fiber": 2.19,
+    "sugars": 4.7,
+    "sodium": 280.8
+   },
+   "ingredients": [
+    {
+     "name": "mushroom",
+     "grams": 120.0,
+     "record": "Mushrooms, white, raw"
+    },
+    {
+     "name": "onion",
+     "grams": 30.0,
+     "record": "Onions, raw"
+    },
+    {
+     "name": "tomato",
+     "grams": 40.0,
+     "record": "Tomatoes, red, ripe, raw, year round average"
+    },
+    {
+     "name": "oil",
+     "grams": 5.0,
+     "record": "Oil, sunflower, linoleic, (approx. 65%)"
+    },
+    {
+     "name": "salt",
+     "grams": 0.7,
+     "record": "Salt, table"
+    }
+   ],
+   "notes": [],
+   "allergens": [],
+   "diet": "vegan"
+  },
+  {
+   "id": "shukto",
+   "kind": "sabzi",
+   "name": "Shukto",
+   "regions": [
+    "e"
+   ],
+   "unit": "katori",
+   "units": 1.0,
+   "prep_minutes": 40,
+   "article": "Shukto",
+   "tags": [],
+   "group": "vegetable",
+   "traits": [],
+   "also": [],
+   "method": null,
+   "serving_g": 175.7,
+   "per_serving": {
+    "energy": 113.0,
+    "protein": 3.18,
+    "fat": 5.6,
+    "carbohydrates": 14.02,
+    "fiber": 3.54,
+    "sodium": 305.6
+   },
+   "ingredients": [
+    {
+     "name": "bitter gourd",
+     "grams": 30.0,
+     "record": "Balsam-pear (bitter gourd), pods, raw"
+    },
+    {
+     "name": "drumstick",
+     "grams": 30.0,
+     "record": "Drumstick pods, raw"
+    },
+    {
+     "name": "eggplant",
+     "grams": 40.0,
+     "record": "Eggplant, raw"
+    },
+    {
+     "name": "potato, boiled",
+     "grams": 30.0,
+     "record": "Potatoes, boiled, cooked without skin, flesh, without salt"
+    },
+    {
+     "name": "milk",
+     "grams": 40.0,
+     "record": "Milk, lowfat, fluid, 1% milkfat, with added vitamin A and vitamin D"
+    },
+    {
+     "name": "mustard oil",
+     "grams": 5.0,
+     "record": "Oil, mustard"
+    },
+    {
+     "name": "salt",
+     "grams": 0.7,
+     "record": "Salt, table"
+    }
+   ],
+   "notes": [],
+   "allergens": [
+    "milk",
+    "mustard"
+   ],
+   "diet": "vegetarian"
+  },
+  {
+   "id": "lau-ghonto",
+   "kind": "sabzi",
+   "name": "Lau ghonto",
+   "regions": [
+    "e"
+   ],
+   "unit": "katori",
+   "units": 1.0,
+   "prep_minutes": 30,
+   "article": "Bengali cuisine",
+   "tags": [],
+   "group": "vegetable",
+   "traits": [],
+   "also": [],
+   "method": null,
+   "serving_g": 182.6,
+   "per_serving": {
+    "energy": 92.52,
+    "protein": 3.52,
+    "fat": 4.32,
+    "saturated_fat": 0.62,
+    "carbohydrates": 11.09,
+    "fiber": 2.05,
+    "sodium": 245.8
+   },
+   "ingredients": [
+    {
+     "name": "bottle gourd",
+     "grams": 150.0,
+     "record": "Gourd, white-flowered (calabash), raw"
+    },
+    {
+     "name": "moong dal",
+     "grams": 8.0,
+     "record": "Mung beans, mature seeds, raw"
+    },
+    {
+     "name": "milk",
+     "grams": 20.0,
+     "record": "Milk, lowfat, fluid, 1% milkfat, with added vitamin A and vitamin D"
+    },
+    {
+     "name": "mustard oil",
+     "grams": 4.0,
+     "record": "Oil, mustard"
+    },
+    {
+     "name": "salt",
+     "grams": 0.6,
+     "record": "Salt, table"
+    }
+   ],
+   "notes": [
+    "moong dal uses USDA whole mung beans"
+   ],
+   "allergens": [
+    "milk",
+    "mustard"
+   ],
+   "diet": "vegetarian"
+  },
+  {
+   "id": "begun-bhaja-light",
+   "kind": "sabzi",
+   "name": "Pan-cooked baingan slices",
+   "regions": [
+    "e"
+   ],
+   "unit": "slice",
+   "units": 3.0,
+   "prep_minutes": 20,
+   "article": "Begun bhaja",
+   "tags": [],
+   "group": "vegetable",
+   "traits": [],
+   "also": [],
+   "method": null,
+   "serving_g": 126.6,
+   "per_serving": {
+    "energy": 83.04,
+    "protein": 1.18,
+    "fat": 6.22,
+    "saturated_fat": 0.74,
+    "carbohydrates": 7.06,
+    "fiber": 3.6,
+    "sodium": 235.2
+   },
+   "ingredients": [
+    {
+     "name": "eggplant",
+     "grams": 120.0,
+     "record": "Eggplant, raw"
+    },
+    {
+     "name": "mustard oil",
+     "grams": 6.0,
+     "record": "Oil, mustard"
+    },
+    {
+     "name": "salt",
+     "grams": 0.6,
+     "record": "Salt, table"
+    }
+   ],
+   "notes": [],
+   "allergens": [
+    "mustard"
+   ],
+   "diet": "vegan"
+  },
+  {
+   "id": "undhiyu-light",
+   "kind": "sabzi",
+   "name": "Undhiyu-style vegetables",
+   "regions": [
+    "w"
+   ],
+   "unit": "katori",
+   "units": 1.0,
+   "prep_minutes": 50,
+   "article": "Undhiyu",
+   "tags": [],
+   "group": "vegetable",
+   "traits": [],
+   "also": [],
+   "method": null,
+   "serving_g": 166.7,
+   "per_serving": {
+    "energy": 165.54,
+    "protein": 2.62,
+    "fat": 9.58,
+    "saturated_fat": 3.64,
+    "carbohydrates": 19.39,
+    "fiber": 4.89,
+    "sugars": 5.19,
+    "sodium": 295.4
+   },
+   "ingredients": [
+    {
+     "name": "eggplant",
+     "grams": 40.0,
+     "record": "Eggplant, raw"
+    },
+    {
+     "name": "potato, boiled",
+     "grams": 30.0,
+     "record": "Potatoes, boiled, cooked without skin, flesh, without salt"
+    },
+    {
+     "name": "sweet potato",
+     "grams": 30.0,
+     "record": "Sweet potato, raw, unprepared (Includes foods for USDA's Food Distribution Program)"
+    },
+    {
+     "name": "beans",
+     "grams": 50.0,
+     "record": "Beans, snap, green, raw"
+    },
+    {
+     "name": "coconut",
+     "grams": 10.0,
+     "record": "Nuts, coconut meat, raw"
+    },
+    {
+     "name": "oil",
+     "grams": 6.0,
+     "record": "Oil, sunflower, linoleic, (approx. 65%)"
+    },
+    {
+     "name": "salt",
+     "grams": 0.7,
+     "record": "Salt, table"
+    }
+   ],
+   "notes": [],
+   "allergens": [],
+   "diet": "vegan"
+  },
+  {
+   "id": "cucumber-raita",
+   "kind": "raita",
+   "name": "Cucumber raita",
+   "regions": [
+    "all"
+   ],
+   "unit": "katori",
+   "units": 1.0,
+   "prep_minutes": 8,
+   "article": "Raita",
+   "tags": [
+    "dairy"
+   ],
+   "group": "dairy",
+   "traits": [],
+   "also": [],
+   "method": null,
+   "serving_g": 140.3,
+   "per_serving": {
+    "energy": 64.2,
+    "protein": 5.05,
+    "fat": 1.45,
+    "saturated_fat": 0.92,
+    "carbohydrates": 8.15,
+    "fiber": 0.25,
+    "sugars": 7.17,
+    "sodium": 180.4
+   },
+   "ingredients": [
+    {
+     "name": "curd",
+     "grams": 90.0,
+     "record": "Yogurt, plain, low fat"
+    },
+    {
+     "name": "cucumber",
+     "grams": 50.0,
+     "record": "Cucumber, with peel, raw"
+    },
+    {
+     "name": "salt",
+     "grams": 0.3,
+     "record": "Salt, table"
+    }
+   ],
+   "notes": [],
+   "allergens": [
+    "milk"
+   ],
+   "diet": "vegetarian"
+  },
+  {
+   "id": "onion-tomato-raita",
+   "kind": "raita",
+   "name": "Onion tomato raita",
+   "regions": [
+    "all"
+   ],
+   "unit": "katori",
+   "units": 1.0,
+   "prep_minutes": 8,
+   "article": "Raita",
+   "tags": [
+    "dairy"
+   ],
+   "group": "dairy",
+   "traits": [],
+   "also": [],
+   "method": null,
+   "serving_g": 140.3,
+   "per_serving": {
+    "energy": 70.1,
+    "protein": 5.21,
+    "fat": 1.48,
+    "saturated_fat": 0.92,
+    "carbohydrates": 9.37,
+    "fiber": 0.7,
+    "sugars": 7.97,
+    "sodium": 181.7
+   },
+   "ingredients": [
+    {
+     "name": "curd",
+     "grams": 90.0,
+     "record": "Yogurt, plain, low fat"
+    },
+    {
+     "name": "onion",
+     "grams": 20.0,
+     "record": "Onions, raw"
+    },
+    {
+     "name": "tomato",
+     "grams": 30.0,
+     "record": "Tomatoes, red, ripe, raw, year round average"
+    },
+    {
+     "name": "salt",
+     "grams": 0.3,
+     "record": "Salt, table"
+    }
+   ],
+   "notes": [],
+   "allergens": [
+    "milk"
+   ],
+   "diet": "vegetarian"
+  },
+  {
+   "id": "lauki-raita",
+   "kind": "raita",
+   "name": "Lauki raita",
+   "regions": [
+    "n",
+    "w"
+   ],
+   "unit": "katori",
+   "units": 1.0,
+   "prep_minutes": 15,
+   "article": "Raita",
+   "tags": [
+    "dairy"
+   ],
+   "group": "dairy",
+   "traits": [],
+   "also": [],
+   "method": null,
+   "serving_g": 150.3,
+   "per_serving": {
+    "energy": 65.1,
+    "protein": 5.1,
+    "fat": 1.41,
+    "saturated_fat": 0.9,
+    "carbohydrates": 8.37,
+    "fiber": 0.3,
+    "sodium": 180.6
+   },
+   "ingredients": [
+    {
+     "name": "curd",
+     "grams": 90.0,
+     "record": "Yogurt, plain, low fat"
+    },
+    {
+     "name": "bottle gourd",
+     "grams": 60.0,
+     "record": "Gourd, white-flowered (calabash), raw"
+    },
+    {
+     "name": "salt",
+     "grams": 0.3,
+     "record": "Salt, table"
+    }
+   ],
+   "notes": [],
+   "allergens": [
+    "milk"
+   ],
+   "diet": "vegetarian"
+  },
+  {
+   "id": "plain-dahi",
+   "kind": "raita",
+   "name": "Dahi",
+   "regions": [
+    "all"
+   ],
+   "unit": "katori",
+   "units": 1.0,
+   "prep_minutes": 0,
+   "article": "Dahi (curd)",
+   "tags": [
+    "dairy"
+   ],
+   "group": "dairy",
+   "traits": [],
+   "also": [],
+   "method": null,
+   "serving_g": 100.0,
+   "per_serving": {
+    "energy": 63.0,
+    "protein": 5.25,
+    "fat": 1.55,
+    "saturated_fat": 1.0,
+    "carbohydrates": 7.04,
+    "fiber": 0.0,
+    "sugars": 7.04,
+    "sodium": 70.0
+   },
+   "ingredients": [
+    {
+     "name": "curd",
+     "grams": 100.0,
+     "record": "Yogurt, plain, low fat"
+    }
+   ],
+   "notes": [],
+   "allergens": [
+    "milk"
+   ],
+   "diet": "vegetarian"
+  },
+  {
+   "id": "thayir-pachadi",
+   "kind": "raita",
+   "name": "Thayir pachadi",
+   "regions": [
+    "s"
+   ],
+   "unit": "katori",
+   "units": 1.0,
+   "prep_minutes": 10,
+   "article": "Pachadi",
+   "tags": [
+    "dairy"
+   ],
+   "group": "dairy",
+   "traits": [],
+   "also": [],
+   "method": null,
+   "serving_g": 135.3,
+   "per_serving": {
+    "energy": 80.4,
+    "protein": 5.15,
+    "fat": 3.11,
+    "saturated_fat": 2.4,
+    "carbohydrates": 8.55,
+    "fiber": 0.65,
+    "sugars": 7.32,
+    "sodium": 181.2
+   },
+   "ingredients": [
+    {
+     "name": "curd",
+     "grams": 90.0,
+     "record": "Yogurt, plain, low fat"
+    },
+    {
+     "name": "cucumber",
+     "grams": 40.0,
+     "record": "Cucumber, with peel, raw"
+    },
+    {
+     "name": "coconut",
+     "grams": 5.0,
+     "record": "Nuts, coconut meat, raw"
+    },
+    {
+     "name": "salt",
+     "grams": 0.3,
+     "record": "Salt, table"
+    }
+   ],
+   "notes": [],
+   "allergens": [
+    "milk"
+   ],
+   "diet": "vegetarian"
+  },
+  {
+   "id": "onion-cucumber-salad",
+   "kind": "salad",
+   "name": "Cucumber, carrot and onion salad",
+   "regions": [
+    "all"
+   ],
+   "unit": "plate",
+   "units": 1.0,
+   "prep_minutes": 8,
+   "article": "Salad",
+   "tags": [],
+   "group": "salad",
+   "traits": [],
+   "also": [],
+   "method": null,
+   "serving_g": 125.0,
+   "per_serving": {
+    "energy": 34.5,
+    "protein": 1.0,
+    "fat": 0.19,
+    "saturated_fat": 0.05,
+    "trans_fat": 0.0,
+    "carbohydrates": 8.22,
+    "fiber": 1.78,
+    "sugars": 3.87,
+    "sodium": 29.65
+   },
+   "ingredients": [
+    {
+     "name": "cucumber",
+     "grams": 60.0,
+     "record": "Cucumber, with peel, raw"
+    },
+    {
+     "name": "carrot",
+     "grams": 40.0,
+     "record": "Carrots, raw"
+    },
+    {
+     "name": "onion",
+     "grams": 20.0,
+     "record": "Onions, raw"
+    },
+    {
+     "name": "lemon juice",
+     "grams": 5.0,
+     "record": "Lemon juice, raw"
+    }
+   ],
+   "notes": [],
+   "allergens": [],
+   "diet": "vegan"
+  },
+  {
+   "id": "kosambari",
+   "kind": "salad",
+   "name": "Kosambari",
+   "regions": [
+    "s"
+   ],
+   "unit": "katori",
+   "units": 1.0,
+   "prep_minutes": 20,
+   "article": "Kosambari",
+   "tags": [],
+   "group": "salad",
+   "traits": [],
+   "also": [],
+   "method": null,
+   "serving_g": 112.2,
+   "per_serving": {
+    "energy": 81.74,
+    "protein": 3.72,
+    "fat": 1.96,
+    "saturated_fat": 1.56,
+    "carbohydrates": 13.67,
+    "fiber": 3.56,
+    "sugars": 3.65,
+    "sodium": 102.35
+   },
+   "ingredients": [
+    {
+     "name": "moong dal",
+     "grams": 12.0,
+     "record": "Mung beans, mature seeds, raw"
+    },
+    {
+     "name": "cucumber",
+     "grams": 60.0,
+     "record": "Cucumber, with peel, raw"
+    },
+    {
+     "name": "carrot",
+     "grams": 30.0,
+     "record": "Carrots, raw"
+    },
+    {
+     "name": "coconut",
+     "grams": 5.0,
+     "record": "Nuts, coconut meat, raw"
+    },
+    {
+     "name": "lemon juice",
+     "grams": 5.0,
+     "record": "Lemon juice, raw"
+    },
+    {
+     "name": "salt",
+     "grams": 0.2,
+     "record": "Salt, table"
+    }
+   ],
+   "notes": [
+    "moong dal uses USDA whole mung beans"
+   ],
+   "allergens": [],
+   "diet": "vegan"
+  },
+  {
+   "id": "koshimbir-salad",
+   "kind": "salad",
+   "name": "Koshimbir",
+   "regions": [
+    "w"
+   ],
+   "unit": "katori",
+   "units": 1.0,
+   "prep_minutes": 10,
+   "article": "Koshimbir",
+   "tags": [],
+   "group": "salad",
+   "traits": [],
+   "also": [],
+   "method": null,
+   "serving_g": 126.2,
+   "per_serving": {
+    "energy": 64.02,
+    "protein": 3.26,
+    "fat": 3.44,
+    "saturated_fat": 0.7,
+    "carbohydrates": 6.42,
+    "fiber": 1.28,
+    "sugars": 3.76,
+    "sodium": 95.16
+   },
+   "ingredients": [
+    {
+     "name": "cucumber",
+     "grams": 60.0,
+     "record": "Cucumber, with peel, raw"
+    },
+    {
+     "name": "tomato",
+     "grams": 40.0,
+     "record": "Tomatoes, red, ripe, raw, year round average"
+    },
+    {
+     "name": "peanuts",
+     "grams": 6.0,
+     "record": "Peanuts, all types, dry-roasted, without salt"
+    },
+    {
+     "name": "curd",
+     "grams": 20.0,
+     "record": "Yogurt, plain, low fat"
+    },
+    {
+     "name": "salt",
+     "grams": 0.2,
+     "record": "Salt, table"
+    }
+   ],
+   "notes": [],
+   "allergens": [
+    "milk",
+    "peanuts"
+   ],
+   "diet": "vegetarian"
+  },
+  {
+   "id": "tomato-onion-kachumber",
+   "kind": "salad",
+   "name": "Kachumber",
+   "regions": [
+    "n",
+    "w",
+    "e"
+   ],
+   "unit": "katori",
+   "units": 1.0,
+   "prep_minutes": 8,
+   "article": "Kachumbari",
+   "tags": [],
+   "group": "salad",
+   "traits": [],
+   "also": [],
+   "method": null,
+   "serving_g": 135.0,
+   "per_serving": {
+    "energy": 27.4,
+    "protein": 1.09,
+    "fat": 0.21,
+    "saturated_fat": 0.05,
+    "trans_fat": 0.0,
+    "carbohydrates": 6.36,
+    "fiber": 1.32,
+    "sugars": 3.39,
+    "sodium": 4.85
+   },
+   "ingredients": [
+    {
+     "name": "tomato",
+     "grams": 60.0,
+     "record": "Tomatoes, red, ripe, raw, year round average"
+    },
+    {
+     "name": "cucumber",
+     "grams": 50.0,
+     "record": "Cucumber, with peel, raw"
+    },
+    {
+     "name": "onion",
+     "grams": 20.0,
+     "record": "Onions, raw"
+    },
+    {
+     "name": "lemon juice",
+     "grams": 5.0,
+     "record": "Lemon juice, raw"
+    }
+   ],
+   "notes": [],
+   "allergens": [],
+   "diet": "vegan"
+  },
+  {
+   "id": "mooli-salad",
+   "kind": "salad",
+   "name": "Mooli and carrot salad",
+   "regions": [
+    "n",
+    "e"
+   ],
+   "unit": "plate",
+   "units": 1.0,
+   "prep_minutes": 8,
+   "article": "Radish",
+   "tags": [],
+   "group": "salad",
+   "traits": [],
+   "also": [],
+   "method": null,
+   "serving_g": 115.0,
+   "per_serving": {
+    "energy": 31.2,
+    "protein": 0.89,
+    "fat": 0.19,
+    "saturated_fat": 0.04,
+    "trans_fat": 0.0,
+    "carbohydrates": 7.17,
+    "fiber": 2.38,
+    "sugars": 3.61,
+    "sodium": 57.95
+   },
+   "ingredients": [
+    {
+     "name": "radish",
+     "grams": 60.0,
+     "record": "Radishes, raw"
+    },
+    {
+     "name": "carrot",
+     "grams": 50.0,
+     "record": "Carrots, raw"
+    },
+    {
+     "name": "lemon juice",
+     "grams": 5.0,
+     "record": "Lemon juice, raw"
+    }
+   ],
+   "notes": [],
+   "allergens": [],
+   "diet": "vegan"
+  },
+  {
+   "id": "veg-biryani",
+   "kind": "one",
+   "name": "Vegetable biryani",
+   "regions": [
+    "all"
+   ],
+   "unit": "plate",
+   "units": 1.0,
+   "prep_minutes": 45,
+   "article": "Biryani",
+   "tags": [
+    "whiterice"
+   ],
+   "group": "meal",
+   "traits": [],
+   "also": [],
+   "method": null,
+   "serving_g": 219.2,
+   "per_serving": {
+    "energy": 366.52,
+    "protein": 8.64,
+    "fat": 9.15,
+    "saturated_fat": 1.29,
+    "carbohydrates": 62.2,
+    "fiber": 4.65,
+    "sugars": 7.56,
+    "sodium": 514.8
+   },
+   "ingredients": [
+    {
+     "name": "rice",
+     "grams": 60.0,
+     "record": "Rice, white, long-grain, regular, raw, unenriched"
+    },
+    {
+     "name": "carrot",
+     "grams": 30.0,
+     "record": "Carrots, raw"
+    },
+    {
+     "name": "beans",
+     "grams": 30.0,
+     "record": "Beans, snap, green, raw"
+    },
+    {
+     "name": "peas",
+     "grams": 30.0,
+     "record": "Peas, green, raw"
+    },
+    {
+     "name": "onion",
+     "grams": 30.0,
+     "record": "Onions, raw"
+    },
+    {
+     "name": "curd",
+     "grams": 30.0,
+     "record": "Yogurt, plain, low fat"
+    },
+    {
+     "name": "oil",
+     "grams": 8.0,
+     "record": "Oil, sunflower, linoleic, (approx. 65%)"
+    },
+    {
+     "name": "salt",
+     "grams": 1.2,
+     "record": "Salt, table"
+    }
+   ],
+   "notes": [],
+   "allergens": [
+    "milk"
+   ],
+   "diet": "vegetarian"
+  },
+  {
+   "id": "chicken-biryani-home",
+   "kind": "one",
+   "name": "Home-style chicken biryani",
+   "regions": [
+    "all"
+   ],
+   "unit": "plate",
+   "units": 1.0,
+   "prep_minutes": 60,
+   "article": "Biryani",
+   "tags": [
+    "whiterice"
+   ],
+   "group": "meal",
+   "traits": [],
+   "also": [],
+   "method": null,
+   "serving_g": 239.2,
+   "per_serving": {
+    "energy": 489.62,
+    "protein": 37.29,
+    "fat": 12.47,
+    "saturated_fat": 2.26,
+    "carbohydrates": 53.85,
+    "fiber": 1.46,
+    "sugars": 3.88,
+    "sodium": 565.2
+   },
+   "ingredients": [
+    {
+     "name": "rice",
+     "grams": 60.0,
+     "record": "Rice, white, long-grain, regular, raw, unenriched"
+    },
+    {
+     "name": "chicken",
+     "grams": 100.0,
+     "record": "Chicken, broilers or fryers, breast, meat only, cooked, roasted"
+    },
+    {
+     "name": "onion",
+     "grams": 40.0,
+     "record": "Onions, raw"
+    },
+    {
+     "name": "curd",
+     "grams": 30.0,
+     "record": "Yogurt, plain, low fat"
+    },
+    {
+     "name": "oil",
+     "grams": 8.0,
+     "record": "Oil, sunflower, linoleic, (approx. 65%)"
+    },
+    {
+     "name": "salt",
+     "grams": 1.2,
+     "record": "Salt, table"
+    }
+   ],
+   "notes": [],
+   "allergens": [
+    "milk"
+   ],
+   "diet": "nonveg"
+  },
+  {
+   "id": "bisi-bele-bath",
+   "kind": "one",
+   "name": "Bisi bele bath",
+   "regions": [
+    "s"
+   ],
+   "unit": "plate",
+   "units": 1.0,
+   "prep_minutes": 45,
+   "article": "Bisi bele bath",
+   "tags": [],
+   "group": "meal",
+   "traits": [],
+   "also": [],
+   "method": null,
+   "serving_g": 153.2,
+   "per_serving": {
+    "energy": 331.18,
+    "protein": 9.96,
+    "fat": 8.82,
+    "saturated_fat": 3.6,
+    "carbohydrates": 54.05,
+    "fiber": 7.2,
+    "sodium": 496.32
+   },
+   "ingredients": [
+    {
+     "name": "rice",
+     "grams": 35.0,
+     "record": "Rice, white, long-grain, regular, raw, unenriched"
+    },
+    {
+     "name": "toor dal",
+     "grams": 25.0,
+     "record": "Pigeon peas (red gram), mature seeds, raw"
+    },
+    {
+     "name": "carrot",
+     "grams": 30.0,
+     "record": "Carrots, raw"
+    },
+    {
+     "name": "beans",
+     "grams": 30.0,
+     "record": "Beans, snap, green, raw"
+    },
+    {
+     "name": "peas",
+     "grams": 20.0,
+     "record": "Peas, green, raw"
+    },
+    {
+     "name": "tamarind",
+     "grams": 4.0,
+     "record": "Tamarinds, raw"
+    },
+    {
+     "name": "ghee",
+     "grams": 5.0,
+     "record": "Butter oil, anhydrous"
+    },
+    {
+     "name": "oil",
+     "grams": 3.0,
+     "record": "Oil, sunflower, linoleic, (approx. 65%)"
+    },
+    {
+     "name": "salt",
+     "grams": 1.2,
+     "record": "Salt, table"
+    }
+   ],
+   "notes": [],
+   "allergens": [
+    "milk"
+   ],
+   "diet": "vegetarian"
+  },
+  {
+   "id": "lemon-rice-peanut",
+   "kind": "one",
+   "name": "Lemon rice with peanuts",
+   "regions": [
+    "s"
+   ],
+   "unit": "plate",
+   "units": 1.0,
+   "prep_minutes": 20,
+   "article": "Lemon rice",
+   "tags": [
+    "whiterice"
+   ],
+   "group": "meal",
+   "traits": [],
+   "also": [],
+   "method": null,
+   "serving_g": 92.0,
+   "per_serving": {
+    "energy": 362.29,
+    "protein": 7.97,
+    "fat": 13.88,
+    "saturated_fat": 1.89,
+    "carbohydrates": 51.88,
+    "fiber": 2.07,
+    "sugars": 1.06,
+    "sodium": 392.0
+   },
+   "ingredients": [
+    {
+     "name": "rice",
+     "grams": 60.0,
+     "record": "Rice, white, long-grain, regular, raw, unenriched"
+    },
+    {
+     "name": "peanuts",
+     "grams": 15.0,
+     "record": "Peanuts, all types, dry-roasted, without salt"
+    },
+    {
+     "name": "lemon juice",
+     "grams": 10.0,
+     "record": "Lemon juice, raw"
+    },
+    {
+     "name": "oil",
+     "grams": 6.0,
+     "record": "Oil, sunflower, linoleic, (approx. 65%)"
+    },
+    {
+     "name": "salt",
+     "grams": 1.0,
+     "record": "Salt, table"
+    }
+   ],
+   "notes": [],
+   "allergens": [
+    "peanuts"
+   ],
+   "diet": "vegan"
+  },
+  {
+   "id": "curd-rice-bowl",
+   "kind": "one",
+   "name": "Curd rice",
+   "regions": [
+    "s"
+   ],
+   "unit": "plate",
+   "units": 1.0,
+   "prep_minutes": 20,
+   "article": "Curd rice",
+   "tags": [
+    "dairy",
+    "whiterice"
+   ],
+   "group": "meal",
+   "traits": [],
+   "also": [],
+   "method": null,
+   "serving_g": 228.9,
+   "per_serving": {
+    "energy": 285.37,
+    "protein": 10.41,
+    "fat": 5.39,
+    "saturated_fat": 1.71,
+    "carbohydrates": 48.16,
+    "fiber": 1.29,
+    "sugars": 10.66,
+    "sodium": 456.85
+   },
+   "ingredients": [
+    {
+     "name": "rice",
+     "grams": 45.0,
+     "record": "Rice, white, long-grain, regular, raw, unenriched"
+    },
+    {
+     "name": "curd",
+     "grams": 130.0,
+     "record": "Yogurt, plain, low fat"
+    },
+    {
+     "name": "cucumber",
+     "grams": 30.0,
+     "record": "Cucumber, with peel, raw"
+    },
+    {
+     "name": "carrot",
+     "grams": 20.0,
+     "record": "Carrots, raw"
+    },
+    {
+     "name": "oil",
+     "grams": 3.0,
+     "record": "Oil, sunflower, linoleic, (approx. 65%)"
+    },
+    {
+     "name": "salt",
+     "grams": 0.9,
+     "record": "Salt, table"
+    }
+   ],
+   "notes": [],
+   "allergens": [
+    "milk"
+   ],
+   "diet": "vegetarian"
+  },
+  {
+   "id": "moong-dal-khichdi",
+   "kind": "one",
+   "name": "Moong dal vegetable khichdi",
+   "regions": [
+    "all"
+   ],
+   "unit": "plate",
+   "units": 1.0,
+   "prep_minutes": 30,
+   "article": "Khichdi",
+   "tags": [],
+   "group": "meal",
+   "traits": [],
+   "also": [],
+   "method": null,
+   "serving_g": 131.0,
+   "per_serving": {
+    "energy": 312.25,
+    "protein": 11.58,
+    "fat": 5.74,
+    "saturated_fat": 3.29,
+    "carbohydrates": 53.97,
+    "fiber": 7.89,
+    "sugars": 5.14,
+    "sodium": 416.55
+   },
+   "ingredients": [
+    {
+     "name": "rice",
+     "grams": 35.0,
+     "record": "Rice, white, long-grain, regular, raw, unenriched"
+    },
+    {
+     "name": "moong dal",
+     "grams": 30.0,
+     "record": "Mung beans, mature seeds, raw"
+    },
+    {
+     "name": "carrot",
+     "grams": 30.0,
+     "record": "Carrots, raw"
+    },
+    {
+     "name": "peas",
+     "grams": 30.0,
+     "record": "Peas, green, raw"
+    },
+    {
+     "name": "ghee",
+     "grams": 5.0,
+     "record": "Butter oil, anhydrous"
+    },
+    {
+     "name": "salt",
+     "grams": 1.0,
+     "record": "Salt, table"
+    }
+   ],
+   "notes": [
+    "moong dal uses USDA whole mung beans"
+   ],
+   "allergens": [
+    "milk"
+   ],
+   "diet": "vegetarian"
+  },
+  {
+   "id": "bajra-khichdi",
+   "kind": "one",
+   "name": "Bajra moong khichdi",
+   "regions": [
+    "n",
+    "w"
+   ],
+   "unit": "plate",
+   "units": 1.0,
+   "prep_minutes": 45,
+   "article": "Bajra khichri",
+   "tags": [
+    "millet"
+   ],
+   "group": "meal",
+   "traits": [],
+   "also": [],
+   "method": null,
+   "serving_g": 126.0,
+   "per_serving": {
+    "energy": 299.45,
+    "protein": 11.74,
+    "fat": 6.93,
+    "saturated_fat": 3.47,
+    "carbohydrates": 48.32,
+    "fiber": 9.6,
+    "sodium": 415.8
+   },
+   "ingredients": [
+    {
+     "name": "bajra",
+     "grams": 35.0,
+     "record": "Millet, raw"
+    },
+    {
+     "name": "moong dal",
+     "grams": 25.0,
+     "record": "Mung beans, mature seeds, raw"
+    },
+    {
+     "name": "carrot",
+     "grams": 30.0,
+     "record": "Carrots, raw"
+    },
+    {
+     "name": "peas",
+     "grams": 30.0,
+     "record": "Peas, green, raw"
+    },
+    {
+     "name": "ghee",
+     "grams": 5.0,
+     "record": "Butter oil, anhydrous"
+    },
+    {
+     "name": "salt",
+     "grams": 1.0,
+     "record": "Salt, table"
+    }
+   ],
+   "notes": [
+    "bajra uses USDA millet",
+    "moong dal uses USDA whole mung beans"
+   ],
+   "allergens": [
+    "milk"
+   ],
+   "diet": "vegetarian"
+  },
+  {
+   "id": "dalia-pulao",
+   "kind": "one",
+   "name": "Dalia pulao with sprouts",
+   "regions": [
+    "all"
+   ],
+   "unit": "plate",
+   "units": 1.0,
+   "prep_minutes": 30,
+   "article": "Bulgur",
+   "tags": [],
+   "group": "meal",
+   "traits": [],
+   "also": [],
+   "method": null,
+   "serving_g": 186.0,
+   "per_serving": {
+    "energy": 274.8,
+    "protein": 9.79,
+    "fat": 5.97,
+    "saturated_fat": 0.69,
+    "carbohydrates": 49.98,
+    "fiber": 10.04,
+    "sugars": 6.24,
+    "sodium": 422.5
+   },
+   "ingredients": [
+    {
+     "name": "bulgur",
+     "grams": 50.0,
+     "record": "Bulgur, dry"
+    },
+    {
+     "name": "sprouted moong",
+     "grams": 50.0,
+     "record": "Mung beans, mature seeds, sprouted, raw"
+    },
+    {
+     "name": "carrot",
+     "grams": 30.0,
+     "record": "Carrots, raw"
+    },
+    {
+     "name": "peas",
+     "grams": 30.0,
+     "record": "Peas, green, raw"
+    },
+    {
+     "name": "onion",
+     "grams": 20.0,
+     "record": "Onions, raw"
+    },
+    {
+     "name": "oil",
+     "grams": 5.0,
+     "record": "Oil, sunflower, linoleic, (approx. 65%)"
+    },
+    {
+     "name": "salt",
+     "grams": 1.0,
+     "record": "Salt, table"
+    }
+   ],
+   "notes": [],
+   "allergens": [
+    "gluten"
+   ],
+   "diet": "vegan"
+  },
+  {
+   "id": "bhuni-khichuri",
+   "kind": "one",
+   "name": "Bhuna khichuri",
+   "regions": [
+    "e"
+   ],
+   "unit": "plate",
+   "units": 1.0,
+   "prep_minutes": 40,
+   "article": "Khichdi",
+   "tags": [
+    "whiterice"
+   ],
+   "group": "meal",
+   "traits": [],
+   "also": [],
+   "method": null,
+   "serving_g": 147.0,
+   "per_serving": {
+    "energy": 336.96,
+    "protein": 12.43,
+    "fat": 6.81,
+    "saturated_fat": 3.96,
+    "carbohydrates": 57.09,
+    "fiber": 7.92,
+    "sugars": 4.49,
+    "sodium": 408.12
+   },
+   "ingredients": [
+    {
+     "name": "rice",
+     "grams": 40.0,
+     "record": "Rice, white, long-grain, regular, raw, unenriched"
+    },
+    {
+     "name": "moong dal",
+     "grams": 30.0,
+     "record": "Mung beans, mature seeds, raw"
+    },
+    {
+     "name": "cauliflower",
+     "grams": 40.0,
+     "record": "Cauliflower, raw"
+    },
+    {
+     "name": "peas",
+     "grams": 30.0,
+     "record": "Peas, green, raw"
+    },
+    {
+     "name": "ghee",
+     "grams": 6.0,
+     "record": "Butter oil, anhydrous"
+    },
+    {
+     "name": "salt",
+     "grams": 1.0,
+     "record": "Salt, table"
+    }
+   ],
+   "notes": [
+    "moong dal uses USDA whole mung beans"
+   ],
+   "allergens": [
+    "milk"
+   ],
+   "diet": "vegetarian"
+  },
+  {
+   "id": "quinoa-pulao-bowl",
+   "kind": "one",
+   "name": "Quinoa vegetable pulao",
+   "regions": [
+    "all"
+   ],
+   "unit": "plate",
+   "units": 1.0,
+   "prep_minutes": 25,
+   "article": "Quinoa",
+   "tags": [],
+   "group": "meal",
+   "traits": [],
+   "also": [],
+   "method": null,
+   "serving_g": 295.9,
+   "per_serving": {
+    "energy": 339.1,
+    "protein": 12.2,
+    "fat": 11.58,
+    "saturated_fat": 2.88,
+    "carbohydrates": 47.68,
+    "fiber": 8.12,
+    "sugars": 5.66,
+    "sodium": 418.1
+   },
+   "ingredients": [
+    {
+     "name": "quinoa, cooked",
+     "grams": 170.0,
+     "record": "Quinoa, cooked"
+    },
+    {
+     "name": "carrot",
+     "grams": 30.0,
+     "record": "Carrots, raw"
+    },
+    {
+     "name": "beans",
+     "grams": 30.0,
+     "record": "Beans, snap, green, raw"
+    },
+    {
+     "name": "peas",
+     "grams": 30.0,
+     "record": "Peas, green, raw"
+    },
+    {
+     "name": "paneer",
+     "grams": 30.0,
+     "record": "Cheese, ricotta, whole milk"
+    },
+    {
+     "name": "oil",
+     "grams": 5.0,
+     "record": "Oil, sunflower, linoleic, (approx. 65%)"
+    },
+    {
+     "name": "salt",
+     "grams": 0.9,
+     "record": "Salt, table"
+    }
+   ],
+   "notes": [
+    "paneer uses USDA whole-milk ricotta, which is moister than paneer"
+   ],
+   "allergens": [
+    "milk"
+   ],
+   "diet": "vegetarian"
+  },
+  {
+   "id": "sprout-chaat-cup",
+   "kind": "snack",
+   "name": "Sprouted moong chaat",
+   "regions": [
+    "all"
+   ],
+   "unit": "katori",
+   "units": 1.0,
+   "prep_minutes": 10,
+   "article": "Sprouting",
+   "tags": [],
+   "group": "snack",
+   "traits": [],
+   "also": [],
+   "method": null,
+   "serving_g": 145.3,
+   "per_serving": {
+    "energy": 41.5,
+    "protein": 3.24,
+    "fat": 0.25,
+    "saturated_fat": 0.06,
+    "trans_fat": 0.0,
+    "carbohydrates": 8.73,
+    "fiber": 2.33,
+    "sugars": 5.48,
+    "sodium": 124.15
+   },
+   "ingredients": [
+    {
+     "name": "sprouted moong",
+     "grams": 90.0,
+     "record": "Mung beans, mature seeds, sprouted, raw"
+    },
+    {
+     "name": "onion",
+     "grams": 20.0,
+     "record": "Onions, raw"
+    },
+    {
+     "name": "tomato",
+     "grams": 30.0,
+     "record": "Tomatoes, red, ripe, raw, year round average"
+    },
+    {
+     "name": "lemon juice",
+     "grams": 5.0,
+     "record": "Lemon juice, raw"
+    },
+    {
+     "name": "salt",
+     "grams": 0.3,
+     "record": "Salt, table"
+    }
+   ],
+   "notes": [],
+   "allergens": [],
+   "diet": "vegan"
+  },
+  {
+   "id": "chana-sundal",
+   "kind": "snack",
+   "name": "Chana sundal",
+   "regions": [
+    "s"
+   ],
+   "unit": "katori",
+   "units": 1.0,
+   "prep_minutes": 15,
+   "article": "Sundal",
+   "tags": [],
+   "group": "snack",
+   "traits": [],
+   "also": [],
+   "method": null,
+   "serving_g": 101.5,
+   "per_serving": {
+    "energy": 202.44,
+    "protein": 8.24,
+    "fat": 8.01,
+    "saturated_fat": 2.93,
+    "carbohydrates": 25.88,
+    "fiber": 7.56,
+    "sugars": 4.82,
+    "sodium": 201.9
+   },
+   "ingredients": [
+    {
+     "name": "chickpeas, boiled",
+     "grams": 90.0,
+     "record": "Chickpeas (garbanzo beans, bengal gram), mature seeds, cooked, boiled, without salt"
+    },
+    {
+     "name": "coconut",
+     "grams": 8.0,
+     "record": "Nuts, coconut meat, raw"
+    },
+    {
+     "name": "oil",
+     "grams": 3.0,
+     "record": "Oil, sunflower, linoleic, (approx. 65%)"
+    },
+    {
+     "name": "salt",
+     "grams": 0.5,
+     "record": "Salt, table"
+    }
+   ],
+   "notes": [],
+   "allergens": [],
+   "diet": "vegan"
+  },
+  {
+   "id": "bhuna-chana",
+   "kind": "snack",
+   "name": "Bhuna chana",
+   "regions": [
+    "all"
+   ],
+   "unit": "handful",
+   "units": 1.0,
+   "prep_minutes": 0,
+   "article": "Roasted chickpea",
+   "tags": [],
+   "group": "snack",
+   "traits": [],
+   "also": [],
+   "method": null,
+   "serving_g": 71.0,
+   "per_serving": {
+    "energy": 123.64,
+    "protein": 6.2,
+    "fat": 2.81,
+    "saturated_fat": 0.29,
+    "carbohydrates": 19.18,
+    "fiber": 5.32,
+    "sugars": 3.36,
+    "sodium": 4.9
+   },
+   "ingredients": [
+    {
+     "name": "chickpeas, boiled",
+     "grams": 70.0,
+     "record": "Chickpeas (garbanzo beans, bengal gram), mature seeds, cooked, boiled, without salt"
+    },
+    {
+     "name": "oil",
+     "grams": 1.0,
+     "record": "Oil, sunflower, linoleic, (approx. 65%)"
+    }
+   ],
+   "notes": [],
+   "allergens": [],
+   "diet": "vegan"
+  },
+  {
+   "id": "makhana-cup",
+   "kind": "snack",
+   "name": "Roasted makhana",
+   "regions": [
+    "n",
+    "w",
+    "e"
+   ],
+   "unit": "bowl",
+   "units": 1.0,
+   "prep_minutes": 10,
+   "article": "Euryale ferox",
+   "tags": [],
+   "group": "snack",
+   "traits": [],
+   "also": [],
+   "method": null,
+   "serving_g": 23.3,
+   "per_serving": {
+    "energy": 92.68,
+    "protein": 3.09,
+    "fat": 3.38,
+    "saturated_fat": 1.92,
+    "carbohydrates": 12.9,
+    "sodium": 117.46
+   },
+   "ingredients": [
+    {
+     "name": "makhana",
+     "grams": 20.0,
+     "record": "Seeds, lotus seeds, dried"
+    },
+    {
+     "name": "ghee",
+     "grams": 3.0,
+     "record": "Butter oil, anhydrous"
+    },
+    {
+     "name": "salt",
+     "grams": 0.3,
+     "record": "Salt, table"
+    }
+   ],
+   "notes": [
+    "makhana uses USDA dried lotus seeds"
+   ],
+   "allergens": [
+    "milk"
+   ],
+   "diet": "vegetarian"
+  },
+  {
+   "id": "peanut-chikki-free",
+   "kind": "snack",
+   "name": "Peanut and jaggery ladoo",
+   "regions": [
+    "all"
+   ],
+   "unit": "ladoo",
+   "units": 1.0,
+   "prep_minutes": 15,
+   "article": "Chikki",
+   "tags": [
+    "sweet"
+   ],
+   "group": "snack",
+   "traits": [],
+   "also": [],
+   "method": null,
+   "serving_g": 28.0,
+   "per_serving": {
+    "energy": 147.8,
+    "protein": 4.89,
+    "fat": 9.94,
+    "saturated_fat": 1.54,
+    "carbohydrates": 12.11,
+    "fiber": 1.68,
+    "sugars": 8.74,
+    "sodium": 3.44
+   },
+   "ingredients": [
+    {
+     "name": "peanuts",
+     "grams": 20.0,
+     "record": "Peanuts, all types, dry-roasted, without salt"
+    },
+    {
+     "name": "jaggery",
+     "grams": 8.0,
+     "record": "Sugars, brown"
+    }
+   ],
+   "notes": [
+    "jaggery uses USDA brown sugar"
+   ],
+   "allergens": [
+    "peanuts"
+   ],
+   "diet": "vegan"
+  },
+  {
+   "id": "ragi-ladoo",
+   "kind": "snack",
+   "name": "Ragi ladoo",
+   "regions": [
+    "s",
+    "w"
+   ],
+   "unit": "ladoo",
+   "units": 1.0,
+   "prep_minutes": 30,
+   "article": "Laddu",
+   "tags": [
+    "sweet",
+    "millet"
+   ],
+   "group": "snack",
+   "traits": [],
+   "also": [],
+   "method": null,
+   "serving_g": 38.0,
+   "per_serving": {
+    "energy": 174.59,
+    "protein": 2.76,
+    "fat": 7.31,
+    "saturated_fat": 3.45,
+    "carbohydrates": 25.07,
+    "fiber": 2.05,
+    "sodium": 4.23
+   },
+   "ingredients": [
+    {
+     "name": "ragi",
+     "grams": 20.0,
+     "record": "Millet, raw"
+    },
+    {
+     "name": "jaggery",
+     "grams": 10.0,
+     "record": "Sugars, brown"
+    },
+    {
+     "name": "ghee",
+     "grams": 5.0,
+     "record": "Butter oil, anhydrous"
+    },
+    {
+     "name": "sesame",
+     "grams": 3.0,
+     "record": "Seeds, sesame seeds, whole, dried"
+    }
+   ],
+   "notes": [
+    "jaggery uses USDA brown sugar",
+    "ragi uses USDA millet"
+   ],
+   "allergens": [
+    "milk",
+    "sesame"
+   ],
+   "diet": "vegetarian"
+  },
+  {
+   "id": "sattu-drink",
+   "kind": "snack",
+   "name": "Sattu sharbat, salted",
+   "regions": [
+    "e",
+    "n"
+   ],
+   "unit": "glass",
+   "units": 1.0,
+   "prep_minutes": 5,
+   "article": "Sattu",
+   "tags": [
+    "drink"
+   ],
+   "group": "snack",
+   "traits": [],
+   "also": [],
+   "method": null,
+   "serving_g": 35.5,
+   "per_serving": {
+    "energy": 98.95,
+    "protein": 5.63,
+    "fat": 1.7,
+    "saturated_fat": 0.18,
+    "trans_fat": 0.0,
+    "carbohydrates": 15.14,
+    "fiber": 2.73,
+    "sugars": 2.95,
+    "sodium": 210.1
+   },
+   "ingredients": [
+    {
+     "name": "sattu",
+     "grams": 25.0,
+     "record": "Chickpea flour (besan)"
+    },
+    {
+     "name": "lemon juice",
+     "grams": 10.0,
+     "record": "Lemon juice, raw"
+    },
+    {
+     "name": "salt",
+     "grams": 0.5,
+     "record": "Salt, table"
+    }
+   ],
+   "notes": [
+    "sattu uses USDA chickpea flour"
+   ],
+   "allergens": [],
+   "diet": "vegan"
+  },
+  {
+   "id": "chaas-glass",
+   "kind": "snack",
+   "name": "Masala chaas",
+   "regions": [
+    "all"
+   ],
+   "unit": "glass",
+   "units": 1.0,
+   "prep_minutes": 5,
+   "article": "Chaas",
+   "tags": [
+    "dairy",
+    "drink"
+   ],
+   "group": "snack",
+   "traits": [],
+   "also": [],
+   "method": null,
+   "serving_g": 74.5,
+   "per_serving": {
+    "energy": 45.86,
+    "protein": 3.81,
+    "fat": 1.11,
+    "saturated_fat": 0.71,
+    "carbohydrates": 5.26,
+    "fiber": 0.27,
+    "sodium": 244.2
+   },
+   "ingredients": [
+    {
+     "name": "curd",
+     "grams": 70.0,
+     "record": "Yogurt, plain, low fat"
+    },
+    {
+     "name": "mint",
+     "grams": 4.0,
+     "record": "Spearmint, fresh"
+    },
+    {
+     "name": "salt",
+     "grams": 0.5,
+     "record": "Salt, table"
+    }
+   ],
+   "notes": [],
+   "allergens": [
+    "milk"
+   ],
+   "diet": "vegetarian"
+  },
+  {
+   "id": "haldi-milk",
+   "kind": "snack",
+   "name": "Haldi milk",
+   "regions": [
+    "all"
+   ],
+   "unit": "glass",
+   "units": 1.0,
+   "prep_minutes": 8,
+   "article": "Golden milk",
+   "tags": [
+    "dairy",
+    "drink"
+   ],
+   "group": "snack",
+   "traits": [],
+   "also": [],
+   "method": null,
+   "serving_g": 200.0,
+   "per_serving": {
+    "energy": 84.0,
+    "protein": 6.74,
+    "fat": 1.94,
+    "saturated_fat": 1.27,
+    "carbohydrates": 9.98,
+    "fiber": 0.0,
+    "sugars": 10.4,
+    "sodium": 88.0
+   },
+   "ingredients": [
+    {
+     "name": "milk",
+     "grams": 200.0,
+     "record": "Milk, lowfat, fluid, 1% milkfat, with added vitamin A and vitamin D"
+    }
+   ],
+   "notes": [],
+   "allergens": [
+    "milk"
+   ],
+   "diet": "vegetarian"
+  },
+  {
+   "id": "plain-milk",
+   "kind": "snack",
+   "name": "Warm milk",
+   "regions": [
+    "all"
+   ],
+   "unit": "glass",
+   "units": 1.0,
+   "prep_minutes": 3,
+   "article": "Milk",
+   "tags": [
+    "dairy",
+    "drink"
+   ],
+   "group": "snack",
+   "traits": [],
+   "also": [],
+   "method": null,
+   "serving_g": 200.0,
+   "per_serving": {
+    "energy": 84.0,
+    "protein": 6.74,
+    "fat": 1.94,
+    "saturated_fat": 1.27,
+    "carbohydrates": 9.98,
+    "fiber": 0.0,
+    "sugars": 10.4,
+    "sodium": 88.0
+   },
+   "ingredients": [
+    {
+     "name": "milk",
+     "grams": 200.0,
+     "record": "Milk, lowfat, fluid, 1% milkfat, with added vitamin A and vitamin D"
+    }
+   ],
+   "notes": [],
+   "allergens": [
+    "milk"
+   ],
+   "diet": "vegetarian"
+  },
+  {
+   "id": "fruit-chaat-bowl",
+   "kind": "snack",
+   "name": "Fruit chaat",
+   "regions": [
+    "all"
+   ],
+   "unit": "bowl",
+   "units": 1.0,
+   "prep_minutes": 10,
+   "article": "Fruit chaat",
+   "tags": [],
+   "group": "snack",
+   "traits": [],
+   "also": [],
+   "method": null,
+   "serving_g": 195.0,
+   "per_serving": {
+    "energy": 118.6,
+    "protein": 1.39,
+    "fat": 0.75,
+    "saturated_fat": 0.15,
+    "trans_fat": 0.0,
+    "carbohydrates": 29.84,
+    "fiber": 4.71,
+    "sugars": 20.05,
+    "sodium": 6.75
+   },
+   "ingredients": [
+    {
+     "name": "apple",
+     "grams": 60.0,
+     "record": "Apples, raw, with skin (Includes foods for USDA's Food Distribution Program)"
+    },
+    {
+     "name": "banana",
+     "grams": 40.0,
+     "record": "Bananas, raw"
+    },
+    {
+     "name": "papaya",
+     "grams": 60.0,
+     "record": "Papayas, raw"
+    },
+    {
+     "name": "pomegranate",
+     "grams": 30.0,
+     "record": "Pomegranates, raw"
+    },
+    {
+     "name": "lemon juice",
+     "grams": 5.0,
+     "record": "Lemon juice, raw"
+    }
+   ],
+   "notes": [],
+   "allergens": [],
+   "diet": "vegan"
+  },
+  {
+   "id": "corn-bhutta",
+   "kind": "snack",
+   "name": "Roasted bhutta with lemon",
+   "regions": [
+    "all"
+   ],
+   "unit": "cob",
+   "units": 1.0,
+   "prep_minutes": 10,
+   "article": "Bhutta",
+   "tags": [],
+   "group": "snack",
+   "traits": [],
+   "also": [],
+   "method": null,
+   "serving_g": 125.3,
+   "per_serving": {
+    "energy": 116.3,
+    "protein": 4.11,
+    "fat": 1.81,
+    "saturated_fat": 0.24,
+    "trans_fat": 0.0,
+    "carbohydrates": 25.54,
+    "fiber": 2.9,
+    "sugars": 5.57,
+    "sodium": 117.65
+   },
+   "ingredients": [
+    {
+     "name": "corn, boiled",
+     "grams": 120.0,
+     "record": "Corn, sweet, yellow, cooked, boiled, drained, without salt"
+    },
+    {
+     "name": "lemon juice",
+     "grams": 5.0,
+     "record": "Lemon juice, raw"
+    },
+    {
+     "name": "salt",
+     "grams": 0.3,
+     "record": "Salt, table"
+    }
+   ],
+   "notes": [],
+   "allergens": [],
+   "diet": "vegan"
+  },
+  {
+   "id": "vegetable-soup-cup",
+   "kind": "snack",
+   "name": "Vegetable soup",
+   "regions": [
+    "all"
+   ],
+   "unit": "bowl",
+   "units": 1.0,
+   "prep_minutes": 20,
+   "article": "Vegetable soup",
+   "tags": [],
+   "group": "snack",
+   "traits": [],
+   "also": [],
+   "method": null,
+   "serving_g": 160.8,
+   "per_serving": {
+    "energy": 43.0,
+    "protein": 2.03,
+    "fat": 0.31,
+    "saturated_fat": 0.06,
+    "trans_fat": 0.0,
+    "carbohydrates": 9.47,
+    "fiber": 2.85,
+    "sugars": 5.2,
+    "sodium": 341.3
+   },
+   "ingredients": [
+    {
+     "name": "carrot",
+     "grams": 30.0,
+     "record": "Carrots, raw"
+    },
+    {
+     "name": "cabbage",
+     "grams": 30.0,
+     "record": "Cabbage, raw"
+    },
+    {
+     "name": "tomato",
+     "grams": 60.0,
+     "record": "Tomatoes, red, ripe, raw, year round average"
+    },
+    {
+     "name": "onion",
+     "grams": 20.0,
+     "record": "Onions, raw"
+    },
+    {
+     "name": "mushroom",
+     "grams": 20.0,
+     "record": "Mushrooms, white, raw"
+    },
+    {
+     "name": "salt",
+     "grams": 0.8,
+     "record": "Salt, table"
+    }
+   ],
+   "notes": [],
+   "allergens": [],
+   "diet": "vegan"
+  },
+  {
+   "id": "moong-sprout-tikki",
+   "kind": "snack",
+   "name": "Sprouted moong tikki",
+   "regions": [
+    "n",
+    "w"
+   ],
+   "unit": "tikki",
+   "units": 2.0,
+   "prep_minutes": 25,
+   "article": "Tikki",
+   "tags": [],
+   "group": "snack",
+   "traits": [],
+   "also": [],
+   "method": null,
+   "serving_g": 115.5,
+   "per_serving": {
+    "energy": 94.0,
+    "protein": 2.94,
+    "fat": 5.17,
+    "saturated_fat": 0.56,
+    "carbohydrates": 10.75,
+    "fiber": 1.98,
+    "sugars": 3.57,
+    "sodium": 200.3
+   },
+   "ingredients": [
+    {
+     "name": "sprouted moong",
+     "grams": 80.0,
+     "record": "Mung beans, mature seeds, sprouted, raw"
+    },
+    {
+     "name": "potato, boiled",
+     "grams": 30.0,
+     "record": "Potatoes, boiled, cooked without skin, flesh, without salt"
+    },
+    {
+     "name": "oil",
+     "grams": 5.0,
+     "record": "Oil, sunflower, linoleic, (approx. 65%)"
+    },
+    {
+     "name": "salt",
+     "grams": 0.5,
+     "record": "Salt, table"
+    }
+   ],
+   "notes": [],
+   "allergens": [],
+   "diet": "vegan"
+  },
+  {
+   "id": "boiled-egg-two",
+   "kind": "snack",
+   "name": "Boiled eggs",
+   "regions": [
+    "all"
+   ],
+   "unit": "egg",
+   "units": 2.0,
+   "prep_minutes": 12,
+   "article": "Boiled egg",
+   "tags": [],
+   "group": "snack",
+   "traits": [],
+   "also": [],
+   "method": null,
+   "serving_g": 100.3,
+   "per_serving": {
+    "energy": 155.0,
+    "protein": 12.6,
+    "fat": 10.6,
+    "saturated_fat": 3.27,
+    "carbohydrates": 1.12,
+    "fiber": 0.0,
+    "sugars": 1.12,
+    "sodium": 240.4
+   },
+   "ingredients": [
+    {
+     "name": "egg",
+     "grams": 100.0,
+     "record": "Egg, whole, cooked, hard-boiled"
+    },
+    {
+     "name": "salt",
+     "grams": 0.3,
+     "record": "Salt, table"
+    }
+   ],
+   "notes": [],
+   "allergens": [
+    "egg"
+   ],
+   "diet": "egg"
+  },
+  {
+   "id": "paneer-tikka-cup",
+   "kind": "snack",
+   "name": "Paneer tikka",
+   "regions": [
+    "n"
+   ],
+   "unit": "piece",
+   "units": 5.0,
+   "prep_minutes": 25,
+   "article": "Paneer tikka",
+   "tags": [
+    "dairy"
+   ],
+   "group": "snack",
+   "traits": [],
+   "also": [],
+   "method": null,
+   "serving_g": 133.5,
+   "per_serving": {
+    "energy": 143.12,
+    "protein": 6.05,
+    "fat": 9.5,
+    "saturated_fat": 4.39,
+    "carbohydrates": 9.03,
+    "fiber": 0.85,
+    "sugars": 3.14,
+    "sodium": 275.7
+   },
+   "ingredients": [
+    {
+     "name": "paneer",
+     "grams": 60.0,
+     "record": "Cheese, ricotta, whole milk"
+    },
+    {
+     "name": "curd",
+     "grams": 20.0,
+     "record": "Yogurt, plain, low fat"
+    },
+    {
+     "name": "capsicum",
+     "grams": 30.0,
+     "record": "Peppers, sweet, green, raw"
+    },
+    {
+     "name": "onion",
+     "grams": 20.0,
+     "record": "Onions, raw"
+    },
+    {
+     "name": "oil",
+     "grams": 3.0,
+     "record": "Oil, sunflower, linoleic, (approx. 65%)"
+    },
+    {
+     "name": "salt",
+     "grams": 0.5,
+     "record": "Salt, table"
+    }
+   ],
+   "notes": [
+    "paneer uses USDA whole-milk ricotta, which is moister than paneer"
+   ],
+   "allergens": [
+    "milk"
+   ],
+   "diet": "vegetarian"
+  }
+ ]
+}
