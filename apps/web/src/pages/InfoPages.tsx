@@ -21,8 +21,9 @@ const External = ({ href, children }: { href: string; children: ReactNode }) => 
 export function AboutPage() {
   return (
     <InfoPage title="About Parakh">
-      <p>Parakh helps you read packaged food sold in India: ingredients, nutrition, allergens and additives, with where each record came from.</p>
-      <p>The catalogue is community data. Some records are incomplete or out of date, and most have not been checked against the pack. Parakh gives no overall health score and is not medical advice.</p>
+      <p>Parakh helps you read packaged food sold in India, choose better, and plan what you eat. Every product record says where it came from.</p>
+      <p>You can search products or scan a barcode or label, see what to watch in them, find better food choices, compare and save them, follow a diet plan with reminders and progress, and read daily food news and label guides.</p>
+      <p>The catalogue is community data. Some records are incomplete or out of date, and most have not been checked against the pack. Parakh gives no overall health score and is not medical advice. No doctor or dietitian has reviewed the diet plans or food suggestions.</p>
       <p><Link to="/methodology">Read about our sources and methods</Link></p>
       {CONTACT_EMAIL && <p>Feedback and corrections: <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></p>}
     </InfoPage>
@@ -42,9 +43,19 @@ export function MethodologyPage() {
       <p>Daily values are FSSAI’s. “High” and “Medium” follow <External href="https://www.gov.uk/government/publications/front-of-pack-nutrition-labelling-guidance">UK front-of-pack bands</External>, which are not Indian law. Missing values are shown as missing, never as zero.</p>
       <h2>Better food choices</h2>
       <p>We look at what a product is medium or high in (sugars, salt, fat, saturated fat) and whether it is low in fibre, and at what the food is used for. Substitutes can be another kind of food: a quick meal for instant noodles, water for a soft drink. A substitute must improve at least one of those points without a large disadvantage, and trade-offs are listed. There is no health score. Suggestions are chosen to share the eating experience (sweet, crunchy, warm, cold) and to differ from one another, so you can set your diet and ask for other ideas.</p>
-      <p>Packaged products are compared per 100 g or 100 ml, using community records from Open Food Facts. Unpackaged foods and simple meals are compared serving for serving, using <External href="https://fdc.nal.usda.gov/">USDA FoodData Central</External> values; a meal is the sum of its stated ingredients, without added salt. Foods we have no reliable figures for are shown as ideas only. These suggestions have not been reviewed by a dietitian.</p>
+      <p>Packaged products are compared per 100 g or 100 ml, using community records from Open Food Facts. Unpackaged foods and simple meals are compared serving for serving, using <External href="https://fdc.nal.usda.gov/">USDA FoodData Central</External> values; a meal is the sum of its stated ingredients, including the salt, oil and sugar listed. Foods we have no reliable figures for are shown as ideas only. These suggestions have not been reviewed by a dietitian.</p>
       <h2>Diet plan</h2>
-      <p>Energy comes from the ICMR-NIN 2020 figures per kilogram of body weight, protein from its 0.83 g per kg, and limits from the World Health Organization. Meals are picked by fixed rules from our food list, whose values come from USDA. No doctor or dietitian has reviewed these plans. Plans are adjusted for diabetes, high blood pressure, high cholesterol or heart disease, fatty liver, pregnancy and breastfeeding. No plan is generated for under-18s, kidney disease, cirrhosis, eating disorders or other conditions.</p>
+      <p>Meals are picked by fixed rules from our food list, whose values come from USDA, so they are estimates. No doctor or dietitian has reviewed these plans.</p>
+      <ul>
+        <li><b>Energy:</b> <External href="https://www.nin.res.in/rdabook/brief_note.pdf">ICMR-NIN 2020</External> figures per kilogram of body weight, adjusted for your goal.</li>
+        <li><b>Protein:</b> 0.83 g per kg (ICMR-NIN), or 1.4 g per kg when building muscle (<External href="https://pubmed.ncbi.nlm.nih.gov/26920240/">sports nutrition position statement, 2016</External>).</li>
+        <li><b>Limits:</b> <External href="https://www.who.int/news-room/fact-sheets/detail/healthy-diet">World Health Organization</External> figures for fats and free sugars, and under 2000 mg of sodium a day. Recipes are planned with half the usual salt.</li>
+        <li><b>Food groups:</b> ICMR-NIN’s “My Plate for the Day”.</li>
+        <li><b>Conditions:</b> diabetes, high blood pressure, high cholesterol or heart disease, fatty liver (<External href="https://www.niddk.nih.gov/health-information/liver-disease/nafld-nash/eating-diet-nutrition">US NIDDK</External>), pregnancy (<External href="https://www.nhs.uk/pregnancy/keeping-well/foods-to-avoid/">NHS food safety</External>, ICMR-NIN energy and protein) and breastfeeding.</li>
+        <li><b>Not planned:</b> under-18s, kidney disease, cirrhosis, eating disorders, serious digestive or other conditions. You can still add your own meals and get reminders.</li>
+      </ul>
+      <h2>Reminders</h2>
+      <p>Reminders appear in the app, and as browser notifications if you turn them on. A meal can be marked done only once its time has come.</p>
       <h2>Aisles</h2>
       <p>Products are sorted into aisles by keywords in their category and name. This is for browsing only; some products are unsorted or may sit in the wrong aisle.</p>
       <h2>News</h2>
@@ -86,7 +97,7 @@ export function TermsPage() {
   return (
     <InfoPage title="Terms of use" draft>
       <h2>Information, not advice</h2>
-      <p>Parakh shows label information for general awareness. It is not medical or dietary advice. Check the pack before relying on anything, especially for allergies.</p>
+      <p>Parakh shows label information, food suggestions and diet plans for general awareness. None of it is medical or dietary advice, and no doctor or dietitian has reviewed it. Check the pack before relying on anything, especially for allergies. Do not rely on reminders for medicine or urgent care.</p>
       <h2>Accuracy</h2>
       <p>Records come from community sources and automated reading of photos. They may be wrong, incomplete or out of date.</p>
       <h2>Your uploads</h2>
@@ -105,7 +116,7 @@ export function AccountDeletionPage() {
         <li>Open <Link to="/account">Account &amp; privacy</Link>, also in the menu under your initial.</li>
         <li>Enter your password, confirm, and choose “Delete my account”.</li>
       </ol>
-      <p>This permanently removes your account, stored label photos, scans, extracted text, corrections, saved products and history. Shared catalogue entries are not affected. Records a reviewer independently verified may be kept without any link to you. Backups may hold copies until they expire.</p>
+      <p>This permanently removes your account, stored label photos, scans, extracted text, corrections, saved products, history, and your diet details, meals and reminders. Shared catalogue entries are not affected. Records a reviewer independently verified may be kept without any link to you. Backups may hold copies until they expire.</p>
       <p>Lists kept in a browser without an account are removed by clearing that browser’s site data.</p>
     </InfoPage>
   );

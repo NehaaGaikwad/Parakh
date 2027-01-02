@@ -156,8 +156,8 @@ export function Layout({ children }: { children: ReactNode }) {
       <TabBar />
       <footer className="site-footer">
         <div className="wrap footer-grid">
-          <div><Link className="brand footer-brand" to="/"><Brand /></Link><p>Evidence-led label information for packaged food in India.</p></div>
-          <div><b>Explore</b><Link to="/products">All products</Link><Link to="/compare">Compare</Link><Link to="/insights">Label insights</Link></div>
+          <div><Link className="brand footer-brand" to="/"><Brand /></Link><p>Label information, better choices and meal planning for food in India.</p></div>
+          <div><b>Explore</b><Link to="/products">All products</Link><Link to="/scan">Scan</Link><Link to="/diet">Diet plan</Link><Link to="/compare">Compare</Link><Link to="/insights">Label insights</Link></div>
           <div><b>Parakh</b><Link to="/about">About Parakh</Link><Link to="/methodology">Data sources &amp; methodology</Link>{CONTACT_EMAIL && <a href={`mailto:${CONTACT_EMAIL}`}>Contact &amp; feedback</a>}</div>
           <div><b>Your data</b><Link to="/privacy">Privacy policy</Link><Link to="/terms">Terms of use</Link><Link to="/account-deletion">Account deletion</Link></div>
           <div><b>Good to know</b><p>Catalogue records are community data and have not been checked against the pack. Always read the label; this is not medical advice.</p></div>

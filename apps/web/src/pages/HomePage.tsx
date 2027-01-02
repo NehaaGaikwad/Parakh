@@ -50,7 +50,7 @@ export function HomePage() {
         <div className="hero-copy">
           <span className="eyebrow">Know your food</span>
           <h1>See what’s really inside the pack</h1>
-          <p>Understand ingredients, nutrition, allergens and additives in packaged foods sold in India, with transparent sources and evidence.</p>
+          <p>Understand ingredients, nutrition, allergens and additives in packaged foods sold in India, find better choices, and plan your meals with reminders.</p>
           <div className="actions">
             <Link className="primary-button" to="/scan"><Icon name="scan" /> Scan a product</Link>
             <Link className="ghost-button" to="/products">Browse the catalogue <Icon name="arrow" size={16} /></Link>
@@ -96,9 +96,9 @@ export function HomePage() {
       </section>
 
       <section className="block steps" aria-label="How Parakh works">
-        <div><span>1</span><h3>Find it</h3><p>Search by name or brand, or point your camera at the barcode.</p></div>
-        <div><span>2</span><h3>Read it clearly</h3><p>Explore nutrition, ingredients, allergens and additives, with their sources and verification status.</p></div>
-        <div><span>3</span><h3>Choose with context</h3><p>Put two products side by side. Parakh compares like with like and gives no made-up health score.</p></div>
+        <div><span>1</span><h3>Find it</h3><p>Search by name or brand, browse by aisle, scan the barcode, or upload a label photo.</p></div>
+        <div><span>2</span><h3>Read it clearly</h3><p>See nutrition, ingredients, allergens and additives, what to watch, and where each record came from.</p></div>
+        <div><span>3</span><h3>Choose and plan</h3><p>See better alternatives, compare and save products, or build a meal plan with reminders and progress. Parakh gives no made-up health score.</p></div>
       </section>
 
       {recent.length > 0 && (
