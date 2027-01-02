@@ -496,3 +496,12 @@ tbody tr:last-child > * { border-bottom: 0; }
 .swap-concerns b { padding: 4px 11px; border-radius: 999px; background: var(--saffron-soft); color: #8a3f10; font-size: 12.5px; }
 .swap-table summary { cursor: pointer; font-size: 13px; font-weight: 650; color: var(--forest); }
 .swap-body tr.higher td:first-of-type { color: #8a3f10; font-weight: 750; }
+.swap-controls { display: flex; flex-wrap: wrap; gap: 14px; margin: 0 0 12px; font-size: 13px; }
+.swap-controls label { display: flex; align-items: center; gap: 8px; }
+.swap-controls select { padding: 7px 10px; border: 1px solid var(--line); border-radius: 999px; background: var(--card); color: var(--ink); font: inherit; }
+.swap-more { margin: 16px 0 8px; align-items: center; }
+.food-page { display: grid; gap: 24px; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: start; }
+.food-page img { width: 100%; border-radius: var(--radius); border: 1px solid var(--line); }
+.food-page table { width: 100%; }
+.food-page th, .food-page td { text-align: left; padding: 7px 4px; border-bottom: 1px solid var(--line); }
+@media (max-width: 760px) { .food-page { grid-template-columns: 1fr; } }

@@ -1,9 +1,4 @@
 {
- "vegetable-dalia": {
-  "author": "Myself",
-  "license": "CC BY-SA 3.0",
-  "source": "https://commons.wikimedia.org/wiki/File:Bulgur.jpg"
- },
  "vegetable-poha": {
   "author": "Darshandkt",
   "license": "CC BY-SA 4.0",
@@ -18,11 +13,6 @@
   "author": "Cajsa Lilliehook from Portland",
   "license": "CC BY-SA 2.0",
   "source": "https://commons.wikimedia.org/wiki/File:Chickpea_Chop_Salad_(9484308160).jpg"
- },
- "moong-chaat": {
-  "author": "Kumawat10",
-  "license": "CC BY-SA 4.0",
-  "source": "https://commons.wikimedia.org/wiki/File:Sprouts_Salad_with_Corn.JPG"
  },
  "roasted-makhana": {
   "author": "FacetsOfNonStickPans",
@@ -63,11 +53,6 @@
   "author": "Gandydancer",
   "license": "CC BY-SA 3.0",
   "source": "https://commons.wikimedia.org/wiki/File:Veggie_platter.jpg"
- },
- "sweet-potato": {
-  "author": "Llez",
-  "license": "CC BY-SA 3.0",
-  "source": "https://commons.wikimedia.org/wiki/File:Ipomoea_batatas_006.JPG"
  },
  "plain-curd": {
   "author": "Goumisao",
@@ -139,9 +124,349 @@
   "license": "CC0",
   "source": "https://commons.wikimedia.org/wiki/File:Roasted_chickpeas.jpg"
  },
- "vegetable-oats": {
-  "author": "en:user:Hankwang",
+ "vegetable-upma": {
+  "author": "Thamizhpparithi Maari",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:A_photo_of_Upma.jpg"
+ },
+ "idli-sambar": {
+  "author": "Soumya dey at English Wikipedia",
+  "license": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Idli_Sambar.JPG"
+ },
+ "moong-khichdi": {
+  "author": "Rpande",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Dall_Khichdi.jpg"
+ },
+ "dal-roti": {
+  "author": "GracinhaMarco Abundo",
+  "license": "CC BY 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Vegetarian_Curry.jpeg"
+ },
+ "rajma-rice": {
+  "author": "Barthateslisa",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/w/index.php?curid=39988246"
+ },
+ "vegetable-sandwich": {
+  "author": "Kanikatwl",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Vegetable_sandwiches.jpg"
+ },
+ "egg-vegetables": {
+  "author": "HaJunkiyada",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Liat_Portal_for_Foodie_Disorder_-_Cheese_burekas_with_tabbouleh_and_boiled_egg.jpg"
+ },
+ "chicken-salad": {
+  "author": "Prayitno / Thank you for (12 millions +) view from Los Angeles, USA",
+  "license": "CC BY 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Caesar_Salad_%26_Grilled_Chicken_(30548011308).jpg"
+ },
+ "clear-soup": {
+  "author": "Jennifer",
+  "license": "CC BY 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Vegetable_udon_noodle_soup.jpg"
+ },
+ "roasted-chickpeas": {
+  "author": "Physicistjedi",
   "license": "Public domain",
-  "source": "https://commons.wikimedia.org/wiki/File:Rolled_oats.jpg"
+  "source": "https://commons.wikimedia.org/wiki/File:Leblebi.jpg"
+ },
+ "sprouts-chaat": {
+  "author": "Unknown",
+  "license": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Organic_mixed_beans_shoots.jpg"
+ },
+ "corn-chaat": {
+  "author": "Panochahumedalegend",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Esquites_(1).jpg"
+ },
+ "pumpkin-seeds": {
+  "author": "Dmitry Makeev",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Pepita_de_calabaza.jpg"
+ },
+ "edamame": {
+  "author": "Tammy Green (aka Zesmerelda) from Chicago Upscale Dining + Lounge Republic Pan-Asian Restaurant [1] ",
+  "license": "CC BY-SA 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Edamame_by_Zesmerelda_in_Chicago.jpg"
+ },
+ "murmura-bhel": {
+  "author": "Barry Pousman from New York, NY",
+  "license": "CC BY 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Behael_Puri_(6105489342).jpg"
+ },
+ "kachumber": {
+  "author": "Charles Haynes",
+  "license": "CC BY-SA 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Kachumbari.jpg"
+ },
+ "carrot-salad": {
+  "author": "Melinda",
+  "license": "CC BY-SA 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Nest_of_Carrot_Salad,_by_LadyofProcrastination.jpg"
+ },
+ "rajma-salad": {
+  "author": "Paul Goyette",
+  "license": "CC BY-SA 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Colourful_bean_salad.jpg"
+ },
+ "watermelon": {
+  "author": "Fred Hsu (Wikipedia:User:Fred Hsu on en.wikipedia)",
+  "license": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Taiwan_2009_Tainan_City_Organic_Farm_Watermelon_FRD_7962.jpg"
+ },
+ "pomegranate": {
+  "author": "Augustus Binu : flickr",
+  "license": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Pomegranate_Juice_(2019).jpg"
+ },
+ "mango": {
+  "author": "Ivar Leidus",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Mangos_-_single_and_halved.jpg"
+ },
+ "sapota": {
+  "author": "The original uploader was Sugeesh at Malayalam Wikipedia.",
+  "license": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:%E0%B4%B8%E0%B4%AA%E0%B5%8D%E0%B4%AA%E0%B5%8B%E0%B4%9F%E0%B5%8D%E0%B4%9F.jpg"
+ },
+ "pineapple": {
+  "author": "Judgefloro",
+  "license": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:0907Cuisine_food_in_Bulacan_29.jpg"
+ },
+ "pear": {
+  "author": "Keith Weller",
+  "license": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Pears.jpg"
+ },
+ "grapes": {
+  "author": "Vyacheslav Argenberg",
+  "license": "CC BY 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Grapes,_Rostov-on-Don,_Russia.jpg"
+ },
+ "strawberries": {
+  "author": "Ivar Leidus",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Garden_strawberry_(Fragaria_%C3%97_ananassa)_single2.jpg"
+ },
+ "fruit-bowl": {
+  "author": "dnm",
+  "license": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Fruktsallad_(Fruit_salad).jpg"
+ },
+ "pistachios": {
+  "author": "THOR",
+  "license": "CC BY 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Pistachio_vera.jpg"
+ },
+ "cashews": {
+  "author": "Juan Emilio Prades Bel",
+  "license": "CC BY 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Anacardos,_frutos_secos.jpg"
+ },
+ "dates-almonds": {
+  "author": "Gilabrand (talk)",
+  "license": "CC BY 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:DriedfruitS.jpg"
+ },
+ "figs-walnuts": {
+  "author": "Ole Palnatoke Andersen",
+  "license": "CC BY-SA 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:2014-01-04-Figen_(11748534465).jpg"
+ },
+ "raisins-peanuts": {
+  "author": "Paweł Kuźniar (Jojo_1, Jojo)",
+  "license": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Raisins_01.jpg"
+ },
+ "til-jaggery-free": {
+  "author": "Khalid Mahmood",
+  "license": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Gachak.JPG"
+ },
+ "fruit-yogurt": {
+  "author": "Fredericknoronha",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Frugurt,_yoghurt_made_with_fruits.JPG"
+ },
+ "shrikhand-fruit": {
+  "author": "Secretlondon",
+  "license": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Shrikhand_london_kastoori.jpg"
+ },
+ "choco-banana-ice": {
+  "author": "stu_spivack",
+  "license": "CC BY-SA 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Chocolate_malt_ice_cream.jpg"
+ },
+ "frozen-yogurt": {
+  "author": "stu_spivack",
+  "license": "CC BY-SA 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Banana_frozen_yogurt_and_strawberry_sorbet_swirl_(105027720).jpg"
+ },
+ "baked-apple": {
+  "author": "Alabama Extension",
+  "license": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Hot_and_Sweet_Baked_Apples_-_50495578482.jpg"
+ },
+ "moong-bowl": {
+  "author": "Ivar Leidus",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Mung_beans_(Vigna_radiata).jpg"
+ },
+ "curd-mint-dip": {
+  "author": "Sonia Goyal",
+  "license": "CC BY-SA 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Cucumber-raita.jpg"
+ },
+ "peanut-chutney": {
+  "author": "Gunawan Kartapranata",
+  "license": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Pecel_Solo.JPG"
+ },
+ "tomato-chutney": {
+  "author": "Shashimangu",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Tomato_Chutney.jpg"
+ },
+ "mashed-fruit-spread": {
+  "author": "毒島みるく",
+  "license": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Fruits_jam_variants.jpg"
+ },
+ "mint-water": {
+  "author": "HarshLight",
+  "license": "CC BY 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Lemonade_-_27682817724.jpg"
+ },
+ "iced-tea": {
+  "author": "Melissa Doroquez",
+  "license": "CC BY-SA 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Iced_Tea_from_flickr.jpg"
+ },
+ "green-tea": {
+  "author": "Alessandro Martini",
+  "license": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Green_tea_3_appearances.jpg"
+ },
+ "black-coffee": {
+  "author": "Bex Walton",
+  "license": "CC BY 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Latte_and_dark_coffee.jpg"
+ },
+ "jeera-water": {
+  "author": "Miansari66",
+  "license": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Jal_Jeera.JPG"
+ },
+ "banana-milk": {
+  "author": "Renee Comet (Photographer)",
+  "license": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Strawberry_milk_shake_(cropped).jpg"
+ },
+ "cocoa-milk": {
+  "author": "|| UggBoy♥UggGirl || PHOTO || WORLD || TRAVEL ||",
+  "license": "CC BY 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:After_The_St._Patrick%27s_Parade_Late_Lunch_@_Lemon,_Dawson_Street,_Dublin,_Rep._Of_Ireland_A_Fine_Tradition!_(6992614913).jpg"
+ },
+ "fruit-lassi": {
+  "author": "Raksanand",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Salt_lassi.jpg"
+ },
+ "moong-chilla": {
+  "author": "ukanda",
+  "license": "CC BY 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Pesarattu_and_Ginger_chutney.jpg"
+ },
+ "sundal": {
+  "author": "Madhavan M murugaiyan",
+  "license": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Sundal_pori.jpg"
+ },
+ "masala-popcorn": {
+  "author": "Oredgieno",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Oranges_and_popcorn_in_tajin.jpg"
+ },
+ "beet-salad": {
+  "author": "ponafotkas from Kiev, Ukraine",
+  "license": "CC BY-SA 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Beetroot_salad_(5938226398).jpg"
+ },
+ "tofu-bhurji": {
+  "author": "Bart Everson",
+  "license": "CC BY 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Tofu_Scramble_in_New_Orleans.jpg"
+ },
+ "besan-chilla": {
+  "author": "Mdsmds0",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Gram_flour_Chilla_(Besan_ka_Cheela).JPG"
+ },
+ "banana-nice-cream": {
+  "author": "Lablascovegmenu from London",
+  "license": "CC BY 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Homemade_raw_vegan_banana_ice_cream_(7440234274).jpg"
+ },
+ "jamun": {
+  "author": "Ghanashyam003",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Jamun_Java_plum.jpg"
+ },
+ "kiwi": {
+  "author": "Ivar Leidus",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Kiwifruit_cross_section.jpg"
+ },
+ "quinoa-bowl": {
+  "author": "Geoff Peters from Vancouver, BC, Canada",
+  "license": "CC BY 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Quinoa_Salad_(5045982815).jpg"
+ },
+ "banana-peanut": {
+  "author": "Daderot",
+  "license": "CC0",
+  "source": "https://commons.wikimedia.org/wiki/File:Peanut_butter_and_banana_on_toasted_homemade_bread_-_Massachusetts.jpg"
+ },
+ "vegetable-oats": {
+  "author": "Keypunch",
+  "license": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Bowl_of_porridge_with_spoon.jpg"
+ },
+ "muskmelon": {
+  "author": "USDA photo by Scott Bauer. Image Number K7355-11.",
+  "license": "Public domain",
+  "source": "https://commons.wikimedia.org/wiki/File:Cucumis_melo_var._reticulatus_(photo_by_Scott_Bauer).jpg"
+ },
+ "date-cocoa-bites": {
+  "author": "David Leggett",
+  "license": "CC BY 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Truffles_with_nuts_and_chocolate_dusting_in_detail.jpg"
+ },
+ "watermelon-popsicle": {
+  "author": "P1898",
+  "license": "CC BY 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Picol%C3%A9_2026-08-07_fruit_pops_Philippines.jpg"
+ },
+ "sweet-potato-chips": {
+  "author": "Sanjay Acharya",
+  "license": "CC BY-SA 3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Sweet_Potato_Fries.jpg"
+ },
+ "vegetable-dalia": {
+  "author": "Jerry Pank",
+  "license": "CC BY 2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Bulgur_wheat_salad.jpg"
+ },
+ "papaya": {
+  "author": "Rodrigo.Argenton",
+  "license": "CC BY-SA 4.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Mam%C3%A3o_papaia_em_fundo_preto.jpg"
  }
 }

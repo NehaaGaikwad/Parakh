@@ -46,13 +46,21 @@ type SwapBase = {
   portion: string | null; basis: string | null; allergens: string; verification: string; source: { label: string; url: string } | null;
 };
 export type ProductSwap = SwapBase & { kind: "product"; product: DiscoveryProduct };
-export type FoodSwap = SwapBase & { kind: "food"; also: string[]; preparation: string; image: string | null; image_credit: { author: string; license: string; source: string } | null };
+export type ImageCredit = { author: string; license: string; source: string };
+export type FoodSwap = SwapBase & { kind: "food"; also: string[]; prep_minutes: number | null; serving: string | null; image: string | null; image_credit: ImageCredit | null };
 export type Swap = ProductSwap | FoodSwap;
 export type SwapResponse = {
   status: "found" | "none" | "no_concern" | "insufficient" | "unsupported"; message: string | null; role: string | null; basis: string | null;
   concerns: { nutrient: string; label: string; level: string; value: number; unit: string }[];
-  confidence: { level: "pack_photo" | "community"; text: string }; avoid: string[];
-  better: ProductSwap[]; options: ProductSwap[]; homemade: FoodSwap[];
+  confidence: { level: "pack_photo" | "community"; text: string }; avoid: string[]; diet: string | null; occasion: string | null; more: boolean;
+  groups: { key: string; title: string; cards: Swap[] }[];
+};
+export type SwapOptions = { avoid?: string[]; diet?: string; occasion?: string; seen?: string[] };
+export type FoodDetail = {
+  id: string; name: string; also: string[]; group: string; method: string; prep_minutes: number | null; serving_g: number | null;
+  ingredients: { name: string; grams: number; fdc_id: number | null; record: string | null }[];
+  per_serving: Record<string, number>; added: { salt: number; sugar: number; oil: number }; diet: string; verification: string;
+  allergen_text: string; image: string | null; image_credit: ImageCredit | null; source: { label: string; url: string } | null;
 };
 export type NewsItem = { title: string; url: string; source: string; published: string; category: string };
 export type NewsResponse = { updated_at: string | null; items: NewsItem[] };
@@ -179,7 +187,16 @@ export class ApiClient {
     const params = new URLSearchParams({ q, aisle, sort, basis, page: String(page), page_size: String(pageSize) });
     return this.json<BrowseResponse>(`/products?${params}`);
   }
-  findSwaps(barcode: string, avoid: string[] = []): Promise<SwapResponse> { return this.json<SwapResponse>(`/products/barcode/${encodeURIComponent(barcode)}/swaps?avoid=${avoid.join(",")}`); }
+  findSwaps(barcode: string, options: SwapOptions = {}): Promise<SwapResponse> {
+    const query = new URLSearchParams();
+    if (options.avoid?.length) query.set("avoid", options.avoid.join(","));
+    if (options.diet) query.set("diet", options.diet);
+    if (options.occasion) query.set("occasion", options.occasion);
+    // The most recent ids are enough, and keep the address a sensible length.
+    if (options.seen?.length) query.set("seen", options.seen.slice(-80).join(","));
+    return this.json<SwapResponse>(`/products/barcode/${encodeURIComponent(barcode)}/swaps?${query}`);
+  }
+  getFood(id: string): Promise<FoodDetail> { return this.json<FoodDetail>(`/foods/${encodeURIComponent(id)}`); }
   latestNews(): Promise<NewsResponse> { return this.json<NewsResponse>("/insights/news"); }
   listAisles(): Promise<AisleList> { return this.json<AisleList>("/products/aisles"); }
   async searchProducts(query: string): Promise<ProductSearchResponse> {

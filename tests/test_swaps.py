@@ -16,7 +16,7 @@ from parakh_api.bundled_catalogue import BundledCatalogue, load_bundled_catalogu
 from parakh_api.catalogue import DiscoveryProduct, IndiaFirstCatalogueProvider, OpenFoodFactsProvider  # noqa: E402
 from parakh_api.main import app  # noqa: E402
 from parakh_api.nutrition import MeasurementBasis, normalize_nutrition  # noqa: E402
-from parakh_api.swaps import classify, compare, concerns, find_swaps, food_library, reliable_values  # noqa: E402
+from parakh_api.swaps import SwapContext, classify, compare, concerns, find_swaps, food_library, offers, reliable_values  # noqa: E402
 
 SNACK = {"energy": 500, "fat": 25, "saturated_fat": 10, "carbohydrates": 60, "protein": 7, "sugars": 3, "sodium": 0.8}
 
@@ -35,12 +35,16 @@ def product(barcode: str, name: str, *, category: str = "Crisps", aisle: str = "
     )
 
 
-def swaps(selected: DiscoveryProduct, *others: DiscoveryProduct, **options) -> dict:
-    return find_swaps(BundledCatalogue((selected, *others), "test"), selected, **options)
+def swaps(selected: DiscoveryProduct, *others: DiscoveryProduct, **context) -> dict:
+    return find_swaps(BundledCatalogue((selected, *others), "test"), selected, context=SwapContext(**context))
 
 
-def names(result: dict, *buckets: str) -> list[str]:
-    return [item["name"] for bucket in buckets or ("better", "options") for item in result[bucket]]
+def cards(result: dict, kind: str | None = None) -> list[dict]:
+    return [card for group in result["groups"] for card in group["cards"] if kind in (None, card["kind"])]
+
+
+def names(result: dict, kind: str = "product") -> list[str]:
+    return [card["name"] for card in cards(result, kind)]
 
 
 CHIPS = product("1", "Salted chips")
@@ -71,15 +75,15 @@ class ConcernTests(unittest.TestCase):
         bad = product("1", "Mystery chips", sodium=None, saturated_fat=None, fat=None, sugars=None)
         result = swaps(bad, CHANA)
         self.assertEqual((result["status"], names(result)), ("insufficient", []))
-        self.assertTrue(result["homemade"])
-        self.assertTrue(all(item["badge"] == "idea" and not item["advantages"] for item in result["homemade"]))
+        self.assertTrue(cards(result, "food"))
+        self.assertTrue(all(item["badge"] == "idea" and not item["advantages"] for item in cards(result)))
 
 
 class SubstitutionTests(unittest.TestCase):
     def test_a_snack_is_answered_with_a_different_food_not_another_of_itself(self) -> None:
         result = swaps(CHIPS, CHANA, OTHER_CHIPS)
         self.assertEqual(names(result), ["Roasted chana"])
-        self.assertEqual(result["better"][0]["badge"], "better")
+        self.assertEqual(cards(result, "product")[0]["badge"], "better")
 
     def test_the_same_brand_is_never_the_answer(self) -> None:
         same = product("2", "Roasted chana", category="Chickpeas", aisle="staples", brand="Maker B", sodium=0.05, saturated_fat=0.6, fat=5, energy=360, protein=20, carbohydrates=58)
@@ -89,8 +93,9 @@ class SubstitutionTests(unittest.TestCase):
         lighter = paneer("2", "Low fat paneer", saturated_fat=5, fat=8, energy=170, protein=22)
         saltier = paneer("3", "Soft paneer slim", saturated_fat=6, fat=10, energy=190, sodium=0.4, protein=12)
         result = swaps(paneer("1", "Malai paneer"), lighter, saltier)
-        self.assertEqual(names(result, "better"), ["Low fat paneer"])
-        self.assertNotIn("Soft paneer slim", names(result, "better"))
+        badges = {card["name"]: card["badge"] for card in cards(result, "product")}
+        self.assertEqual(badges["Low fat paneer"], "better")
+        self.assertNotEqual(badges.get("Soft paneer slim"), "better")
 
     def test_a_large_disadvantage_rules_a_food_out(self) -> None:
         self.assertEqual(compare({"sodium": 800, "sugars": 3}, {"sodium": 200, "sugars": 30}, {"sodium"}, drink=False), "disadvantage")
@@ -102,12 +107,12 @@ class SubstitutionTests(unittest.TestCase):
         self.assertFalse(result.fit)
 
     def test_sodium_is_counted_once_and_salt_is_not_compared(self) -> None:
-        (item,) = swaps(CHIPS, CHANA)["better"]
+        (item,) = cards(swaps(CHIPS, CHANA), "product")
         self.assertEqual([row["nutrient"] for row in item["comparisons"]].count("sodium"), 1)
         self.assertNotIn("salt", [row["nutrient"] for row in item["comparisons"]])
 
     def test_total_sugars_never_become_added_sugars(self) -> None:
-        (item,) = swaps(CHIPS, CHANA)["better"]
+        (item,) = cards(swaps(CHIPS, CHANA), "product")
         self.assertNotIn("added_sugars", [row["nutrient"] for row in item["comparisons"]])
 
     def test_contradictory_records_are_rejected(self) -> None:
@@ -118,12 +123,12 @@ class SubstitutionTests(unittest.TestCase):
 class AllergenTests(unittest.TestCase):
     def test_an_avoided_allergen_and_unknown_allergens_are_both_left_out(self) -> None:
         peanut = product("3", "Roasted peanuts", category="Peanuts", aisle="snacks", sodium=0.05, saturated_fat=3, fat=20, energy=400, protein=25, carbohydrates=20, ingredients=("peanuts",))
-        result = swaps(CHIPS, CHANA, peanut, avoid={"peanuts"})
+        result = swaps(CHIPS, CHANA, peanut, avoid=frozenset({"peanuts"}))
         self.assertEqual(names(result), [])  # CHANA declares no allergens at all, so it cannot be offered
-        self.assertNotIn("roasted-peanuts", [item["id"] for item in result["homemade"]])
+        self.assertNotIn("roasted-peanuts", [item["id"] for item in cards(result)])
 
     def test_absent_allergens_are_never_called_free(self) -> None:
-        (item,) = swaps(CHIPS, CHANA)["better"]
+        (item,) = cards(swaps(CHIPS, CHANA), "product")
         self.assertIn("unavailable", item["allergens"])
         self.assertNotIn("free", item["allergens"].casefold())
 
@@ -144,54 +149,103 @@ class LibraryTests(unittest.TestCase):
             self.assertIn(path.stem, library["credits"])
 
 
+FAMILIES_TESTED = ("instant_noodles", "savoury_snack", "sweet_biscuit", "chocolate", "ice_cream", "soft_drink", "juice", "paneer", "cereal", "ketchup", "bar")
+
+
 class CatalogueTests(unittest.TestCase):
     """General properties over real records of many kinds, not fixed product mappings."""
 
     @classmethod
     def setUpClass(cls) -> None:
-        catalogue = load_bundled_catalogue()
+        cls.catalogue = load_bundled_catalogue()
         cls.results = []
-        wanted = ("instant_noodles", "savoury_snack", "sweet_biscuit", "chocolate", "soft_drink", "paneer", "milk", "cereal", "juice", "ketchup", "bar")
         seen: dict[str, int] = {}
-        for item in sorted(catalogue.products, key=lambda entry: (-entry.popularity, entry.barcode)):
+        for item in sorted(cls.catalogue.products, key=lambda entry: (-entry.popularity, entry.barcode)):
             kind = classify(item)
-            if kind and seen.get(kind[1], 0) < 5 and kind[1] in wanted:
-                result = find_swaps(catalogue, item)
+            if kind and kind[1] in FAMILIES_TESTED and seen.get(kind[1], 0) < 6:
+                result = find_swaps(cls.catalogue, item)
                 if result["status"] == "found":
                     seen[kind[1]] = seen.get(kind[1], 0) + 1
                     cls.results.append((item, kind, result))
 
-    def kinds(self, family: str) -> set[str]:
-        return {card["category"] for _, kind, result in self.results if kind[1] == family for bucket in ("better", "options") for card in result[bucket]}
+    def suggested(self, family: str) -> set[str]:
+        return {card["id"] for _, kind, result in self.results if kind[1] == family for card in cards(result)}
 
-    def test_meals_snacks_and_drinks_cross_into_other_kinds_of_food(self) -> None:
-        self.assertTrue(self.kinds("instant_noodles"))
-        self.assertNotIn("instant noodles", self.kinds("instant_noodles"))
-        self.assertNotIn("chips", self.kinds("savoury_snack"))
-        self.assertTrue(self.kinds("savoury_snack") & {"roasted snack", "popcorn", "nuts"})
-        self.assertTrue(self.kinds("soft_drink") & {"water", "coconut water", "buttermilk"})
-        self.assertNotIn("cream biscuit", self.kinds("sweet_biscuit"))
+    def foods(self, family: str) -> list[dict]:
+        library = {food["id"]: food for food in food_library()["foods"]}
+        return [library[key] for key in self.suggested(family) if key in library]
+
+    def test_every_kind_of_food_gets_its_own_kind_of_answer(self) -> None:
+        expected = {"instant_noodles": {"meal"}, "savoury_snack": {"savoury", "snack"}, "chocolate": {"sweet"}, "ice_cream": {"sweet", "cold"}, "soft_drink": {"drink"}}
+        for family, traits in expected.items():
+            self.assertTrue(self.foods(family), family)
+            for food in self.foods(family):
+                self.assertLessEqual(traits, set(food["traits"]), f"{food['id']} for {family}")
+
+    def test_unrelated_products_do_not_share_one_shortlist(self) -> None:
+        self.assertFalse(self.suggested("instant_noodles") & self.suggested("chocolate"))
+        self.assertFalse(self.suggested("savoury_snack") & self.suggested("soft_drink"))
+
+    def test_the_same_kind_of_product_is_offered_a_range_not_a_fixed_answer(self) -> None:
+        for family in ("instant_noodles", "savoury_snack", "chocolate"):
+            lists = [frozenset(card["id"] for card in cards(result)) for _, kind, result in self.results if kind[1] == family]
+            self.assertGreater(len(set(lists)), 1, family)
+            self.assertGreaterEqual(len(self.suggested(family)), 10, family)
+
+    def test_one_shortlist_mixes_food_groups(self) -> None:
+        for item, kind, result in self.results:
+            if kind[1] in ("instant_noodles", "savoury_snack", "chocolate"):
+                self.assertGreaterEqual(len({card["category"] for card in cards(result)}), 2, item.name)
+            shown = [card["name"].casefold() for card in cards(result)]
+            self.assertEqual(len(shown), len(set(shown)), item.name)
+
+    def test_every_product_gets_something_except_infant_and_medical_food(self) -> None:
+        for item in self.catalogue.products[::25]:
+            result = find_swaps(self.catalogue, item)
+            if result["status"] != "found" and not cards(result):
+                self.assertRegex(result["message"], "infants or for medical", item.name)
+            self.assertLessEqual(len(cards(result)), 4)
+
+    def test_asking_for_other_ideas_gives_different_ones(self) -> None:
+        item, _, first = self.results[0]
+        seen = frozenset(card["id"] for card in cards(first))
+        again = find_swaps(self.catalogue, item, context=SwapContext(seen=seen))
+        self.assertTrue(cards(again))
+        self.assertFalse(seen & {card["id"] for card in cards(again)})
+
+    def test_diet_and_occasion_are_respected(self) -> None:
+        library = {food["id"]: food for food in food_library()["foods"]}
+        for item, _, _ in self.results[::5]:
+            for card in cards(find_swaps(self.catalogue, item, context=SwapContext(diet="vegan")), "food"):
+                self.assertEqual(library[card["id"]]["diet"], "vegan", card["id"])
+            for card in cards(find_swaps(self.catalogue, item, context=SwapContext(occasion="breakfast")), "food"):
+                self.assertIn("breakfast", library[card["id"]]["traits"], card["id"])
 
     def test_every_claim_matches_its_own_numbers(self) -> None:
-        self.assertGreater(len(self.results), 30)
+        self.assertGreater(len(self.results), 40)
         for item, _, result in self.results:
-            for bucket in ("better", "options", "homemade"):
-                for card in result[bucket]:
-                    rows = {row["nutrient"]: row for row in card["comparisons"]}
-                    for row in rows.values():
-                        if row["verdict"] in ("better", "worse"):
-                            self.assertIsNotNone(row["selected"])
-                            self.assertIsNotNone(row["alternative"])
-                    self.assertEqual(card["badge"] == "idea", not card["comparisons"])
-                    if bucket == "better":
-                        self.assertTrue(card["advantages"])
-                        self.assertFalse([name for name in ("sodium", "saturated_fat", "sugars") if rows.get(name, {}).get("verdict") == "worse"], item.name)
+            for card in cards(result):
+                rows = {row["nutrient"]: row for row in card["comparisons"]}
+                for row in rows.values():
+                    if row["verdict"] in ("better", "worse"):
+                        self.assertIsNotNone(row["selected"])
+                        self.assertIsNotNone(row["alternative"])
+                self.assertEqual(card["badge"] == "idea", not card["comparisons"])
+                if card["badge"] == "better":
+                    self.assertTrue(card["advantages"])
+                    self.assertFalse([name for name in ("sodium", "saturated_fat", "sugars") if rows.get(name, {}).get("verdict") == "worse"], item.name)
 
     def test_there_is_no_price_anywhere(self) -> None:
-        text = json.dumps([{key: value for key, value in result.items() if key not in ("better", "options")} for _, _, result in self.results])
-        text += json.dumps([{key: value for key, value in card.items() if key != "product"} for _, _, result in self.results for bucket in ("better", "options") for card in result[bucket]])
+        shown = [{**result, "groups": [{key: value for key, value in card.items() if key != "product"} for card in cards(result)]} for _, _, result in self.results]
+        text = json.dumps(shown).casefold()
         for word in ("price", "cheap", "afford", "₹"):
-            self.assertNotIn(word, text.casefold())
+            self.assertNotIn(word, text)
+
+    def test_what_a_food_is_decides_what_it_can_replace(self) -> None:
+        self.assertFalse(offers("savoury_snack", {"sweet", "snack"}))
+        self.assertFalse(offers("meal", {"fruit", "sweet", "snack"}))
+        self.assertFalse(offers("drink", {"drink", "milkdrink"}))
+        self.assertTrue(offers("cold_dessert", {"sweet", "cold", "dessert"}))
 
 
 class EndpointTests(unittest.TestCase):
@@ -202,18 +256,24 @@ class EndpointTests(unittest.TestCase):
         app.state.catalogue_provider = IndiaFirstCatalogueProvider(load_bundled_catalogue(), OpenFoodFactsProvider())
 
     def test_the_endpoint_returns_sourced_choices_and_honours_avoid(self) -> None:
-        body = self.client.get("/products/barcode/8901491100519/swaps?avoid=peanuts,nuts").json()
+        body = self.client.get("/products/barcode/8901491100519/swaps?avoid=peanuts,nuts&diet=vegan").json()
         self.assertEqual(body["status"], "found")
-        self.assertEqual(body["avoid"], ["nuts", "peanuts"])
-        for card in (*body["better"], *body["options"]):
+        self.assertEqual((body["avoid"], body["diet"]), (["nuts", "peanuts"], "vegan"))
+        for card in cards(body, "product"):
             self.assertTrue(card["product"]["source"]["locator"])
-        self.assertNotIn("roasted-peanuts", [card["id"] for card in body["homemade"]])
+        self.assertNotIn("roasted-peanuts", [card["id"] for card in cards(body)])
+
+    def test_a_food_can_be_opened(self) -> None:
+        body = self.client.get("/foods/besan-chilla").json()
+        self.assertTrue(body["ingredients"] and body["per_serving"] and body["source"]["url"])
+        self.assertEqual(self.client.get("/foods/nothing-here").status_code, 404)
 
     def test_unknown_barcode_is_not_found(self) -> None:
         self.assertEqual(self.client.get("/products/barcode/abc/swaps").status_code, 404)
 
-    def test_a_malformed_avoid_list_is_refused(self) -> None:
-        self.assertEqual(self.client.get("/products/barcode/8901491100519/swaps?avoid=<x>").status_code, 422)
+    def test_malformed_filters_are_refused(self) -> None:
+        for query in ("avoid=<x>", "diet=keto", "seen=a%20b"):
+            self.assertEqual(self.client.get(f"/products/barcode/8901491100519/swaps?{query}").status_code, 422, query)
 
 
 if __name__ == "__main__":

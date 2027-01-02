@@ -23,7 +23,7 @@ from .bundled_catalogue import load_bundled_catalogue
 from .catalogue import CatalogueProvider, CatalogueUnavailableError, DiscoveryProduct, IndiaFirstCatalogueProvider, OpenFoodFactsProvider
 from .errors import ApiError, ErrorResponse, error_response
 from .news import NewsService
-from .swaps import find_swaps
+from .swaps import SwapContext, find_swaps, food_detail
 from .intelligence.additive_codes import consolidate
 from .intelligence.health import assess, record_basis
 from .label_checks import label_check
@@ -329,6 +329,9 @@ async def smart_swaps(
     request: Request,
     barcode: str = Path(min_length=3, max_length=64, pattern=r"^[0-9A-Za-z-]+$"),
     avoid: str | None = Query(default=None, max_length=120, pattern=r"^[a-z,]*$"),
+    diet: str | None = Query(default=None, pattern=r"^(vegan|vegetarian|eggetarian|nonvegetarian)$"),
+    occasion: str | None = Query(default=None, pattern=r"^[a-z]{0,20}$"),
+    seen: str | None = Query(default=None, max_length=1500, pattern=r"^[0-9A-Za-z,-]*$"),
 ) -> dict[str, object]:
     """Substitutes for a product: packaged ones and simple foods, without any it should avoid."""
     try:
@@ -339,10 +342,20 @@ async def smart_swaps(
         raise ApiError(status_code=503, code="catalogue_unavailable", message=str(exc)) from exc
     if product is None:
         raise ApiError(status_code=404, code="product_not_found", message="No catalogue product was found for this barcode.")
-    result = find_swaps(load_bundled_catalogue(), product, avoid=set((avoid or "").split(",")))
-    for bucket in ("better", "options"):
-        result[bucket] = [{**item, "product": discovery_payload(item["product"])} for item in result[bucket]]
+    context = SwapContext(avoid=frozenset((avoid or "").split(",")), diet=diet, occasion=occasion, seen=frozenset(filter(None, (seen or "").split(","))))
+    result = find_swaps(load_bundled_catalogue(), product, context=context)
+    for group in result["groups"]:
+        group["cards"] = [{**card, "product": discovery_payload(card["product"])} if card["kind"] == "product" else card for card in group["cards"]]
     return result
+
+
+@app.get("/foods/{food_id}", tags=["products"])
+async def food(food_id: str = Path(max_length=60, pattern=r"^[a-z0-9-]+$")) -> dict[str, object]:
+    """One food from the alternatives library, with its ingredients and sources."""
+    found = food_detail(food_id)
+    if not found:
+        raise ApiError(status_code=404, code="food_not_found", message="That food is not in our library.")
+    return found
 
 
 def enforce_ocr_limit(request: Request, context: AuthContext) -> None:

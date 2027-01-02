@@ -6,6 +6,7 @@ import { Layout } from "./components/Layout";
 import { CollectionPage } from "./pages/CollectionPage";
 import { ComparePage } from "./pages/ComparePage";
 import { ExplorePage } from "./pages/ExplorePage";
+import { FoodPage } from "./pages/FoodPage";
 import { HomePage } from "./pages/HomePage";
 import { AboutPage, AccountDeletionPage, MethodologyPage, PrivacyPage, TermsPage } from "./pages/InfoPages";
 import { InsightsPage } from "./pages/InsightsPage";
@@ -25,6 +26,7 @@ function App() {
           <Route path="/" element={<HomePage />} />
           <Route path="/products" element={<ExplorePage />} />
           <Route path="/products/:barcode" element={<ProductPage />} />
+          <Route path="/foods/:foodId" element={<FoodPage />} />
           <Route path="/scan" element={<ScanPage />} />
           <Route path="/compare" element={<ComparePage />} />
           <Route path="/saved" element={<CollectionPage key="saved" kind="saved" />} />

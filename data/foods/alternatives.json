@@ -5,17 +5,26 @@
   {
    "id": "vegetable-oats",
    "name": "Vegetable oats",
+   "group": "meal",
+   "traits": [
+    "meal",
+    "savoury",
+    "warm",
+    "soft",
+    "filling",
+    "breakfast",
+    "lunch",
+    "dinner",
+    "masala",
+    "snack"
+   ],
+   "prep_minutes": 15,
+   "method": "Saute the vegetables, add oats and water, and simmer until thick.",
+   "article": "Rolled oats",
    "also": [
-    "masala oats, homemade"
+    "masala oats"
    ],
-   "category": "Homemade meal",
-   "type": "meal",
-   "roles": [
-    "instant_meal",
-    "breakfast"
-   ],
-   "preparation": "40 g dry oats, 130 g vegetables and 5 g oil, cooked in water.",
-   "serving_g": 175,
+   "serving_g": 176.0,
    "per_serving": {
     "energy": 251.6,
     "protein": 7.87,
@@ -24,62 +33,85 @@
     "carbohydrates": 38.63,
     "fiber": 7.58,
     "sugars": 5.84,
-    "sodium": 27.8
+    "sodium": 415.8
    },
    "ingredients": [
     {
+     "name": "oats",
+     "grams": 40.0,
      "fdc_id": 173904,
-     "description": "Cereals, oats, regular and quick, not fortified, dry",
-     "grams": 40
+     "record": "Cereals, oats, regular and quick, not fortified, dry"
     },
     {
-     "fdc_id": 170393,
-     "description": "Carrots, raw",
-     "grams": 30
-    },
-    {
-     "fdc_id": 170419,
-     "description": "Peas, green, raw",
-     "grams": 30
-    },
-    {
+     "name": "onion",
+     "grams": 30.0,
      "fdc_id": 170000,
-     "description": "Onions, raw",
-     "grams": 30
+     "record": "Onions, raw"
     },
     {
+     "name": "tomato",
+     "grams": 40.0,
      "fdc_id": 170457,
-     "description": "Tomatoes, red, ripe, raw, year round average",
-     "grams": 40
+     "record": "Tomatoes, red, ripe, raw, year round average"
     },
     {
+     "name": "carrot",
+     "grams": 30.0,
+     "fdc_id": 170393,
+     "record": "Carrots, raw"
+    },
+    {
+     "name": "peas",
+     "grams": 30.0,
+     "fdc_id": 170419,
+     "record": "Peas, green, raw"
+    },
+    {
+     "name": "oil",
+     "grams": 5.0,
      "fdc_id": 171025,
-     "description": "Oil, sunflower, linoleic, (approx. 65%)",
-     "grams": 5
+     "record": "Oil, sunflower, linoleic, (approx. 65%)"
+    },
+    {
+     "name": "salt",
+     "grams": 1.0,
+     "fdc_id": 173468,
+     "record": "Salt, table"
     }
    ],
    "allergens": [
     "gluten"
    ],
-   "vegetarian": true,
-   "vegan": true,
+   "diet": "vegan",
+   "added": {
+    "salt": 1.0,
+    "sugar": 0,
+    "oil": 5.0
+   },
    "verification": "usda_reference"
   },
   {
    "id": "vegetable-dalia",
    "name": "Vegetable dalia",
+   "group": "meal",
+   "traits": [
+    "meal",
+    "savoury",
+    "warm",
+    "soft",
+    "filling",
+    "breakfast",
+    "lunch",
+    "dinner"
+   ],
+   "prep_minutes": 25,
+   "method": "Roast the cracked wheat, then cook it soft with the vegetables. Values use USDA bulgur, the closest record to dalia.",
+   "article": "Bulgur",
    "also": [
     "daliya",
     "broken wheat"
    ],
-   "category": "Homemade meal",
-   "type": "meal",
-   "roles": [
-    "instant_meal",
-    "breakfast"
-   ],
-   "preparation": "50 g dry cracked wheat, 130 g vegetables and 5 g oil, cooked in water. Values use USDA bulgur, the closest record to dalia.",
-   "serving_g": 185,
+   "serving_g": 186.0,
    "per_serving": {
     "energy": 271.0,
     "protein": 8.74,
@@ -88,82 +120,466 @@
     "carbohydrates": 49.5,
     "fiber": 9.79,
     "sugars": 5.65,
-    "sodium": 33.9
+    "sodium": 421.9
    },
    "ingredients": [
     {
+     "name": "bulgur",
+     "grams": 50.0,
      "fdc_id": 170688,
-     "description": "Bulgur, dry",
-     "grams": 50
+     "record": "Bulgur, dry"
     },
     {
-     "fdc_id": 170393,
-     "description": "Carrots, raw",
-     "grams": 30
-    },
-    {
-     "fdc_id": 170419,
-     "description": "Peas, green, raw",
-     "grams": 30
-    },
-    {
+     "name": "onion",
+     "grams": 30.0,
      "fdc_id": 170000,
-     "description": "Onions, raw",
-     "grams": 30
+     "record": "Onions, raw"
     },
     {
+     "name": "tomato",
+     "grams": 40.0,
      "fdc_id": 170457,
-     "description": "Tomatoes, red, ripe, raw, year round average",
-     "grams": 40
+     "record": "Tomatoes, red, ripe, raw, year round average"
     },
     {
+     "name": "carrot",
+     "grams": 30.0,
+     "fdc_id": 170393,
+     "record": "Carrots, raw"
+    },
+    {
+     "name": "peas",
+     "grams": 30.0,
+     "fdc_id": 170419,
+     "record": "Peas, green, raw"
+    },
+    {
+     "name": "oil",
+     "grams": 5.0,
      "fdc_id": 171025,
-     "description": "Oil, sunflower, linoleic, (approx. 65%)",
-     "grams": 5
+     "record": "Oil, sunflower, linoleic, (approx. 65%)"
+    },
+    {
+     "name": "salt",
+     "grams": 1.0,
+     "fdc_id": 173468,
+     "record": "Salt, table"
     }
    ],
    "allergens": [
     "gluten"
    ],
-   "vegetarian": true,
-   "vegan": true,
+   "diet": "vegan",
+   "added": {
+    "salt": 1.0,
+    "sugar": 0,
+    "oil": 5.0
+   },
+   "verification": "usda_reference"
+  },
+  {
+   "id": "vegetable-upma",
+   "name": "Vegetable upma",
+   "group": "meal",
+   "traits": [
+    "meal",
+    "savoury",
+    "warm",
+    "soft",
+    "filling",
+    "breakfast",
+    "lunch",
+    "dinner",
+    "masala"
+   ],
+   "prep_minutes": 20,
+   "method": "Roast the semolina, then stir it into tempered vegetables and water.",
+   "article": "Upma",
+   "also": [
+    "rava upma",
+    "uppittu"
+   ],
+   "serving_g": 188.0,
+   "per_serving": {
+    "energy": 297.68,
+    "protein": 8.94,
+    "fat": 7.83,
+    "saturated_fat": 0.85,
+    "carbohydrates": 47.95,
+    "fiber": 5.49,
+    "sodium": 413.9
+   },
+   "ingredients": [
+    {
+     "name": "semolina",
+     "grams": 50.0,
+     "fdc_id": 168933,
+     "record": "Semolina, unenriched"
+    },
+    {
+     "name": "onion",
+     "grams": 30.0,
+     "fdc_id": 170000,
+     "record": "Onions, raw"
+    },
+    {
+     "name": "tomato",
+     "grams": 40.0,
+     "fdc_id": 170457,
+     "record": "Tomatoes, red, ripe, raw, year round average"
+    },
+    {
+     "name": "carrot",
+     "grams": 30.0,
+     "fdc_id": 170393,
+     "record": "Carrots, raw"
+    },
+    {
+     "name": "peas",
+     "grams": 30.0,
+     "fdc_id": 170419,
+     "record": "Peas, green, raw"
+    },
+    {
+     "name": "oil",
+     "grams": 7.0,
+     "fdc_id": 171025,
+     "record": "Oil, sunflower, linoleic, (approx. 65%)"
+    },
+    {
+     "name": "salt",
+     "grams": 1.0,
+     "fdc_id": 173468,
+     "record": "Salt, table"
+    }
+   ],
+   "allergens": [
+    "gluten"
+   ],
+   "diet": "vegan",
+   "added": {
+    "salt": 1.0,
+    "sugar": 0,
+    "oil": 7.0
+   },
    "verification": "usda_reference"
   },
   {
    "id": "vegetable-poha",
    "name": "Vegetable poha",
+   "group": "meal",
+   "traits": [
+    "meal",
+    "savoury",
+    "warm",
+    "soft",
+    "filling",
+    "breakfast",
+    "lunch",
+    "dinner",
+    "tangy",
+    "snack"
+   ],
+   "prep_minutes": 15,
+   "method": "Rinsed flattened rice tempered with onion, peas and a little oil.",
+   "article": "Poha (rice)",
    "also": [
     "pohe",
     "aval"
    ],
-   "category": "Homemade meal",
-   "type": "meal",
-   "roles": [
-    "instant_meal",
-    "breakfast"
-   ],
-   "preparation": "Flattened rice with onion, peas and a little oil.",
    "serving_g": null,
    "per_serving": null,
-   "ingredients": [],
+   "ingredients": null,
    "allergens": [],
-   "vegetarian": true,
-   "vegan": true,
+   "diet": "vegan",
+   "added": {
+    "salt": 0,
+    "sugar": 0,
+    "oil": 0
+   },
    "verification": "no_composition_data"
+  },
+  {
+   "id": "idli-sambar",
+   "name": "Idli with sambar",
+   "group": "meal",
+   "traits": [
+    "meal",
+    "savoury",
+    "warm",
+    "soft",
+    "filling",
+    "breakfast",
+    "lunch",
+    "dinner",
+    "tangy"
+   ],
+   "prep_minutes": 25,
+   "method": "Steamed idlis from fermented batter with vegetable sambar. Time assumes the batter is ready.",
+   "article": "Idli",
+   "also": [
+    "idly"
+   ],
+   "serving_g": 166.5,
+   "per_serving": {
+    "energy": 277.04,
+    "protein": 10.46,
+    "fat": 3.87,
+    "saturated_fat": 0.48,
+    "carbohydrates": 50.87,
+    "fiber": 7.42,
+    "sodium": 615.36
+   },
+   "ingredients": [
+    {
+     "name": "rice",
+     "grams": 30.0,
+     "fdc_id": 169756,
+     "record": "Rice, white, long-grain, regular, raw, unenriched"
+    },
+    {
+     "name": "urad dal",
+     "grams": 12.0,
+     "fdc_id": 174259,
+     "record": "Mungo beans, mature seeds, raw"
+    },
+    {
+     "name": "toor dal",
+     "grams": 20.0,
+     "fdc_id": 172436,
+     "record": "Pigeon peas (red gram), mature seeds, raw"
+    },
+    {
+     "name": "tomato",
+     "grams": 40.0,
+     "fdc_id": 170457,
+     "record": "Tomatoes, red, ripe, raw, year round average"
+    },
+    {
+     "name": "onion",
+     "grams": 30.0,
+     "fdc_id": 170000,
+     "record": "Onions, raw"
+    },
+    {
+     "name": "carrot",
+     "grams": 30.0,
+     "fdc_id": 170393,
+     "record": "Carrots, raw"
+    },
+    {
+     "name": "oil",
+     "grams": 3.0,
+     "fdc_id": 171025,
+     "record": "Oil, sunflower, linoleic, (approx. 65%)"
+    },
+    {
+     "name": "salt",
+     "grams": 1.5,
+     "fdc_id": 173468,
+     "record": "Salt, table"
+    }
+   ],
+   "allergens": [],
+   "diet": "vegan",
+   "added": {
+    "salt": 1.5,
+    "sugar": 0,
+    "oil": 3.0
+   },
+   "verification": "usda_reference"
+  },
+  {
+   "id": "moong-khichdi",
+   "name": "Vegetable moong khichdi",
+   "group": "meal",
+   "traits": [
+    "meal",
+    "savoury",
+    "warm",
+    "soft",
+    "filling",
+    "breakfast",
+    "lunch",
+    "dinner"
+   ],
+   "prep_minutes": 30,
+   "method": "Pressure cook rice, moong and vegetables together.",
+   "article": "Khichdi",
+   "also": [
+    "khichri"
+   ],
+   "serving_g": 201.5,
+   "per_serving": {
+    "energy": 331.85,
+    "protein": 12.25,
+    "fat": 5.88,
+    "saturated_fat": 0.74,
+    "carbohydrates": 58.33,
+    "fiber": 8.88,
+    "sugars": 7.47,
+    "sodium": 613.65
+   },
+   "ingredients": [
+    {
+     "name": "rice",
+     "grams": 35.0,
+     "fdc_id": 169756,
+     "record": "Rice, white, long-grain, regular, raw, unenriched"
+    },
+    {
+     "name": "moong",
+     "grams": 30.0,
+     "fdc_id": 174256,
+     "record": "Mung beans, mature seeds, raw"
+    },
+    {
+     "name": "onion",
+     "grams": 30.0,
+     "fdc_id": 170000,
+     "record": "Onions, raw"
+    },
+    {
+     "name": "tomato",
+     "grams": 40.0,
+     "fdc_id": 170457,
+     "record": "Tomatoes, red, ripe, raw, year round average"
+    },
+    {
+     "name": "carrot",
+     "grams": 30.0,
+     "fdc_id": 170393,
+     "record": "Carrots, raw"
+    },
+    {
+     "name": "peas",
+     "grams": 30.0,
+     "fdc_id": 170419,
+     "record": "Peas, green, raw"
+    },
+    {
+     "name": "oil",
+     "grams": 5.0,
+     "fdc_id": 171025,
+     "record": "Oil, sunflower, linoleic, (approx. 65%)"
+    },
+    {
+     "name": "salt",
+     "grams": 1.5,
+     "fdc_id": 173468,
+     "record": "Salt, table"
+    }
+   ],
+   "allergens": [],
+   "diet": "vegan",
+   "added": {
+    "salt": 1.5,
+    "sugar": 0,
+    "oil": 5.0
+   },
+   "verification": "usda_reference"
+  },
+  {
+   "id": "dal-roti",
+   "name": "Dal with two rotis",
+   "group": "meal",
+   "traits": [
+    "meal",
+    "savoury",
+    "warm",
+    "soft",
+    "filling",
+    "breakfast",
+    "lunch",
+    "dinner"
+   ],
+   "prep_minutes": 35,
+   "method": "Whole wheat rotis with tempered dal.",
+   "article": "Roti",
+   "also": [
+    "dal chapati"
+   ],
+   "serving_g": 286.5,
+   "per_serving": {
+    "energy": 441.4,
+    "protein": 22.13,
+    "fat": 7.18,
+    "saturated_fat": 0.88,
+    "carbohydrates": 77.71,
+    "fiber": 19.26,
+    "sugars": 5.27,
+    "sodium": 589.4
+   },
+   "ingredients": [
+    {
+     "name": "wheat flour",
+     "grams": 60.0,
+     "fdc_id": 168893,
+     "record": "Wheat flour, whole-grain (Includes foods for USDA's Food Distribution Program)"
+    },
+    {
+     "name": "lentils, boiled",
+     "grams": 150.0,
+     "fdc_id": 172421,
+     "record": "Lentils, mature seeds, cooked, boiled, without salt"
+    },
+    {
+     "name": "tomato",
+     "grams": 40.0,
+     "fdc_id": 170457,
+     "record": "Tomatoes, red, ripe, raw, year round average"
+    },
+    {
+     "name": "onion",
+     "grams": 30.0,
+     "fdc_id": 170000,
+     "record": "Onions, raw"
+    },
+    {
+     "name": "oil",
+     "grams": 5.0,
+     "fdc_id": 171025,
+     "record": "Oil, sunflower, linoleic, (approx. 65%)"
+    },
+    {
+     "name": "salt",
+     "grams": 1.5,
+     "fdc_id": 173468,
+     "record": "Salt, table"
+    }
+   ],
+   "allergens": [
+    "gluten"
+   ],
+   "diet": "vegan",
+   "added": {
+    "salt": 1.5,
+    "sugar": 0,
+    "oil": 5.0
+   },
+   "verification": "usda_reference"
   },
   {
    "id": "dal-brown-rice",
    "name": "Dal with brown rice",
+   "group": "meal",
+   "traits": [
+    "meal",
+    "savoury",
+    "warm",
+    "soft",
+    "filling",
+    "breakfast",
+    "lunch",
+    "dinner"
+   ],
+   "prep_minutes": 35,
+   "method": "Tempered dal over brown rice.",
+   "article": "Dal",
    "also": [
     "dal chawal"
    ],
-   "category": "Homemade meal",
-   "type": "meal",
-   "roles": [
-    "instant_meal"
-   ],
-   "preparation": "150 g cooked lentils and 150 g cooked brown rice with 5 g oil.",
-   "serving_g": 305,
+   "serving_g": 306.0,
    "per_serving": {
     "energy": 402.7,
     "protein": 17.64,
@@ -172,43 +588,517 @@
     "carbohydrates": 68.55,
     "fiber": 14.25,
     "sugars": 3.06,
-    "sodium": 9.0
+    "sodium": 397.0
    },
    "ingredients": [
     {
+     "name": "lentils, boiled",
+     "grams": 150.0,
      "fdc_id": 172421,
-     "description": "Lentils, mature seeds, cooked, boiled, without salt",
-     "grams": 150
+     "record": "Lentils, mature seeds, cooked, boiled, without salt"
     },
     {
+     "name": "brown rice, cooked",
+     "grams": 150.0,
      "fdc_id": 169704,
-     "description": "Rice, brown, long-grain, cooked (Includes foods for USDA's Food Distribution Program)",
-     "grams": 150
+     "record": "Rice, brown, long-grain, cooked (Includes foods for USDA's Food Distribution Program)"
     },
     {
+     "name": "oil",
+     "grams": 5.0,
      "fdc_id": 171025,
-     "description": "Oil, sunflower, linoleic, (approx. 65%)",
-     "grams": 5
+     "record": "Oil, sunflower, linoleic, (approx. 65%)"
+    },
+    {
+     "name": "salt",
+     "grams": 1.0,
+     "fdc_id": 173468,
+     "record": "Salt, table"
     }
    ],
    "allergens": [],
-   "vegetarian": true,
-   "vegan": true,
+   "diet": "vegan",
+   "added": {
+    "salt": 1.0,
+    "sugar": 0,
+    "oil": 5.0
+   },
+   "verification": "usda_reference"
+  },
+  {
+   "id": "rajma-rice",
+   "name": "Rajma with brown rice",
+   "group": "meal",
+   "traits": [
+    "meal",
+    "savoury",
+    "warm",
+    "soft",
+    "filling",
+    "breakfast",
+    "lunch",
+    "dinner",
+    "masala"
+   ],
+   "prep_minutes": 40,
+   "method": "Kidney beans in an onion-tomato gravy. Time assumes the beans are soaked.",
+   "article": "Rajma",
+   "also": [
+    "rajma chawal"
+   ],
+   "serving_g": 366.5,
+   "per_serving": {
+    "energy": 405.1,
+    "protein": 17.15,
+    "fat": 7.06,
+    "saturated_fat": 0.96,
+    "carbohydrates": 70.06,
+    "fiber": 14.25,
+    "sugars": 3.62,
+    "sodium": 594.0
+   },
+   "ingredients": [
+    {
+     "name": "rajma, boiled",
+     "grams": 150.0,
+     "fdc_id": 175194,
+     "record": "Beans, kidney, red, mature seeds, cooked, boiled, without salt"
+    },
+    {
+     "name": "brown rice, cooked",
+     "grams": 120.0,
+     "fdc_id": 169704,
+     "record": "Rice, brown, long-grain, cooked (Includes foods for USDA's Food Distribution Program)"
+    },
+    {
+     "name": "onion",
+     "grams": 30.0,
+     "fdc_id": 170000,
+     "record": "Onions, raw"
+    },
+    {
+     "name": "tomato",
+     "grams": 60.0,
+     "fdc_id": 170457,
+     "record": "Tomatoes, red, ripe, raw, year round average"
+    },
+    {
+     "name": "oil",
+     "grams": 5.0,
+     "fdc_id": 171025,
+     "record": "Oil, sunflower, linoleic, (approx. 65%)"
+    },
+    {
+     "name": "salt",
+     "grams": 1.5,
+     "fdc_id": 173468,
+     "record": "Salt, table"
+    }
+   ],
+   "allergens": [],
+   "diet": "vegan",
+   "added": {
+    "salt": 1.5,
+    "sugar": 0,
+    "oil": 5.0
+   },
+   "verification": "usda_reference"
+  },
+  {
+   "id": "besan-chilla",
+   "name": "Besan chilla",
+   "group": "meal",
+   "traits": [
+    "meal",
+    "savoury",
+    "warm",
+    "soft",
+    "filling",
+    "breakfast",
+    "lunch",
+    "dinner",
+    "crisp",
+    "masala",
+    "snack"
+   ],
+   "prep_minutes": 15,
+   "method": "Thin savoury pancake of gram flour batter and vegetables.",
+   "article": "Chilla (food)",
+   "also": [
+    "besan cheela",
+    "puda"
+   ],
+   "serving_g": 136.0,
+   "per_serving": {
+    "energy": 259.1,
+    "protein": 11.97,
+    "fat": 8.47,
+    "saturated_fat": 0.89,
+    "carbohydrates": 33.8,
+    "fiber": 6.61,
+    "sugars": 7.94,
+    "sodium": 423.3
+   },
+   "ingredients": [
+    {
+     "name": "besan",
+     "grams": 50.0,
+     "fdc_id": 174288,
+     "record": "Chickpea flour (besan)"
+    },
+    {
+     "name": "onion",
+     "grams": 30.0,
+     "fdc_id": 170000,
+     "record": "Onions, raw"
+    },
+    {
+     "name": "tomato",
+     "grams": 30.0,
+     "fdc_id": 170457,
+     "record": "Tomatoes, red, ripe, raw, year round average"
+    },
+    {
+     "name": "capsicum",
+     "grams": 20.0,
+     "fdc_id": 170427,
+     "record": "Peppers, sweet, green, raw"
+    },
+    {
+     "name": "oil",
+     "grams": 5.0,
+     "fdc_id": 171025,
+     "record": "Oil, sunflower, linoleic, (approx. 65%)"
+    },
+    {
+     "name": "salt",
+     "grams": 1.0,
+     "fdc_id": 173468,
+     "record": "Salt, table"
+    }
+   ],
+   "allergens": [],
+   "diet": "vegan",
+   "added": {
+    "salt": 1.0,
+    "sugar": 0,
+    "oil": 5.0
+   },
+   "verification": "usda_reference"
+  },
+  {
+   "id": "moong-chilla",
+   "name": "Moong dal chilla",
+   "group": "meal",
+   "traits": [
+    "meal",
+    "savoury",
+    "warm",
+    "soft",
+    "filling",
+    "breakfast",
+    "lunch",
+    "dinner",
+    "crisp",
+    "snack"
+   ],
+   "prep_minutes": 20,
+   "method": "Pancake of ground soaked moong. Time assumes the moong is soaked.",
+   "article": "Pesarattu",
+   "also": [
+    "pesarattu"
+   ],
+   "serving_g": 116.0,
+   "per_serving": {
+    "energy": 236.6,
+    "protein": 13.14,
+    "fat": 5.72,
+    "saturated_fat": 0.72,
+    "carbohydrates": 35.19,
+    "fiber": 9.32,
+    "sugars": 4.7,
+    "sodium": 420.4
+   },
+   "ingredients": [
+    {
+     "name": "moong",
+     "grams": 50.0,
+     "fdc_id": 174256,
+     "record": "Mung beans, mature seeds, raw"
+    },
+    {
+     "name": "onion",
+     "grams": 30.0,
+     "fdc_id": 170000,
+     "record": "Onions, raw"
+    },
+    {
+     "name": "spinach",
+     "grams": 30.0,
+     "fdc_id": 168462,
+     "record": "Spinach, raw"
+    },
+    {
+     "name": "oil",
+     "grams": 5.0,
+     "fdc_id": 171025,
+     "record": "Oil, sunflower, linoleic, (approx. 65%)"
+    },
+    {
+     "name": "salt",
+     "grams": 1.0,
+     "fdc_id": 173468,
+     "record": "Salt, table"
+    }
+   ],
+   "allergens": [],
+   "diet": "vegan",
+   "added": {
+    "salt": 1.0,
+    "sugar": 0,
+    "oil": 5.0
+   },
+   "verification": "usda_reference"
+  },
+  {
+   "id": "vegetable-sandwich",
+   "name": "Vegetable sandwich on brown bread",
+   "group": "meal",
+   "traits": [
+    "meal",
+    "savoury",
+    "soft",
+    "filling",
+    "breakfast",
+    "snack",
+    "ontogo"
+   ],
+   "prep_minutes": 10,
+   "method": "Brown bread with vegetables and a curd spread.",
+   "article": "Vegetable sandwich",
+   "also": [],
+   "serving_g": 185.5,
+   "per_serving": {
+    "energy": 189.3,
+    "protein": 9.79,
+    "fat": 2.7,
+    "saturated_fat": 0.77,
+    "carbohydrates": 32.14,
+    "fiber": 4.54,
+    "sugars": 7.07,
+    "sodium": 491.4
+   },
+   "ingredients": [
+    {
+     "name": "brown bread",
+     "grams": 60.0,
+     "fdc_id": 172688,
+     "record": "Bread, whole-wheat, commercially prepared"
+    },
+    {
+     "name": "cucumber",
+     "grams": 40.0,
+     "fdc_id": 168409,
+     "record": "Cucumber, with peel, raw"
+    },
+    {
+     "name": "tomato",
+     "grams": 40.0,
+     "fdc_id": 170457,
+     "record": "Tomatoes, red, ripe, raw, year round average"
+    },
+    {
+     "name": "onion",
+     "grams": 15.0,
+     "fdc_id": 170000,
+     "record": "Onions, raw"
+    },
+    {
+     "name": "curd",
+     "grams": 30.0,
+     "fdc_id": 170886,
+     "record": "Yogurt, plain, low fat"
+    },
+    {
+     "name": "salt",
+     "grams": 0.5,
+     "fdc_id": 173468,
+     "record": "Salt, table"
+    }
+   ],
+   "allergens": [
+    "gluten",
+    "milk"
+   ],
+   "diet": "vegetarian",
+   "added": {
+    "salt": 0.5,
+    "sugar": 0,
+    "oil": 0
+   },
+   "verification": "usda_reference"
+  },
+  {
+   "id": "sundal",
+   "name": "Chickpea sundal",
+   "group": "meal",
+   "traits": [
+    "meal",
+    "savoury",
+    "warm",
+    "soft",
+    "filling",
+    "snack",
+    "tea",
+    "postworkout"
+   ],
+   "prep_minutes": 20,
+   "method": "Boiled chickpeas tempered with mustard, curry leaves and coconut. Time assumes boiled chickpeas.",
+   "article": "Sundal",
+   "also": [],
+   "serving_g": 133.8,
+   "per_serving": {
+    "energy": 258.72,
+    "protein": 10.96,
+    "fat": 9.46,
+    "saturated_fat": 3.6,
+    "carbohydrates": 34.4,
+    "fiber": 10.02,
+    "sugars": 6.38,
+    "sodium": 320.8
+   },
+   "ingredients": [
+    {
+     "name": "chickpeas, boiled",
+     "grams": 120.0,
+     "fdc_id": 173757,
+     "record": "Chickpeas (garbanzo beans, bengal gram), mature seeds, cooked, boiled, without salt"
+    },
+    {
+     "name": "coconut",
+     "grams": 10.0,
+     "fdc_id": 170169,
+     "record": "Nuts, coconut meat, raw"
+    },
+    {
+     "name": "oil",
+     "grams": 3.0,
+     "fdc_id": 171025,
+     "record": "Oil, sunflower, linoleic, (approx. 65%)"
+    },
+    {
+     "name": "salt",
+     "grams": 0.8,
+     "fdc_id": 173468,
+     "record": "Salt, table"
+    }
+   ],
+   "allergens": [],
+   "diet": "vegan",
+   "added": {
+    "salt": 0.8,
+    "sugar": 0,
+    "oil": 3.0
+   },
+   "verification": "usda_reference"
+  },
+  {
+   "id": "quinoa-bowl",
+   "name": "Vegetable quinoa bowl",
+   "group": "meal",
+   "traits": [
+    "meal",
+    "savoury",
+    "warm",
+    "soft",
+    "filling",
+    "lunch",
+    "dinner"
+   ],
+   "prep_minutes": 25,
+   "method": "Cooked quinoa tossed with vegetables.",
+   "article": "Quinoa",
+   "also": [],
+   "serving_g": 256.0,
+   "per_serving": {
+    "energy": 268.8,
+    "protein": 8.85,
+    "fat": 8.14,
+    "saturated_fat": 0.92,
+    "carbohydrates": 41.0,
+    "fiber": 7.43,
+    "sugars": 5.39,
+    "sodium": 421.9
+   },
+   "ingredients": [
+    {
+     "name": "quinoa, cooked",
+     "grams": 150.0,
+     "fdc_id": 168917,
+     "record": "Quinoa, cooked"
+    },
+    {
+     "name": "capsicum",
+     "grams": 40.0,
+     "fdc_id": 170427,
+     "record": "Peppers, sweet, green, raw"
+    },
+    {
+     "name": "carrot",
+     "grams": 30.0,
+     "fdc_id": 170393,
+     "record": "Carrots, raw"
+    },
+    {
+     "name": "peas",
+     "grams": 30.0,
+     "fdc_id": 170419,
+     "record": "Peas, green, raw"
+    },
+    {
+     "name": "oil",
+     "grams": 5.0,
+     "fdc_id": 171025,
+     "record": "Oil, sunflower, linoleic, (approx. 65%)"
+    },
+    {
+     "name": "salt",
+     "grams": 1.0,
+     "fdc_id": 173468,
+     "record": "Salt, table"
+    }
+   ],
+   "allergens": [],
+   "diet": "vegan",
+   "added": {
+    "salt": 1.0,
+    "sugar": 0,
+    "oil": 5.0
+   },
    "verification": "usda_reference"
   },
   {
    "id": "oats-porridge",
    "name": "Oats porridge with banana",
+   "group": "meal",
+   "traits": [
+    "meal",
+    "sweet",
+    "warm",
+    "creamy",
+    "soft",
+    "filling",
+    "breakfast",
+    "dessert",
+    "banana"
+   ],
+   "prep_minutes": 10,
+   "method": "Oats simmered in milk, topped with banana.",
+   "article": "Porridge",
    "also": [
     "oatmeal"
    ],
-   "category": "Homemade meal",
-   "type": "meal",
-   "roles": [
-    "breakfast"
-   ],
-   "preparation": "40 g dry oats, 150 g low-fat milk and half a banana.",
-   "serving_g": 250,
+   "serving_g": 250.0,
    "per_serving": {
     "energy": 268.0,
     "protein": 10.99,
@@ -221,190 +1111,398 @@
    },
    "ingredients": [
     {
+     "name": "oats",
+     "grams": 40.0,
      "fdc_id": 173904,
-     "description": "Cereals, oats, regular and quick, not fortified, dry",
-     "grams": 40
+     "record": "Cereals, oats, regular and quick, not fortified, dry"
     },
     {
+     "name": "milk",
+     "grams": 150.0,
      "fdc_id": 170872,
-     "description": "Milk, lowfat, fluid, 1% milkfat, with added vitamin A and vitamin D",
-     "grams": 150
+     "record": "Milk, lowfat, fluid, 1% milkfat, with added vitamin A and vitamin D"
     },
     {
+     "name": "banana",
+     "grams": 60.0,
      "fdc_id": 173944,
-     "description": "Bananas, raw",
-     "grams": 60
+     "record": "Bananas, raw"
     }
    ],
    "allergens": [
     "gluten",
     "milk"
    ],
-   "vegetarian": true,
-   "vegan": false,
+   "diet": "vegetarian",
+   "added": {
+    "salt": 0,
+    "sugar": 0,
+    "oil": 0
+   },
    "verification": "usda_reference"
   },
   {
-   "id": "chana-chaat",
-   "name": "Boiled chana chaat",
-   "also": [
-    "chole chaat",
-    "kabuli chana"
+   "id": "egg-vegetables",
+   "name": "Boiled eggs with vegetables",
+   "group": "protein",
+   "traits": [
+    "meal",
+    "savoury",
+    "soft",
+    "filling",
+    "protein",
+    "breakfast",
+    "snack",
+    "postworkout"
    ],
-   "category": "Homemade snack",
-   "type": "meal",
-   "roles": [
-    "crunchy_snack",
-    "instant_meal"
-   ],
-   "preparation": "100 g boiled chickpeas with onion, tomato and cucumber.",
-   "serving_g": 210,
+   "prep_minutes": 12,
+   "method": "Two boiled eggs with sliced vegetables.",
+   "article": "Boiled egg",
+   "also": [],
+   "serving_g": 220.5,
    "per_serving": {
-    "energy": 189.2,
-    "protein": 9.8,
-    "fat": 2.74,
-    "saturated_fat": 0.31,
-    "trans_fat": 0.0,
-    "carbohydrates": 33.21,
-    "fiber": 8.79,
-    "sugars": 7.79,
-    "sodium": 11.0
+    "energy": 174.8,
+    "protein": 13.52,
+    "fat": 10.79,
+    "saturated_fat": 3.31,
+    "carbohydrates": 5.63,
+    "fiber": 1.02,
+    "sugars": 3.7,
+    "sodium": 322.2
    },
    "ingredients": [
     {
-     "fdc_id": 173757,
-     "description": "Chickpeas (garbanzo beans, bengal gram), mature seeds, cooked, boiled, without salt",
-     "grams": 100
+     "name": "egg",
+     "grams": 100.0,
+     "fdc_id": 173424,
+     "record": "Egg, whole, cooked, hard-boiled"
     },
     {
-     "fdc_id": 170000,
-     "description": "Onions, raw",
-     "grams": 30
-    },
-    {
-     "fdc_id": 170457,
-     "description": "Tomatoes, red, ripe, raw, year round average",
-     "grams": 40
-    },
-    {
+     "name": "cucumber",
+     "grams": 60.0,
      "fdc_id": 168409,
-     "description": "Cucumber, with peel, raw",
-     "grams": 40
+     "record": "Cucumber, with peel, raw"
+    },
+    {
+     "name": "tomato",
+     "grams": 60.0,
+     "fdc_id": 170457,
+     "record": "Tomatoes, red, ripe, raw, year round average"
+    },
+    {
+     "name": "salt",
+     "grams": 0.5,
+     "fdc_id": 173468,
+     "record": "Salt, table"
     }
    ],
-   "allergens": [],
-   "vegetarian": true,
-   "vegan": true,
+   "allergens": [
+    "egg"
+   ],
+   "diet": "egg",
+   "added": {
+    "salt": 0.5,
+    "sugar": 0,
+    "oil": 0
+   },
    "verification": "usda_reference"
   },
   {
-   "id": "moong-chaat",
-   "name": "Boiled moong chaat",
-   "also": [
-    "green gram chaat"
+   "id": "chicken-salad",
+   "name": "Grilled chicken salad",
+   "group": "protein",
+   "traits": [
+    "meal",
+    "savoury",
+    "filling",
+    "protein",
+    "salad",
+    "lunch",
+    "dinner",
+    "postworkout"
    ],
-   "category": "Homemade snack",
-   "type": "meal",
-   "roles": [
-    "crunchy_snack"
-   ],
-   "preparation": "120 g boiled whole moong with onion, tomato and cucumber.",
-   "serving_g": 230,
+   "prep_minutes": 20,
+   "method": "Cooked chicken breast with raw vegetables and lemon.",
+   "article": "Chicken salad",
+   "also": [],
+   "serving_g": 255.0,
    "per_serving": {
-    "energy": 151.2,
-    "protein": 9.37,
-    "fat": 0.61,
-    "saturated_fat": 0.18,
-    "trans_fat": 0.0,
-    "carbohydrates": 28.85,
-    "fiber": 10.31,
-    "sugars": 5.39,
-    "sodium": 6.4
+    "energy": 230.36,
+    "protein": 32.17,
+    "fat": 7.8,
+    "saturated_fat": 1.47,
+    "carbohydrates": 7.07,
+    "fiber": 1.39,
+    "sugars": 3.68,
+    "sodium": 467.1
    },
    "ingredients": [
     {
-     "fdc_id": 174257,
-     "description": "Mung beans, mature seeds, cooked, boiled, without salt",
-     "grams": 120
+     "name": "chicken",
+     "grams": 100.0,
+     "fdc_id": 171477,
+     "record": "Chicken, broilers or fryers, breast, meat only, cooked, roasted"
     },
     {
-     "fdc_id": 170000,
-     "description": "Onions, raw",
-     "grams": 30
-    },
-    {
-     "fdc_id": 170457,
-     "description": "Tomatoes, red, ripe, raw, year round average",
-     "grams": 40
-    },
-    {
+     "name": "cucumber",
+     "grams": 60.0,
      "fdc_id": 168409,
-     "description": "Cucumber, with peel, raw",
-     "grams": 40
+     "record": "Cucumber, with peel, raw"
+    },
+    {
+     "name": "tomato",
+     "grams": 60.0,
+     "fdc_id": 170457,
+     "record": "Tomatoes, red, ripe, raw, year round average"
+    },
+    {
+     "name": "onion",
+     "grams": 20.0,
+     "fdc_id": 170000,
+     "record": "Onions, raw"
+    },
+    {
+     "name": "lemon juice",
+     "grams": 10.0,
+     "fdc_id": 167747,
+     "record": "Lemon juice, raw"
+    },
+    {
+     "name": "oil",
+     "grams": 4.0,
+     "fdc_id": 171025,
+     "record": "Oil, sunflower, linoleic, (approx. 65%)"
+    },
+    {
+     "name": "salt",
+     "grams": 1.0,
+     "fdc_id": 173468,
+     "record": "Salt, table"
     }
    ],
    "allergens": [],
-   "vegetarian": true,
-   "vegan": true,
+   "diet": "nonveg",
+   "added": {
+    "salt": 1.0,
+    "sugar": 0,
+    "oil": 4.0
+   },
+   "verification": "usda_reference"
+  },
+  {
+   "id": "clear-soup",
+   "name": "Homemade vegetable soup",
+   "group": "meal",
+   "traits": [
+    "meal",
+    "savoury",
+    "warm",
+    "liquid",
+    "light",
+    "lunch",
+    "dinner"
+   ],
+   "prep_minutes": 20,
+   "method": "Chopped vegetables simmered in water.",
+   "article": "Vegetable soup",
+   "also": [],
+   "serving_g": 191.5,
+   "per_serving": {
+    "energy": 51.8,
+    "protein": 2.56,
+    "fat": 0.38,
+    "saturated_fat": 0.07,
+    "trans_fat": 0.0,
+    "carbohydrates": 11.33,
+    "fiber": 3.48,
+    "sugars": 6.2,
+    "sodium": 622.1
+   },
+   "ingredients": [
+    {
+     "name": "carrot",
+     "grams": 40.0,
+     "fdc_id": 170393,
+     "record": "Carrots, raw"
+    },
+    {
+     "name": "cabbage",
+     "grams": 40.0,
+     "fdc_id": 169975,
+     "record": "Cabbage, raw"
+    },
+    {
+     "name": "tomato",
+     "grams": 60.0,
+     "fdc_id": 170457,
+     "record": "Tomatoes, red, ripe, raw, year round average"
+    },
+    {
+     "name": "mushroom",
+     "grams": 30.0,
+     "fdc_id": 169251,
+     "record": "Mushrooms, white, raw"
+    },
+    {
+     "name": "onion",
+     "grams": 20.0,
+     "fdc_id": 170000,
+     "record": "Onions, raw"
+    },
+    {
+     "name": "salt",
+     "grams": 1.5,
+     "fdc_id": 173468,
+     "record": "Salt, table"
+    }
+   ],
+   "allergens": [],
+   "diet": "vegan",
+   "added": {
+    "salt": 1.5,
+    "sugar": 0,
+    "oil": 0
+   },
    "verification": "usda_reference"
   },
   {
    "id": "roasted-chana",
    "name": "Roasted chana",
+   "group": "legume_snack",
+   "traits": [
+    "savoury",
+    "crunchy",
+    "snack",
+    "tea",
+    "light",
+    "filling",
+    "ontogo"
+   ],
+   "prep_minutes": 0,
+   "method": "Dry roasted Bengal gram, without added salt.",
+   "article": "Chana dal",
    "also": [
     "bhuna chana",
     "phutana"
    ],
-   "category": "Pulses",
-   "type": "food",
-   "roles": [
-    "crunchy_snack",
-    "sweet_snack",
-    "nuts"
-   ],
-   "preparation": "Dry roasted Bengal gram, without added salt.",
    "serving_g": null,
    "per_serving": null,
-   "ingredients": [],
+   "ingredients": null,
    "allergens": [],
-   "vegetarian": true,
-   "vegan": true,
+   "diet": "vegan",
+   "added": {
+    "salt": 0,
+    "sugar": 0,
+    "oil": 0
+   },
    "verification": "no_composition_data"
   },
   {
    "id": "roasted-makhana",
    "name": "Roasted makhana",
+   "group": "legume_snack",
+   "traits": [
+    "savoury",
+    "crunchy",
+    "snack",
+    "tea",
+    "light",
+    "ontogo",
+    "masala"
+   ],
+   "prep_minutes": 10,
+   "method": "Fox nuts roasted with a little ghee or oil.",
+   "article": "Euryale ferox",
    "also": [
-    "fox nuts",
-    "phool makhana"
+    "phool makhana",
+    "fox nuts"
    ],
-   "category": "Seeds",
-   "type": "food",
-   "roles": [
-    "crunchy_snack"
-   ],
-   "preparation": "Dry roasted with little or no oil and salt.",
    "serving_g": null,
    "per_serving": null,
-   "ingredients": [],
+   "ingredients": null,
    "allergens": [],
-   "vegetarian": true,
-   "vegan": true,
+   "diet": "vegan",
+   "added": {
+    "salt": 0,
+    "sugar": 0,
+    "oil": 0
+   },
    "verification": "no_composition_data"
+  },
+  {
+   "id": "roasted-chickpeas",
+   "name": "Oven-roasted chickpeas",
+   "group": "legume_snack",
+   "traits": [
+    "savoury",
+    "crunchy",
+    "snack",
+    "tea",
+    "light",
+    "filling",
+    "masala"
+   ],
+   "prep_minutes": 40,
+   "method": "Dry boiled chickpeas, toss with oil and spices, and roast until crisp.",
+   "article": "Chickpea",
+   "also": [],
+   "serving_g": 105.8,
+   "per_serving": {
+    "energy": 208.2,
+    "protein": 8.86,
+    "fat": 7.59,
+    "saturated_fat": 0.78,
+    "carbohydrates": 27.4,
+    "fiber": 7.6,
+    "sugars": 4.8,
+    "sodium": 317.4
+   },
+   "ingredients": [
+    {
+     "name": "chickpeas, boiled",
+     "grams": 100.0,
+     "fdc_id": 173757,
+     "record": "Chickpeas (garbanzo beans, bengal gram), mature seeds, cooked, boiled, without salt"
+    },
+    {
+     "name": "oil",
+     "grams": 5.0,
+     "fdc_id": 171025,
+     "record": "Oil, sunflower, linoleic, (approx. 65%)"
+    },
+    {
+     "name": "salt",
+     "grams": 0.8,
+     "fdc_id": 173468,
+     "record": "Salt, table"
+    }
+   ],
+   "allergens": [],
+   "diet": "vegan",
+   "added": {
+    "salt": 0.8,
+    "sugar": 0,
+    "oil": 5.0
+   },
+   "verification": "usda_reference"
   },
   {
    "id": "plain-popcorn",
    "name": "Plain air-popped popcorn",
-   "also": [
-    "unsalted popcorn"
+   "group": "grain_snack",
+   "traits": [
+    "savoury",
+    "crunchy",
+    "snack",
+    "tea",
+    "light",
+    "dessert"
    ],
-   "category": "Whole grain",
-   "type": "food",
-   "roles": [
-    "crunchy_snack"
-   ],
-   "preparation": "Popped without oil or salt.",
-   "serving_g": 30,
+   "prep_minutes": 5,
+   "method": "Popped without oil or salt.",
+   "article": "Popcorn",
+   "also": [],
+   "serving_g": 30.0,
    "per_serving": {
     "energy": 114.6,
     "protein": 3.6,
@@ -416,33 +1514,461 @@
    },
    "ingredients": [
     {
+     "name": "popcorn",
+     "grams": 30.0,
      "fdc_id": 170246,
-     "description": "Snacks, popcorn, air-popped (Unsalted)",
-     "grams": 30
+     "record": "Snacks, popcorn, air-popped (Unsalted)"
     }
    ],
    "allergens": [],
-   "vegetarian": true,
-   "vegan": true,
+   "diet": "vegan",
+   "added": {
+    "salt": 0,
+    "sugar": 0,
+    "oil": 0
+   },
+   "verification": "usda_reference"
+  },
+  {
+   "id": "masala-popcorn",
+   "name": "Lightly spiced popcorn",
+   "group": "grain_snack",
+   "traits": [
+    "savoury",
+    "crunchy",
+    "snack",
+    "tea",
+    "light",
+    "masala"
+   ],
+   "prep_minutes": 8,
+   "method": "Air-popped corn tossed with a little oil, salt and chilli.",
+   "article": "Popcorn maker",
+   "also": [],
+   "serving_g": 34.6,
+   "per_serving": {
+    "energy": 149.96,
+    "protein": 3.6,
+    "fat": 5.26,
+    "saturated_fat": 0.58,
+    "carbohydrates": 23.37,
+    "fiber": 4.53,
+    "sodium": 234.0
+   },
+   "ingredients": [
+    {
+     "name": "popcorn",
+     "grams": 30.0,
+     "fdc_id": 170246,
+     "record": "Snacks, popcorn, air-popped (Unsalted)"
+    },
+    {
+     "name": "oil",
+     "grams": 4.0,
+     "fdc_id": 171025,
+     "record": "Oil, sunflower, linoleic, (approx. 65%)"
+    },
+    {
+     "name": "salt",
+     "grams": 0.6,
+     "fdc_id": 173468,
+     "record": "Salt, table"
+    }
+   ],
+   "allergens": [],
+   "diet": "vegan",
+   "added": {
+    "salt": 0.6,
+    "sugar": 0,
+    "oil": 4.0
+   },
+   "verification": "usda_reference"
+  },
+  {
+   "id": "sweet-potato-chips",
+   "name": "Baked sweet potato chips",
+   "group": "grain_snack",
+   "traits": [
+    "savoury",
+    "crunchy",
+    "snack",
+    "tea",
+    "light",
+    "chips"
+   ],
+   "prep_minutes": 35,
+   "method": "Slice thin, brush with oil and bake until crisp.",
+   "article": "Sweet potato fries",
+   "also": [],
+   "serving_g": 155.8,
+   "per_serving": {
+    "energy": 173.2,
+    "protein": 2.35,
+    "fat": 5.08,
+    "saturated_fat": 0.54,
+    "carbohydrates": 30.15,
+    "fiber": 4.5,
+    "sugars": 6.27,
+    "sodium": 392.9
+   },
+   "ingredients": [
+    {
+     "name": "sweet potato",
+     "grams": 150.0,
+     "fdc_id": 168482,
+     "record": "Sweet potato, raw, unprepared (Includes foods for USDA's Food Distribution Program)"
+    },
+    {
+     "name": "oil",
+     "grams": 5.0,
+     "fdc_id": 171025,
+     "record": "Oil, sunflower, linoleic, (approx. 65%)"
+    },
+    {
+     "name": "salt",
+     "grams": 0.8,
+     "fdc_id": 173468,
+     "record": "Salt, table"
+    }
+   ],
+   "allergens": [],
+   "diet": "vegan",
+   "added": {
+    "salt": 0.8,
+    "sugar": 0,
+    "oil": 5.0
+   },
+   "verification": "usda_reference"
+  },
+  {
+   "id": "crunchy-vegetables",
+   "name": "Carrot and cucumber sticks with hung curd",
+   "group": "vegetable",
+   "traits": [
+    "savoury",
+    "crunchy",
+    "snack",
+    "tea",
+    "light",
+    "cold",
+    "fresh",
+    "salad"
+   ],
+   "prep_minutes": 8,
+   "method": "Raw vegetable sticks with a spiced curd dip.",
+   "article": "Crudités",
+   "also": [
+    "gajar kheera"
+   ],
+   "serving_g": 200.5,
+   "per_serving": {
+    "energy": 67.6,
+    "protein": 6.24,
+    "fat": 0.44,
+    "saturated_fat": 0.11,
+    "trans_fat": 0.0,
+    "carbohydrates": 10.81,
+    "fiber": 2.13,
+    "sugars": 5.97,
+    "sodium": 255.2
+   },
+   "ingredients": [
+    {
+     "name": "carrot",
+     "grams": 60.0,
+     "fdc_id": 170393,
+     "record": "Carrots, raw"
+    },
+    {
+     "name": "cucumber",
+     "grams": 90.0,
+     "fdc_id": 168409,
+     "record": "Cucumber, with peel, raw"
+    },
+    {
+     "name": "strained curd",
+     "grams": 50.0,
+     "fdc_id": 170894,
+     "record": "Yogurt, Greek, plain, nonfat (Includes foods for USDA's Food Distribution Program)"
+    },
+    {
+     "name": "salt",
+     "grams": 0.5,
+     "fdc_id": 173468,
+     "record": "Salt, table"
+    }
+   ],
+   "allergens": [
+    "milk"
+   ],
+   "diet": "vegetarian",
+   "added": {
+    "salt": 0.5,
+    "sugar": 0,
+    "oil": 0
+   },
+   "verification": "usda_reference"
+  },
+  {
+   "id": "chana-chaat",
+   "name": "Boiled chana chaat",
+   "group": "salad",
+   "traits": [
+    "savoury",
+    "tangy",
+    "soft",
+    "snack",
+    "tea",
+    "filling",
+    "salad",
+    "masala",
+    "fresh"
+   ],
+   "prep_minutes": 10,
+   "method": "Boiled chickpeas with onion, tomato and cucumber. Time assumes boiled chickpeas.",
+   "article": "Chaat",
+   "also": [
+    "chole chaat"
+   ],
+   "serving_g": 210.6,
+   "per_serving": {
+    "energy": 188.3,
+    "protein": 9.76,
+    "fat": 2.75,
+    "saturated_fat": 0.31,
+    "trans_fat": 0.0,
+    "carbohydrates": 33.09,
+    "fiber": 8.72,
+    "sugars": 7.71,
+    "sodium": 243.65
+   },
+   "ingredients": [
+    {
+     "name": "chickpeas, boiled",
+     "grams": 100.0,
+     "fdc_id": 173757,
+     "record": "Chickpeas (garbanzo beans, bengal gram), mature seeds, cooked, boiled, without salt"
+    },
+    {
+     "name": "onion",
+     "grams": 25.0,
+     "fdc_id": 170000,
+     "record": "Onions, raw"
+    },
+    {
+     "name": "tomato",
+     "grams": 40.0,
+     "fdc_id": 170457,
+     "record": "Tomatoes, red, ripe, raw, year round average"
+    },
+    {
+     "name": "cucumber",
+     "grams": 40.0,
+     "fdc_id": 168409,
+     "record": "Cucumber, with peel, raw"
+    },
+    {
+     "name": "lemon juice",
+     "grams": 5.0,
+     "fdc_id": 167747,
+     "record": "Lemon juice, raw"
+    },
+    {
+     "name": "salt",
+     "grams": 0.6,
+     "fdc_id": 173468,
+     "record": "Salt, table"
+    }
+   ],
+   "allergens": [],
+   "diet": "vegan",
+   "added": {
+    "salt": 0.6,
+    "sugar": 0,
+    "oil": 0
+   },
+   "verification": "usda_reference"
+  },
+  {
+   "id": "sprouts-chaat",
+   "name": "Sprouted moong chaat",
+   "group": "salad",
+   "traits": [
+    "savoury",
+    "tangy",
+    "crunchy",
+    "snack",
+    "light",
+    "salad",
+    "fresh",
+    "breakfast",
+    "masala"
+   ],
+   "prep_minutes": 10,
+   "method": "Sprouted moong with vegetables and lemon. Lightly steam if preferred.",
+   "article": "Sprouting",
+   "also": [
+    "moong sprouts"
+   ],
+   "serving_g": 210.5,
+   "per_serving": {
+    "energy": 54.3,
+    "protein": 3.94,
+    "fat": 0.34,
+    "saturated_fat": 0.08,
+    "trans_fat": 0.0,
+    "carbohydrates": 11.63,
+    "fiber": 2.92,
+    "sugars": 7.04,
+    "sodium": 203.85
+   },
+   "ingredients": [
+    {
+     "name": "sprouted moong",
+     "grams": 100.0,
+     "fdc_id": 169957,
+     "record": "Mung beans, mature seeds, sprouted, raw"
+    },
+    {
+     "name": "onion",
+     "grams": 25.0,
+     "fdc_id": 170000,
+     "record": "Onions, raw"
+    },
+    {
+     "name": "tomato",
+     "grams": 40.0,
+     "fdc_id": 170457,
+     "record": "Tomatoes, red, ripe, raw, year round average"
+    },
+    {
+     "name": "cucumber",
+     "grams": 40.0,
+     "fdc_id": 168409,
+     "record": "Cucumber, with peel, raw"
+    },
+    {
+     "name": "lemon juice",
+     "grams": 5.0,
+     "fdc_id": 167747,
+     "record": "Lemon juice, raw"
+    },
+    {
+     "name": "salt",
+     "grams": 0.5,
+     "fdc_id": 173468,
+     "record": "Salt, table"
+    }
+   ],
+   "allergens": [],
+   "diet": "vegan",
+   "added": {
+    "salt": 0.5,
+    "sugar": 0,
+    "oil": 0
+   },
+   "verification": "usda_reference"
+  },
+  {
+   "id": "corn-chaat",
+   "name": "Sweet corn chaat",
+   "group": "salad",
+   "traits": [
+    "savoury",
+    "tangy",
+    "soft",
+    "snack",
+    "tea",
+    "warm",
+    "masala",
+    "corn"
+   ],
+   "prep_minutes": 10,
+   "method": "Boiled corn with lemon and spices.",
+   "article": "Sweet corn",
+   "also": [
+    "bhutta"
+   ],
+   "serving_g": 230.6,
+   "per_serving": {
+    "energy": 139.5,
+    "protein": 5.0,
+    "fat": 1.96,
+    "saturated_fat": 0.27,
+    "trans_fat": 0.0,
+    "carbohydrates": 30.89,
+    "fiber": 4.0,
+    "sugars": 8.35,
+    "sodium": 237.85
+   },
+   "ingredients": [
+    {
+     "name": "corn, boiled",
+     "grams": 120.0,
+     "fdc_id": 169999,
+     "record": "Corn, sweet, yellow, cooked, boiled, drained, without salt"
+    },
+    {
+     "name": "onion",
+     "grams": 25.0,
+     "fdc_id": 170000,
+     "record": "Onions, raw"
+    },
+    {
+     "name": "tomato",
+     "grams": 40.0,
+     "fdc_id": 170457,
+     "record": "Tomatoes, red, ripe, raw, year round average"
+    },
+    {
+     "name": "cucumber",
+     "grams": 40.0,
+     "fdc_id": 168409,
+     "record": "Cucumber, with peel, raw"
+    },
+    {
+     "name": "lemon juice",
+     "grams": 5.0,
+     "fdc_id": 167747,
+     "record": "Lemon juice, raw"
+    },
+    {
+     "name": "salt",
+     "grams": 0.6,
+     "fdc_id": 173468,
+     "record": "Salt, table"
+    }
+   ],
+   "allergens": [],
+   "diet": "vegan",
+   "added": {
+    "salt": 0.6,
+    "sugar": 0,
+    "oil": 0
+   },
    "verification": "usda_reference"
   },
   {
    "id": "roasted-peanuts",
    "name": "Dry roasted peanuts, unsalted",
+   "group": "nuts",
+   "traits": [
+    "savoury",
+    "neutral",
+    "crunchy",
+    "snack",
+    "tea",
+    "ontogo",
+    "nut",
+    "filling"
+   ],
+   "prep_minutes": 0,
+   "method": "Dry roasted, no salt.",
+   "article": "Peanut",
    "also": [
-    "moongfali",
-    "groundnuts"
+    "moongfali"
    ],
-   "category": "Nuts and seeds",
-   "type": "food",
-   "roles": [
-    "crunchy_snack",
-    "sweet_snack",
-    "nuts",
-    "peanut or nut butter"
-   ],
-   "preparation": "Dry roasted, no salt.",
-   "serving_g": 30,
+   "serving_g": 30.0,
    "per_serving": {
     "energy": 176.1,
     "protein": 7.32,
@@ -456,108 +1982,466 @@
    },
    "ingredients": [
     {
+     "name": "peanuts",
+     "grams": 30.0,
      "fdc_id": 173806,
-     "description": "Peanuts, all types, dry-roasted, without salt",
-     "grams": 30
+     "record": "Peanuts, all types, dry-roasted, without salt"
     }
    ],
    "allergens": [
     "peanuts"
    ],
-   "vegetarian": true,
-   "vegan": true,
+   "diet": "vegan",
+   "added": {
+    "salt": 0,
+    "sugar": 0,
+    "oil": 0
+   },
    "verification": "usda_reference"
   },
   {
-   "id": "almonds",
-   "name": "Almonds",
-   "also": [
-    "badam"
+   "id": "pumpkin-seeds",
+   "name": "Pumpkin and sunflower seeds",
+   "group": "nuts",
+   "traits": [
+    "savoury",
+    "neutral",
+    "crunchy",
+    "snack",
+    "ontogo",
+    "light",
+    "postworkout"
    ],
-   "category": "Nuts and seeds",
-   "type": "food",
-   "roles": [
-    "sweet_snack",
-    "nuts"
-   ],
-   "preparation": "Plain, unsalted.",
-   "serving_g": 28,
+   "prep_minutes": 0,
+   "method": "A small handful, unsalted.",
+   "article": "Pumpkin seed",
+   "also": [],
+   "serving_g": 25.0,
    "per_serving": {
-    "energy": 162.12,
-    "protein": 5.94,
-    "fat": 13.97,
-    "saturated_fat": 1.06,
+    "energy": 142.25,
+    "protein": 6.61,
+    "fat": 12.5,
+    "saturated_fat": 1.75,
+    "carbohydrates": 3.6,
+    "fiber": 1.76,
+    "sugars": 0.47,
+    "sodium": 1.95
+   },
+   "ingredients": [
+    {
+     "name": "pumpkin seeds",
+     "grams": 15.0,
+     "fdc_id": 170556,
+     "record": "Seeds, pumpkin and squash seed kernels, dried"
+    },
+    {
+     "name": "sunflower seeds",
+     "grams": 10.0,
+     "fdc_id": 170562,
+     "record": "Seeds, sunflower seed kernels, dried"
+    }
+   ],
+   "allergens": [],
+   "diet": "vegan",
+   "added": {
+    "salt": 0,
+    "sugar": 0,
+    "oil": 0
+   },
+   "verification": "usda_reference"
+  },
+  {
+   "id": "edamame",
+   "name": "Steamed edamame",
+   "group": "legume_snack",
+   "traits": [
+    "savoury",
+    "soft",
+    "snack",
+    "protein",
+    "warm"
+   ],
+   "prep_minutes": 8,
+   "method": "Young soybeans, steamed.",
+   "article": "Edamame",
+   "also": [],
+   "serving_g": 100.0,
+   "per_serving": {
+    "energy": 121.0,
+    "protein": 11.9,
+    "fat": 5.2,
+    "saturated_fat": 0.62,
+    "trans_fat": 0.01,
+    "carbohydrates": 8.91,
+    "fiber": 5.2,
+    "sugars": 2.18,
+    "sodium": 6.0
+   },
+   "ingredients": [
+    {
+     "name": "edamame",
+     "grams": 100.0,
+     "fdc_id": 168411,
+     "record": "Edamame, frozen, prepared"
+    }
+   ],
+   "allergens": [
+    "soybeans"
+   ],
+   "diet": "vegan",
+   "added": {
+    "salt": 0,
+    "sugar": 0,
+    "oil": 0
+   },
+   "verification": "usda_reference"
+  },
+  {
+   "id": "murmura-bhel",
+   "name": "Vegetable bhel with sprouts",
+   "group": "salad",
+   "traits": [
+    "savoury",
+    "tangy",
+    "crunchy",
+    "snack",
+    "tea",
+    "masala"
+   ],
+   "prep_minutes": 10,
+   "method": "Puffed rice tossed with sprouts, onion and tomato, without fried sev.",
+   "article": "Bhelpuri",
+   "also": [
+    "bhel"
+   ],
+   "serving_g": null,
+   "per_serving": null,
+   "ingredients": null,
+   "allergens": [],
+   "diet": "vegan",
+   "added": {
+    "salt": 0,
+    "sugar": 0,
+    "oil": 0
+   },
+   "verification": "no_composition_data"
+  },
+  {
+   "id": "kachumber",
+   "name": "Cucumber tomato salad",
+   "group": "salad",
+   "traits": [
+    "salad",
+    "savoury",
+    "cold",
+    "fresh",
+    "crunchy",
+    "light",
+    "lunch",
+    "dinner",
+    "tangy",
+    "snack"
+   ],
+   "prep_minutes": 7,
+   "method": "Chopped, dressed with lemon.",
+   "article": "Kachumbari",
+   "also": [
+    "kachumber"
+   ],
+   "serving_g": 195.5,
+   "per_serving": {
+    "energy": 38.0,
+    "protein": 1.49,
+    "fat": 0.28,
+    "saturated_fat": 0.07,
     "trans_fat": 0.0,
-    "carbohydrates": 6.05,
-    "fiber": 3.5,
-    "sugars": 1.22,
-    "sodium": 0.28
+    "carbohydrates": 8.99,
+    "fiber": 1.68,
+    "sugars": 4.56,
+    "sodium": 200.1
    },
    "ingredients": [
     {
-     "fdc_id": 170567,
-     "description": "Nuts, almonds",
-     "grams": 28
+     "name": "cucumber",
+     "grams": 100.0,
+     "fdc_id": 168409,
+     "record": "Cucumber, with peel, raw"
+    },
+    {
+     "name": "tomato",
+     "grams": 60.0,
+     "fdc_id": 170457,
+     "record": "Tomatoes, red, ripe, raw, year round average"
+    },
+    {
+     "name": "onion",
+     "grams": 25.0,
+     "fdc_id": 170000,
+     "record": "Onions, raw"
+    },
+    {
+     "name": "lemon juice",
+     "grams": 10.0,
+     "fdc_id": 167747,
+     "record": "Lemon juice, raw"
+    },
+    {
+     "name": "salt",
+     "grams": 0.5,
+     "fdc_id": 173468,
+     "record": "Salt, table"
     }
    ],
-   "allergens": [
-    "nuts"
-   ],
-   "vegetarian": true,
-   "vegan": true,
+   "allergens": [],
+   "diet": "vegan",
+   "added": {
+    "salt": 0.5,
+    "sugar": 0,
+    "oil": 0
+   },
    "verification": "usda_reference"
   },
   {
-   "id": "walnuts",
-   "name": "Walnuts",
+   "id": "carrot-salad",
+   "name": "Carrot and peanut salad",
+   "group": "salad",
+   "traits": [
+    "salad",
+    "savoury",
+    "cold",
+    "fresh",
+    "crunchy",
+    "light",
+    "lunch",
+    "dinner",
+    "snack",
+    "nut"
+   ],
+   "prep_minutes": 10,
+   "method": "Grated carrot with crushed peanuts.",
+   "article": "Carrot salad",
    "also": [
-    "akhrot"
+    "koshimbir"
    ],
-   "category": "Nuts and seeds",
-   "type": "food",
-   "roles": [
-    "sweet_snack",
-    "nuts"
-   ],
-   "preparation": "Plain.",
-   "serving_g": 28,
+   "serving_g": 120.5,
    "per_serving": {
-    "energy": 183.12,
-    "protein": 4.26,
-    "fat": 18.26,
-    "saturated_fat": 1.72,
-    "carbohydrates": 3.84,
-    "fiber": 1.88,
-    "sugars": 0.73,
-    "sodium": 0.56
+    "energy": 101.9,
+    "protein": 3.4,
+    "fat": 5.23,
+    "saturated_fat": 0.81,
+    "trans_fat": 0.0,
+    "carbohydrates": 12.4,
+    "fiber": 3.67,
+    "sugars": 5.48,
+    "sodium": 263.7
    },
    "ingredients": [
     {
-     "fdc_id": 170187,
-     "description": "Nuts, walnuts, english",
-     "grams": 28
+     "name": "carrot",
+     "grams": 100.0,
+     "fdc_id": 170393,
+     "record": "Carrots, raw"
+    },
+    {
+     "name": "peanuts",
+     "grams": 10.0,
+     "fdc_id": 173806,
+     "record": "Peanuts, all types, dry-roasted, without salt"
+    },
+    {
+     "name": "lemon juice",
+     "grams": 10.0,
+     "fdc_id": 167747,
+     "record": "Lemon juice, raw"
+    },
+    {
+     "name": "salt",
+     "grams": 0.5,
+     "fdc_id": 173468,
+     "record": "Salt, table"
     }
    ],
    "allergens": [
-    "nuts"
+    "peanuts"
    ],
-   "vegetarian": true,
-   "vegan": true,
+   "diet": "vegan",
+   "added": {
+    "salt": 0.5,
+    "sugar": 0,
+    "oil": 0
+   },
+   "verification": "usda_reference"
+  },
+  {
+   "id": "beet-salad",
+   "name": "Beetroot and curd salad",
+   "group": "salad",
+   "traits": [
+    "salad",
+    "savoury",
+    "cold",
+    "fresh",
+    "crunchy",
+    "light",
+    "lunch",
+    "dinner",
+    "creamy"
+   ],
+   "prep_minutes": 10,
+   "method": "Grated beetroot folded into curd.",
+   "article": "Beetroot salad",
+   "also": [
+    "pachadi"
+   ],
+   "serving_g": 160.5,
+   "per_serving": {
+    "energy": 84.8,
+    "protein": 5.49,
+    "fat": 1.38,
+    "saturated_fat": 0.82,
+    "carbohydrates": 13.28,
+    "fiber": 2.24,
+    "sugars": 11.04,
+    "sodium": 312.4
+   },
+   "ingredients": [
+    {
+     "name": "beetroot",
+     "grams": 80.0,
+     "fdc_id": 169145,
+     "record": "Beets, raw"
+    },
+    {
+     "name": "curd",
+     "grams": 80.0,
+     "fdc_id": 170886,
+     "record": "Yogurt, plain, low fat"
+    },
+    {
+     "name": "salt",
+     "grams": 0.5,
+     "fdc_id": 173468,
+     "record": "Salt, table"
+    }
+   ],
+   "allergens": [
+    "milk"
+   ],
+   "diet": "vegetarian",
+   "added": {
+    "salt": 0.5,
+    "sugar": 0,
+    "oil": 0
+   },
+   "verification": "usda_reference"
+  },
+  {
+   "id": "rajma-salad",
+   "name": "Kidney bean salad",
+   "group": "salad",
+   "traits": [
+    "salad",
+    "savoury",
+    "tangy",
+    "soft",
+    "filling",
+    "lunch",
+    "snack",
+    "fresh",
+    "protein"
+   ],
+   "prep_minutes": 10,
+   "method": "Boiled rajma with raw vegetables.",
+   "article": "Bean salad",
+   "also": [],
+   "serving_g": 240.6,
+   "per_serving": {
+    "energy": 157.3,
+    "protein": 9.83,
+    "fat": 0.71,
+    "saturated_fat": 0.13,
+    "trans_fat": 0.0,
+    "carbohydrates": 29.88,
+    "fiber": 9.03,
+    "sugars": 3.95,
+    "sodium": 239.55
+   },
+   "ingredients": [
+    {
+     "name": "rajma, boiled",
+     "grams": 100.0,
+     "fdc_id": 175194,
+     "record": "Beans, kidney, red, mature seeds, cooked, boiled, without salt"
+    },
+    {
+     "name": "onion",
+     "grams": 25.0,
+     "fdc_id": 170000,
+     "record": "Onions, raw"
+    },
+    {
+     "name": "tomato",
+     "grams": 40.0,
+     "fdc_id": 170457,
+     "record": "Tomatoes, red, ripe, raw, year round average"
+    },
+    {
+     "name": "cucumber",
+     "grams": 40.0,
+     "fdc_id": 168409,
+     "record": "Cucumber, with peel, raw"
+    },
+    {
+     "name": "lemon juice",
+     "grams": 5.0,
+     "fdc_id": 167747,
+     "record": "Lemon juice, raw"
+    },
+    {
+     "name": "capsicum",
+     "grams": 30.0,
+     "fdc_id": 170427,
+     "record": "Peppers, sweet, green, raw"
+    },
+    {
+     "name": "salt",
+     "grams": 0.6,
+     "fdc_id": 173468,
+     "record": "Salt, table"
+    }
+   ],
+   "allergens": [],
+   "diet": "vegan",
+   "added": {
+    "salt": 0.6,
+    "sugar": 0,
+    "oil": 0
+   },
    "verification": "usda_reference"
   },
   {
    "id": "apple",
    "name": "Apple",
+   "group": "fruit",
+   "traits": [
+    "fruit",
+    "sweet",
+    "fresh",
+    "light",
+    "snack",
+    "dessert",
+    "crunchy",
+    "apple",
+    "ontogo",
+    "tea"
+   ],
+   "prep_minutes": 3,
+   "method": "One medium apple, with skin.",
+   "article": "Honeycrisp",
    "also": [
     "seb"
    ],
-   "category": "Fruit",
-   "type": "fruit",
-   "roles": [
-    "sweet_snack"
-   ],
-   "preparation": "One medium apple, with skin.",
-   "serving_g": 180,
+   "serving_g": 180.0,
    "per_serving": {
     "energy": 93.6,
     "protein": 0.47,
@@ -571,29 +2455,47 @@
    },
    "ingredients": [
     {
+     "name": "apple",
+     "grams": 180.0,
      "fdc_id": 171688,
-     "description": "Apples, raw, with skin (Includes foods for USDA's Food Distribution Program)",
-     "grams": 180
+     "record": "Apples, raw, with skin (Includes foods for USDA's Food Distribution Program)"
     }
    ],
    "allergens": [],
-   "vegetarian": true,
-   "vegan": true,
+   "diet": "vegan",
+   "added": {
+    "salt": 0,
+    "sugar": 0,
+    "oil": 0
+   },
    "verification": "usda_reference"
   },
   {
    "id": "banana",
    "name": "Banana",
+   "group": "fruit",
+   "traits": [
+    "fruit",
+    "sweet",
+    "fresh",
+    "light",
+    "snack",
+    "dessert",
+    "soft",
+    "creamy",
+    "banana",
+    "ontogo",
+    "filling",
+    "postworkout",
+    "breakfast"
+   ],
+   "prep_minutes": 3,
+   "method": "One medium banana.",
+   "article": "Banana",
    "also": [
     "kela"
    ],
-   "category": "Fruit",
-   "type": "fruit",
-   "roles": [
-    "sweet_snack"
-   ],
-   "preparation": "One medium banana.",
-   "serving_g": 120,
+   "serving_g": 120.0,
    "per_serving": {
     "energy": 106.8,
     "protein": 1.31,
@@ -607,30 +2509,45 @@
    },
    "ingredients": [
     {
+     "name": "banana",
+     "grams": 120.0,
      "fdc_id": 173944,
-     "description": "Bananas, raw",
-     "grams": 120
+     "record": "Bananas, raw"
     }
    ],
    "allergens": [],
-   "vegetarian": true,
-   "vegan": true,
+   "diet": "vegan",
+   "added": {
+    "salt": 0,
+    "sugar": 0,
+    "oil": 0
+   },
    "verification": "usda_reference"
   },
   {
    "id": "guava",
    "name": "Guava",
+   "group": "fruit",
+   "traits": [
+    "fruit",
+    "sweet",
+    "fresh",
+    "light",
+    "snack",
+    "dessert",
+    "crunchy",
+    "tangy",
+    "ontogo",
+    "tea"
+   ],
+   "prep_minutes": 3,
+   "method": "One medium guava.",
+   "article": "Guava",
    "also": [
     "amrud",
     "peru"
    ],
-   "category": "Fruit",
-   "type": "fruit",
-   "roles": [
-    "sweet_snack"
-   ],
-   "preparation": "One medium guava.",
-   "serving_g": 110,
+   "serving_g": 110.0,
    "per_serving": {
     "energy": 74.8,
     "protein": 2.81,
@@ -644,30 +2561,44 @@
    },
    "ingredients": [
     {
+     "name": "guava",
+     "grams": 110.0,
      "fdc_id": 173044,
-     "description": "Guavas, common, raw",
-     "grams": 110
+     "record": "Guavas, common, raw"
     }
    ],
    "allergens": [],
-   "vegetarian": true,
-   "vegan": true,
+   "diet": "vegan",
+   "added": {
+    "salt": 0,
+    "sugar": 0,
+    "oil": 0
+   },
    "verification": "usda_reference"
   },
   {
    "id": "orange",
    "name": "Orange",
+   "group": "fruit",
+   "traits": [
+    "fruit",
+    "sweet",
+    "fresh",
+    "light",
+    "snack",
+    "dessert",
+    "juicy",
+    "tangy",
+    "orange",
+    "ontogo"
+   ],
+   "prep_minutes": 3,
+   "method": "One whole orange, not juiced.",
+   "article": "Orange (fruit)",
    "also": [
     "santra"
    ],
-   "category": "Fruit",
-   "type": "fruit",
-   "roles": [
-    "sweet_snack",
-    "beverage"
-   ],
-   "preparation": "One whole orange, not juiced.",
-   "serving_g": 130,
+   "serving_g": 130.0,
    "per_serving": {
     "energy": 61.1,
     "protein": 1.22,
@@ -681,147 +2612,1241 @@
    },
    "ingredients": [
     {
+     "name": "orange",
+     "grams": 130.0,
      "fdc_id": 169097,
-     "description": "Oranges, raw, all commercial varieties",
-     "grams": 130
+     "record": "Oranges, raw, all commercial varieties"
     }
    ],
    "allergens": [],
-   "vegetarian": true,
-   "vegan": true,
+   "diet": "vegan",
+   "added": {
+    "salt": 0,
+    "sugar": 0,
+    "oil": 0
+   },
    "verification": "usda_reference"
   },
   {
-   "id": "crunchy-vegetables",
-   "name": "Carrot and cucumber sticks",
+   "id": "papaya",
+   "name": "Papaya",
+   "group": "fruit",
+   "traits": [
+    "fruit",
+    "sweet",
+    "fresh",
+    "light",
+    "snack",
+    "dessert",
+    "soft",
+    "breakfast"
+   ],
+   "prep_minutes": 3,
+   "method": "A bowl of cubes.",
+   "article": "Papaya",
    "also": [
-    "gajar",
-    "kheera"
+    "papita"
    ],
-   "category": "Vegetables",
-   "type": "food",
-   "roles": [
-    "crunchy_snack"
-   ],
-   "preparation": "Raw, with lemon.",
-   "serving_g": 150,
+   "serving_g": 150.0,
    "per_serving": {
-    "energy": 38.1,
-    "protein": 1.14,
-    "fat": 0.24,
-    "saturated_fat": 0.05,
+    "energy": 64.5,
+    "protein": 0.7,
+    "fat": 0.39,
+    "saturated_fat": 0.12,
     "trans_fat": 0.0,
-    "carbohydrates": 9.01,
-    "fiber": 2.13,
-    "sugars": 4.35,
-    "sodium": 43.2
+    "carbohydrates": 16.2,
+    "fiber": 2.55,
+    "sugars": 11.73,
+    "sodium": 12.0
    },
    "ingredients": [
     {
-     "fdc_id": 170393,
-     "description": "Carrots, raw",
-     "grams": 60
+     "name": "papaya",
+     "grams": 150.0,
+     "fdc_id": 169926,
+     "record": "Papayas, raw"
+    }
+   ],
+   "allergens": [],
+   "diet": "vegan",
+   "added": {
+    "salt": 0,
+    "sugar": 0,
+    "oil": 0
+   },
+   "verification": "usda_reference"
+  },
+  {
+   "id": "watermelon",
+   "name": "Chilled watermelon",
+   "group": "fruit",
+   "traits": [
+    "fruit",
+    "sweet",
+    "fresh",
+    "light",
+    "snack",
+    "dessert",
+    "juicy",
+    "cold"
+   ],
+   "prep_minutes": 3,
+   "method": "A bowl of chilled cubes.",
+   "article": "Watermelon",
+   "also": [
+    "tarbooj"
+   ],
+   "serving_g": 200.0,
+   "per_serving": {
+    "energy": 60.0,
+    "protein": 1.22,
+    "fat": 0.3,
+    "saturated_fat": 0.03,
+    "trans_fat": 0.0,
+    "carbohydrates": 15.1,
+    "fiber": 0.8,
+    "sugars": 12.4,
+    "sodium": 2.0
+   },
+   "ingredients": [
+    {
+     "name": "watermelon",
+     "grams": 200.0,
+     "fdc_id": 167765,
+     "record": "Watermelon, raw"
+    }
+   ],
+   "allergens": [],
+   "diet": "vegan",
+   "added": {
+    "salt": 0,
+    "sugar": 0,
+    "oil": 0
+   },
+   "verification": "usda_reference"
+  },
+  {
+   "id": "pomegranate",
+   "name": "Pomegranate",
+   "group": "fruit",
+   "traits": [
+    "fruit",
+    "sweet",
+    "fresh",
+    "light",
+    "snack",
+    "dessert",
+    "juicy",
+    "crunchy",
+    "tangy"
+   ],
+   "prep_minutes": 3,
+   "method": "A small bowl of arils.",
+   "article": "Pomegranate",
+   "also": [
+    "anar"
+   ],
+   "serving_g": 120.0,
+   "per_serving": {
+    "energy": 99.6,
+    "protein": 2.0,
+    "fat": 1.4,
+    "saturated_fat": 0.14,
+    "trans_fat": 0.0,
+    "carbohydrates": 22.44,
+    "fiber": 4.8,
+    "sugars": 16.44,
+    "sodium": 3.6
+   },
+   "ingredients": [
+    {
+     "name": "pomegranate",
+     "grams": 120.0,
+     "fdc_id": 169134,
+     "record": "Pomegranates, raw"
+    }
+   ],
+   "allergens": [],
+   "diet": "vegan",
+   "added": {
+    "salt": 0,
+    "sugar": 0,
+    "oil": 0
+   },
+   "verification": "usda_reference"
+  },
+  {
+   "id": "mango",
+   "name": "Fresh mango",
+   "group": "fruit",
+   "traits": [
+    "fruit",
+    "sweet",
+    "fresh",
+    "light",
+    "snack",
+    "dessert",
+    "soft",
+    "juicy",
+    "mango"
+   ],
+   "prep_minutes": 3,
+   "method": "A bowl of cubes, in season.",
+   "article": "Mango",
+   "also": [
+    "aam"
+   ],
+   "serving_g": 150.0,
+   "per_serving": {
+    "energy": 90.0,
+    "protein": 1.23,
+    "fat": 0.57,
+    "saturated_fat": 0.14,
+    "trans_fat": 0.0,
+    "carbohydrates": 22.5,
+    "fiber": 2.4,
+    "sugars": 20.55,
+    "sodium": 1.5
+   },
+   "ingredients": [
+    {
+     "name": "mango",
+     "grams": 150.0,
+     "fdc_id": 169910,
+     "record": "Mangos, raw"
+    }
+   ],
+   "allergens": [],
+   "diet": "vegan",
+   "added": {
+    "salt": 0,
+    "sugar": 0,
+    "oil": 0
+   },
+   "verification": "usda_reference"
+  },
+  {
+   "id": "sapota",
+   "name": "Chikoo",
+   "group": "fruit",
+   "traits": [
+    "fruit",
+    "sweet",
+    "fresh",
+    "light",
+    "snack",
+    "dessert",
+    "soft"
+   ],
+   "prep_minutes": 3,
+   "method": "Two small fruit.",
+   "article": "Manilkara zapota",
+   "also": [
+    "sapota"
+   ],
+   "serving_g": 120.0,
+   "per_serving": {
+    "energy": 99.6,
+    "protein": 0.53,
+    "fat": 1.32,
+    "saturated_fat": 0.23,
+    "trans_fat": 0.0,
+    "carbohydrates": 24.0,
+    "fiber": 6.36,
+    "sodium": 14.4
+   },
+   "ingredients": [
+    {
+     "name": "sapota",
+     "grams": 120.0,
+     "fdc_id": 167759,
+     "record": "Sapodilla, raw"
+    }
+   ],
+   "allergens": [],
+   "diet": "vegan",
+   "added": {
+    "salt": 0,
+    "sugar": 0,
+    "oil": 0
+   },
+   "verification": "usda_reference"
+  },
+  {
+   "id": "jamun",
+   "name": "Jamun",
+   "group": "fruit",
+   "traits": [
+    "fruit",
+    "sweet",
+    "fresh",
+    "light",
+    "snack",
+    "dessert",
+    "juicy",
+    "tangy"
+   ],
+   "prep_minutes": 3,
+   "method": "A bowl, in season.",
+   "article": "Syzygium cumini",
+   "also": [
+    "java plum"
+   ],
+   "serving_g": 100.0,
+   "per_serving": {
+    "energy": 60.0,
+    "protein": 0.72,
+    "fat": 0.23,
+    "trans_fat": 0.0,
+    "carbohydrates": 15.6,
+    "sodium": 14.0
+   },
+   "ingredients": [
+    {
+     "name": "jamun",
+     "grams": 100.0,
+     "fdc_id": 168150,
+     "record": "Java-plum, (jambolan), raw"
+    }
+   ],
+   "allergens": [],
+   "diet": "vegan",
+   "added": {
+    "salt": 0,
+    "sugar": 0,
+    "oil": 0
+   },
+   "verification": "usda_reference"
+  },
+  {
+   "id": "pineapple",
+   "name": "Pineapple",
+   "group": "fruit",
+   "traits": [
+    "fruit",
+    "sweet",
+    "fresh",
+    "light",
+    "snack",
+    "dessert",
+    "juicy",
+    "tangy",
+    "pineapple"
+   ],
+   "prep_minutes": 3,
+   "method": "A bowl of cubes.",
+   "article": "Pineapple",
+   "also": [
+    "ananas"
+   ],
+   "serving_g": 150.0,
+   "per_serving": {
+    "energy": 75.0,
+    "protein": 0.81,
+    "fat": 0.18,
+    "saturated_fat": 0.01,
+    "trans_fat": 0.0,
+    "carbohydrates": 19.65,
+    "fiber": 2.1,
+    "sugars": 14.78,
+    "sodium": 1.5
+   },
+   "ingredients": [
+    {
+     "name": "pineapple",
+     "grams": 150.0,
+     "fdc_id": 169124,
+     "record": "Pineapple, raw, all varieties"
+    }
+   ],
+   "allergens": [],
+   "diet": "vegan",
+   "added": {
+    "salt": 0,
+    "sugar": 0,
+    "oil": 0
+   },
+   "verification": "usda_reference"
+  },
+  {
+   "id": "muskmelon",
+   "name": "Muskmelon",
+   "group": "fruit",
+   "traits": [
+    "fruit",
+    "sweet",
+    "fresh",
+    "light",
+    "snack",
+    "dessert",
+    "juicy",
+    "cold"
+   ],
+   "prep_minutes": 3,
+   "method": "A bowl of cubes.",
+   "article": "Cantaloupe",
+   "also": [
+    "kharbooja"
+   ],
+   "serving_g": 180.0,
+   "per_serving": {
+    "energy": 61.2,
+    "protein": 1.51,
+    "fat": 0.34,
+    "saturated_fat": 0.09,
+    "trans_fat": 0.0,
+    "carbohydrates": 14.69,
+    "fiber": 1.62,
+    "sugars": 14.15,
+    "sodium": 28.8
+   },
+   "ingredients": [
+    {
+     "name": "muskmelon",
+     "grams": 180.0,
+     "fdc_id": 169092,
+     "record": "Melons, cantaloupe, raw"
+    }
+   ],
+   "allergens": [],
+   "diet": "vegan",
+   "added": {
+    "salt": 0,
+    "sugar": 0,
+    "oil": 0
+   },
+   "verification": "usda_reference"
+  },
+  {
+   "id": "pear",
+   "name": "Pear",
+   "group": "fruit",
+   "traits": [
+    "fruit",
+    "sweet",
+    "fresh",
+    "light",
+    "snack",
+    "dessert",
+    "juicy",
+    "crunchy",
+    "ontogo"
+   ],
+   "prep_minutes": 3,
+   "method": "One medium pear.",
+   "article": "Pear",
+   "also": [
+    "nashpati"
+   ],
+   "serving_g": 170.0,
+   "per_serving": {
+    "energy": 96.9,
+    "protein": 0.61,
+    "fat": 0.24,
+    "saturated_fat": 0.04,
+    "trans_fat": 0.0,
+    "carbohydrates": 25.84,
+    "fiber": 5.27,
+    "sugars": 16.57,
+    "sodium": 1.7
+   },
+   "ingredients": [
+    {
+     "name": "pear",
+     "grams": 170.0,
+     "fdc_id": 169118,
+     "record": "Pears, raw"
+    }
+   ],
+   "allergens": [],
+   "diet": "vegan",
+   "added": {
+    "salt": 0,
+    "sugar": 0,
+    "oil": 0
+   },
+   "verification": "usda_reference"
+  },
+  {
+   "id": "grapes",
+   "name": "Grapes",
+   "group": "fruit",
+   "traits": [
+    "fruit",
+    "sweet",
+    "fresh",
+    "light",
+    "snack",
+    "dessert",
+    "juicy",
+    "ontogo",
+    "grape"
+   ],
+   "prep_minutes": 3,
+   "method": "A small bunch.",
+   "article": "Grape",
+   "also": [
+    "angoor"
+   ],
+   "serving_g": 120.0,
+   "per_serving": {
+    "energy": 82.8,
+    "protein": 0.86,
+    "fat": 0.19,
+    "saturated_fat": 0.06,
+    "trans_fat": 0.0,
+    "carbohydrates": 21.72,
+    "fiber": 1.08,
+    "sugars": 18.6,
+    "sodium": 2.4
+   },
+   "ingredients": [
+    {
+     "name": "grapes",
+     "grams": 120.0,
+     "fdc_id": 174683,
+     "record": "Grapes, red or green (European type, such as Thompson seedless), raw"
+    }
+   ],
+   "allergens": [],
+   "diet": "vegan",
+   "added": {
+    "salt": 0,
+    "sugar": 0,
+    "oil": 0
+   },
+   "verification": "usda_reference"
+  },
+  {
+   "id": "strawberries",
+   "name": "Strawberries",
+   "group": "fruit",
+   "traits": [
+    "fruit",
+    "sweet",
+    "fresh",
+    "light",
+    "snack",
+    "dessert",
+    "juicy",
+    "tangy",
+    "strawberry",
+    "berry"
+   ],
+   "prep_minutes": 3,
+   "method": "A bowl.",
+   "article": "Strawberry",
+   "also": [],
+   "serving_g": 150.0,
+   "per_serving": {
+    "energy": 48.0,
+    "protein": 1.0,
+    "fat": 0.45,
+    "saturated_fat": 0.02,
+    "trans_fat": 0.0,
+    "carbohydrates": 11.52,
+    "fiber": 3.0,
+    "sugars": 7.33,
+    "sodium": 1.5
+   },
+   "ingredients": [
+    {
+     "name": "strawberries",
+     "grams": 150.0,
+     "fdc_id": 167762,
+     "record": "Strawberries, raw"
+    }
+   ],
+   "allergens": [],
+   "diet": "vegan",
+   "added": {
+    "salt": 0,
+    "sugar": 0,
+    "oil": 0
+   },
+   "verification": "usda_reference"
+  },
+  {
+   "id": "kiwi",
+   "name": "Kiwi",
+   "group": "fruit",
+   "traits": [
+    "fruit",
+    "sweet",
+    "fresh",
+    "light",
+    "snack",
+    "dessert",
+    "juicy",
+    "tangy"
+   ],
+   "prep_minutes": 3,
+   "method": "Two kiwis.",
+   "article": "Kiwifruit",
+   "also": [],
+   "serving_g": 150.0,
+   "per_serving": {
+    "energy": 91.5,
+    "protein": 1.71,
+    "fat": 0.78,
+    "saturated_fat": 0.04,
+    "trans_fat": 0.0,
+    "carbohydrates": 22.05,
+    "fiber": 4.5,
+    "sugars": 13.48,
+    "sodium": 4.5
+   },
+   "ingredients": [
+    {
+     "name": "kiwi",
+     "grams": 150.0,
+     "fdc_id": 168153,
+     "record": "Kiwifruit, green, raw"
+    }
+   ],
+   "allergens": [],
+   "diet": "vegan",
+   "added": {
+    "salt": 0,
+    "sugar": 0,
+    "oil": 0
+   },
+   "verification": "usda_reference"
+  },
+  {
+   "id": "fruit-bowl",
+   "name": "Mixed fruit bowl",
+   "group": "fruit",
+   "traits": [
+    "fruit",
+    "sweet",
+    "fresh",
+    "light",
+    "snack",
+    "dessert",
+    "juicy",
+    "crunchy",
+    "cold",
+    "breakfast",
+    "mango"
+   ],
+   "prep_minutes": 10,
+   "method": "Chopped seasonal fruit.",
+   "article": "Fruit salad",
+   "also": [],
+   "serving_g": 220.0,
+   "per_serving": {
+    "energy": 118.4,
+    "protein": 1.67,
+    "fat": 0.8,
+    "saturated_fat": 0.12,
+    "trans_fat": 0.0,
+    "carbohydrates": 29.32,
+    "fiber": 5.5,
+    "sugars": 22.02,
+    "sodium": 6.6
+   },
+   "ingredients": [
+    {
+     "name": "papaya",
+     "grams": 60.0,
+     "fdc_id": 169926,
+     "record": "Papayas, raw"
     },
     {
-     "fdc_id": 168409,
-     "description": "Cucumber, with peel, raw",
-     "grams": 90
+     "name": "pomegranate",
+     "grams": 40.0,
+     "fdc_id": 169134,
+     "record": "Pomegranates, raw"
+    },
+    {
+     "name": "apple",
+     "grams": 60.0,
+     "fdc_id": 171688,
+     "record": "Apples, raw, with skin (Includes foods for USDA's Food Distribution Program)"
+    },
+    {
+     "name": "orange",
+     "grams": 60.0,
+     "fdc_id": 169097,
+     "record": "Oranges, raw, all commercial varieties"
     }
    ],
    "allergens": [],
-   "vegetarian": true,
-   "vegan": true,
+   "diet": "vegan",
+   "added": {
+    "salt": 0,
+    "sugar": 0,
+    "oil": 0
+   },
    "verification": "usda_reference"
   },
   {
-   "id": "sweet-potato",
-   "name": "Boiled sweet potato",
+   "id": "almonds",
+   "name": "Almonds",
+   "group": "nuts",
+   "traits": [
+    "neutral",
+    "sweet",
+    "crunchy",
+    "nut",
+    "snack",
+    "tea",
+    "ontogo",
+    "savoury",
+    "almond",
+    "postworkout"
+   ],
+   "prep_minutes": 0,
+   "method": "A small handful, plain.",
+   "article": "Almond",
    "also": [
-    "shakarkandi"
+    "badam"
    ],
-   "category": "Vegetables",
-   "type": "food",
-   "roles": [
-    "sweet_snack"
-   ],
-   "preparation": "Boiled without skin or salt.",
-   "serving_g": 150,
+   "serving_g": 20.0,
    "per_serving": {
-    "energy": 114.0,
-    "protein": 2.06,
-    "fat": 0.21,
-    "saturated_fat": 0.05,
+    "energy": 115.8,
+    "protein": 4.24,
+    "fat": 9.98,
+    "saturated_fat": 0.76,
     "trans_fat": 0.0,
-    "carbohydrates": 26.55,
-    "fiber": 3.75,
-    "sugars": 8.61,
-    "sodium": 40.5
+    "carbohydrates": 4.32,
+    "fiber": 2.5,
+    "sugars": 0.87,
+    "sodium": 0.2
    },
    "ingredients": [
     {
-     "fdc_id": 168484,
-     "description": "Sweet potato, cooked, boiled, without skin",
-     "grams": 150
+     "name": "almonds",
+     "grams": 20.0,
+     "fdc_id": 170567,
+     "record": "Nuts, almonds"
     }
    ],
-   "allergens": [],
-   "vegetarian": true,
-   "vegan": true,
+   "allergens": [
+    "nuts"
+   ],
+   "diet": "vegan",
+   "added": {
+    "salt": 0,
+    "sugar": 0,
+    "oil": 0
+   },
+   "verification": "usda_reference"
+  },
+  {
+   "id": "walnuts",
+   "name": "Walnuts",
+   "group": "nuts",
+   "traits": [
+    "neutral",
+    "sweet",
+    "crunchy",
+    "nut",
+    "snack",
+    "tea",
+    "ontogo",
+    "savoury"
+   ],
+   "prep_minutes": 0,
+   "method": "A few halves.",
+   "article": "Walnut",
+   "also": [
+    "akhrot"
+   ],
+   "serving_g": 15.0,
+   "per_serving": {
+    "energy": 98.1,
+    "protein": 2.28,
+    "fat": 9.78,
+    "saturated_fat": 0.92,
+    "carbohydrates": 2.06,
+    "fiber": 1.0,
+    "sugars": 0.39,
+    "sodium": 0.3
+   },
+   "ingredients": [
+    {
+     "name": "walnuts",
+     "grams": 15.0,
+     "fdc_id": 170187,
+     "record": "Nuts, walnuts, english"
+    }
+   ],
+   "allergens": [
+    "nuts"
+   ],
+   "diet": "vegan",
+   "added": {
+    "salt": 0,
+    "sugar": 0,
+    "oil": 0
+   },
+   "verification": "usda_reference"
+  },
+  {
+   "id": "pistachios",
+   "name": "Pistachios",
+   "group": "nuts",
+   "traits": [
+    "neutral",
+    "sweet",
+    "crunchy",
+    "nut",
+    "snack",
+    "tea",
+    "ontogo",
+    "savoury"
+   ],
+   "prep_minutes": 0,
+   "method": "A small handful, unsalted.",
+   "article": "Pistachio",
+   "also": [
+    "pista"
+   ],
+   "serving_g": 20.0,
+   "per_serving": {
+    "energy": 112.0,
+    "protein": 4.04,
+    "fat": 9.06,
+    "saturated_fat": 1.18,
+    "trans_fat": 0.0,
+    "carbohydrates": 5.44,
+    "fiber": 2.12,
+    "sugars": 1.53,
+    "sodium": 0.2
+   },
+   "ingredients": [
+    {
+     "name": "pistachios",
+     "grams": 20.0,
+     "fdc_id": 170184,
+     "record": "Nuts, pistachio nuts, raw"
+    }
+   ],
+   "allergens": [
+    "nuts"
+   ],
+   "diet": "vegan",
+   "added": {
+    "salt": 0,
+    "sugar": 0,
+    "oil": 0
+   },
+   "verification": "usda_reference"
+  },
+  {
+   "id": "cashews",
+   "name": "Cashews",
+   "group": "nuts",
+   "traits": [
+    "neutral",
+    "sweet",
+    "crunchy",
+    "nut",
+    "snack",
+    "tea",
+    "ontogo",
+    "savoury",
+    "cashew",
+    "creamy"
+   ],
+   "prep_minutes": 0,
+   "method": "A few, unsalted.",
+   "article": "Cashew",
+   "also": [
+    "kaju"
+   ],
+   "serving_g": 20.0,
+   "per_serving": {
+    "energy": 110.6,
+    "protein": 3.64,
+    "fat": 8.76,
+    "saturated_fat": 1.56,
+    "carbohydrates": 6.04,
+    "fiber": 0.66,
+    "sugars": 1.18,
+    "sodium": 2.4
+   },
+   "ingredients": [
+    {
+     "name": "cashews",
+     "grams": 20.0,
+     "fdc_id": 170162,
+     "record": "Nuts, cashew nuts, raw"
+    }
+   ],
+   "allergens": [
+    "nuts"
+   ],
+   "diet": "vegan",
+   "added": {
+    "salt": 0,
+    "sugar": 0,
+    "oil": 0
+   },
+   "verification": "usda_reference"
+  },
+  {
+   "id": "dates-almonds",
+   "name": "Dates with almonds",
+   "group": "dried_fruit",
+   "traits": [
+    "sweet",
+    "chewy",
+    "crunchy",
+    "snack",
+    "dessert",
+    "tea",
+    "ontogo",
+    "nut",
+    "almond",
+    "chocolate",
+    "caramel"
+   ],
+   "prep_minutes": 3,
+   "method": "Two small dates stuffed with almonds.",
+   "article": "Date palm",
+   "also": [
+    "khajur badam"
+   ],
+   "serving_g": 40.0,
+   "per_serving": {
+    "energy": 142.5,
+    "protein": 2.85,
+    "fat": 5.11,
+    "saturated_fat": 0.39,
+    "trans_fat": 0.0,
+    "carbohydrates": 24.66,
+    "fiber": 3.65,
+    "sugars": 19.45,
+    "sodium": 0.7
+   },
+   "ingredients": [
+    {
+     "name": "dates",
+     "grams": 30.0,
+     "fdc_id": 171726,
+     "record": "Dates, deglet noor"
+    },
+    {
+     "name": "almonds",
+     "grams": 10.0,
+     "fdc_id": 170567,
+     "record": "Nuts, almonds"
+    }
+   ],
+   "allergens": [
+    "nuts"
+   ],
+   "diet": "vegan",
+   "added": {
+    "salt": 0,
+    "sugar": 0,
+    "oil": 0
+   },
+   "verification": "usda_reference"
+  },
+  {
+   "id": "date-cocoa-bites",
+   "name": "Date, walnut and cocoa bites",
+   "group": "dessert",
+   "traits": [
+    "sweet",
+    "chewy",
+    "dessert",
+    "snack",
+    "chocolate",
+    "nut",
+    "ontogo",
+    "postworkout"
+   ],
+   "prep_minutes": 15,
+   "method": "Blend, roll into small balls and chill.",
+   "article": "Energy bite",
+   "also": [],
+   "serving_g": 45.0,
+   "per_serving": {
+    "energy": 161.4,
+    "protein": 3.23,
+    "fat": 7.32,
+    "saturated_fat": 1.03,
+    "carbohydrates": 26.77,
+    "fiber": 4.92,
+    "sugars": 19.37,
+    "sodium": 1.85
+   },
+   "ingredients": [
+    {
+     "name": "dates",
+     "grams": 30.0,
+     "fdc_id": 171726,
+     "record": "Dates, deglet noor"
+    },
+    {
+     "name": "walnuts",
+     "grams": 10.0,
+     "fdc_id": 170187,
+     "record": "Nuts, walnuts, english"
+    },
+    {
+     "name": "cocoa",
+     "grams": 5.0,
+     "fdc_id": 169593,
+     "record": "Cocoa, dry powder, unsweetened"
+    }
+   ],
+   "allergens": [
+    "nuts"
+   ],
+   "diet": "vegan",
+   "added": {
+    "salt": 0,
+    "sugar": 0,
+    "oil": 0
+   },
+   "verification": "usda_reference"
+  },
+  {
+   "id": "figs-walnuts",
+   "name": "Dried figs with walnuts",
+   "group": "dried_fruit",
+   "traits": [
+    "sweet",
+    "chewy",
+    "crunchy",
+    "snack",
+    "tea",
+    "ontogo",
+    "nut"
+   ],
+   "prep_minutes": 0,
+   "method": "Two figs with a few walnut halves.",
+   "article": "Ficus carica",
+   "also": [
+    "anjeer"
+   ],
+   "serving_g": 40.0,
+   "per_serving": {
+    "energy": 140.1,
+    "protein": 2.51,
+    "fat": 6.8,
+    "saturated_fat": 0.66,
+    "carbohydrates": 20.54,
+    "fiber": 3.61,
+    "sugars": 14.63,
+    "sodium": 3.2
+   },
+   "ingredients": [
+    {
+     "name": "figs",
+     "grams": 30.0,
+     "fdc_id": 174665,
+     "record": "Figs, dried, uncooked"
+    },
+    {
+     "name": "walnuts",
+     "grams": 10.0,
+     "fdc_id": 170187,
+     "record": "Nuts, walnuts, english"
+    }
+   ],
+   "allergens": [
+    "nuts"
+   ],
+   "diet": "vegan",
+   "added": {
+    "salt": 0,
+    "sugar": 0,
+    "oil": 0
+   },
+   "verification": "usda_reference"
+  },
+  {
+   "id": "raisins-peanuts",
+   "name": "Raisins with roasted peanuts",
+   "group": "dried_fruit",
+   "traits": [
+    "sweet",
+    "savoury",
+    "chewy",
+    "crunchy",
+    "snack",
+    "ontogo",
+    "nut"
+   ],
+   "prep_minutes": 0,
+   "method": "A small handful of each.",
+   "article": "Raisin",
+   "also": [
+    "kishmish"
+   ],
+   "serving_g": 40.0,
+   "per_serving": {
+    "energy": 177.2,
+    "protein": 5.54,
+    "fat": 9.99,
+    "saturated_fat": 1.56,
+    "trans_fat": 0.01,
+    "carbohydrates": 20.12,
+    "fiber": 2.58,
+    "sugars": 14.02,
+    "sodium": 6.4
+   },
+   "ingredients": [
+    {
+     "name": "raisins",
+     "grams": 20.0,
+     "fdc_id": 168165,
+     "record": "Raisins, dark, seedless (Includes foods for USDA's Food Distribution Program)"
+    },
+    {
+     "name": "peanuts",
+     "grams": 20.0,
+     "fdc_id": 173806,
+     "record": "Peanuts, all types, dry-roasted, without salt"
+    }
+   ],
+   "allergens": [
+    "peanuts"
+   ],
+   "diet": "vegan",
+   "added": {
+    "salt": 0,
+    "sugar": 0,
+    "oil": 0
+   },
+   "verification": "usda_reference"
+  },
+  {
+   "id": "til-jaggery-free",
+   "name": "Sesame date squares",
+   "group": "dessert",
+   "traits": [
+    "sweet",
+    "chewy",
+    "crunchy",
+    "dessert",
+    "snack",
+    "tea"
+   ],
+   "prep_minutes": 15,
+   "method": "Roasted sesame pressed with date paste.",
+   "article": "Gajak",
+   "also": [
+    "til chikki without sugar"
+   ],
+   "serving_g": 42.0,
+   "per_serving": {
+    "energy": 153.36,
+    "protein": 2.86,
+    "fat": 6.08,
+    "saturated_fat": 0.84,
+    "carbohydrates": 25.31,
+    "fiber": 3.82,
+    "sugars": 19.06,
+    "sodium": 1.92
+   },
+   "ingredients": [
+    {
+     "name": "sesame",
+     "grams": 12.0,
+     "fdc_id": 170150,
+     "record": "Seeds, sesame seeds, whole, dried"
+    },
+    {
+     "name": "dates",
+     "grams": 30.0,
+     "fdc_id": 171726,
+     "record": "Dates, deglet noor"
+    }
+   ],
+   "allergens": [
+    "sesame"
+   ],
+   "diet": "vegan",
+   "added": {
+    "salt": 0,
+    "sugar": 0,
+    "oil": 0
+   },
    "verification": "usda_reference"
   },
   {
    "id": "plain-curd",
    "name": "Plain low-fat curd",
+   "group": "dairy",
+   "traits": [
+    "neutral",
+    "savoury",
+    "creamy",
+    "cold",
+    "soft",
+    "light",
+    "curd",
+    "breakfast",
+    "snack",
+    "dessert"
+   ],
+   "prep_minutes": 0,
+   "method": "Unsweetened.",
+   "article": "Dahi (curd)",
    "also": [
     "dahi"
    ],
-   "category": "Dairy",
-   "type": "food",
-   "roles": [
-    "sweet_snack",
-    "curd"
-   ],
-   "preparation": "Unsweetened.",
-   "serving_g": 100,
+   "serving_g": 150.0,
    "per_serving": {
-    "energy": 63.0,
-    "protein": 5.25,
-    "fat": 1.55,
-    "saturated_fat": 1.0,
-    "carbohydrates": 7.04,
+    "energy": 94.5,
+    "protein": 7.88,
+    "fat": 2.33,
+    "saturated_fat": 1.5,
+    "carbohydrates": 10.56,
     "fiber": 0.0,
-    "sugars": 7.04,
-    "sodium": 70.0
+    "sugars": 10.56,
+    "sodium": 105.0
    },
    "ingredients": [
     {
+     "name": "curd",
+     "grams": 150.0,
      "fdc_id": 170886,
-     "description": "Yogurt, plain, low fat",
-     "grams": 100
+     "record": "Yogurt, plain, low fat"
     }
    ],
    "allergens": [
     "milk"
    ],
-   "vegetarian": true,
-   "vegan": false,
+   "diet": "vegetarian",
+   "added": {
+    "salt": 0,
+    "sugar": 0,
+    "oil": 0
+   },
    "verification": "usda_reference"
   },
   {
    "id": "hung-curd",
    "name": "Fat-free strained curd",
+   "group": "dairy",
+   "traits": [
+    "neutral",
+    "savoury",
+    "creamy",
+    "cold",
+    "protein",
+    "curd",
+    "dip",
+    "dessert",
+    "snack"
+   ],
+   "prep_minutes": 0,
+   "method": "Unsweetened.",
+   "article": "Strained yogurt",
    "also": [
     "hung curd",
     "Greek yoghurt"
    ],
-   "category": "Dairy",
-   "type": "food",
-   "roles": [
-    "curd",
-    "mayonnaise"
-   ],
-   "preparation": "Unsweetened.",
-   "serving_g": 100,
+   "serving_g": 100.0,
    "per_serving": {
     "energy": 59.0,
     "protein": 10.2,
@@ -835,31 +3860,500 @@
    },
    "ingredients": [
     {
+     "name": "strained curd",
+     "grams": 100.0,
      "fdc_id": 170894,
-     "description": "Yogurt, Greek, plain, nonfat (Includes foods for USDA's Food Distribution Program)",
-     "grams": 100
+     "record": "Yogurt, Greek, plain, nonfat (Includes foods for USDA's Food Distribution Program)"
     }
    ],
    "allergens": [
     "milk"
    ],
-   "vegetarian": true,
-   "vegan": false,
+   "diet": "vegetarian",
+   "added": {
+    "salt": 0,
+    "sugar": 0,
+    "oil": 0
+   },
+   "verification": "usda_reference"
+  },
+  {
+   "id": "fruit-yogurt",
+   "name": "Curd with fruit and seeds",
+   "group": "dessert",
+   "traits": [
+    "sweet",
+    "creamy",
+    "cold",
+    "dessert",
+    "breakfast",
+    "snack",
+    "fruit",
+    "curd",
+    "strawberry",
+    "mango"
+   ],
+   "prep_minutes": 5,
+   "method": "Curd topped with fruit and ground seeds.",
+   "article": "Parfait",
+   "also": [],
+   "serving_g": 195.0,
+   "per_serving": {
+    "energy": 162.8,
+    "protein": 8.15,
+    "fat": 4.45,
+    "saturated_fat": 1.46,
+    "carbohydrates": 24.62,
+    "fiber": 3.6,
+    "sugars": 17.52,
+    "sodium": 86.8
+   },
+   "ingredients": [
+    {
+     "name": "curd",
+     "grams": 120.0,
+     "fdc_id": 170886,
+     "record": "Yogurt, plain, low fat"
+    },
+    {
+     "name": "banana",
+     "grams": 40.0,
+     "fdc_id": 173944,
+     "record": "Bananas, raw"
+    },
+    {
+     "name": "pomegranate",
+     "grams": 30.0,
+     "fdc_id": 169134,
+     "record": "Pomegranates, raw"
+    },
+    {
+     "name": "flaxseed",
+     "grams": 5.0,
+     "fdc_id": 169414,
+     "record": "Seeds, flaxseed"
+    }
+   ],
+   "allergens": [
+    "milk"
+   ],
+   "diet": "vegetarian",
+   "added": {
+    "salt": 0,
+    "sugar": 0,
+    "oil": 0
+   },
+   "verification": "usda_reference"
+  },
+  {
+   "id": "shrikhand-fruit",
+   "name": "Strained curd with mango",
+   "group": "dessert",
+   "traits": [
+    "sweet",
+    "creamy",
+    "cold",
+    "dessert",
+    "curd",
+    "mango"
+   ],
+   "prep_minutes": 5,
+   "method": "Thick curd folded with fresh mango, no sugar.",
+   "article": "Shrikhand",
+   "also": [
+    "mango shrikhand without sugar"
+   ],
+   "serving_g": 170.0,
+   "per_serving": {
+    "energy": 101.0,
+    "protein": 10.77,
+    "fat": 0.66,
+    "saturated_fat": 0.18,
+    "trans_fat": 0.01,
+    "carbohydrates": 14.1,
+    "fiber": 1.12,
+    "sugars": 12.83,
+    "sodium": 36.7
+   },
+   "ingredients": [
+    {
+     "name": "strained curd",
+     "grams": 100.0,
+     "fdc_id": 170894,
+     "record": "Yogurt, Greek, plain, nonfat (Includes foods for USDA's Food Distribution Program)"
+    },
+    {
+     "name": "mango",
+     "grams": 70.0,
+     "fdc_id": 169910,
+     "record": "Mangos, raw"
+    }
+   ],
+   "allergens": [
+    "milk"
+   ],
+   "diet": "vegetarian",
+   "added": {
+    "salt": 0,
+    "sugar": 0,
+    "oil": 0
+   },
+   "verification": "usda_reference"
+  },
+  {
+   "id": "banana-nice-cream",
+   "name": "Frozen banana ice",
+   "group": "dessert",
+   "traits": [
+    "sweet",
+    "creamy",
+    "cold",
+    "dessert",
+    "banana",
+    "frozen"
+   ],
+   "prep_minutes": 5,
+   "method": "Blend frozen banana with a splash of milk. Time assumes the banana is frozen.",
+   "article": "Banana ice cream",
+   "also": [
+    "banana nice cream"
+   ],
+   "serving_g": 150.0,
+   "per_serving": {
+    "energy": 119.4,
+    "protein": 2.32,
+    "fat": 0.69,
+    "saturated_fat": 0.32,
+    "carbohydrates": 28.86,
+    "fiber": 3.12,
+    "sugars": 16.2,
+    "sodium": 14.4
+   },
+   "ingredients": [
+    {
+     "name": "banana",
+     "grams": 120.0,
+     "fdc_id": 173944,
+     "record": "Bananas, raw"
+    },
+    {
+     "name": "milk",
+     "grams": 30.0,
+     "fdc_id": 170872,
+     "record": "Milk, lowfat, fluid, 1% milkfat, with added vitamin A and vitamin D"
+    }
+   ],
+   "allergens": [
+    "milk"
+   ],
+   "diet": "vegetarian",
+   "added": {
+    "salt": 0,
+    "sugar": 0,
+    "oil": 0
+   },
+   "verification": "usda_reference"
+  },
+  {
+   "id": "choco-banana-ice",
+   "name": "Frozen cocoa banana ice",
+   "group": "dessert",
+   "traits": [
+    "sweet",
+    "creamy",
+    "cold",
+    "dessert",
+    "banana",
+    "frozen",
+    "chocolate"
+   ],
+   "prep_minutes": 5,
+   "method": "Frozen banana blended with unsweetened cocoa.",
+   "article": "Chocolate ice cream",
+   "also": [],
+   "serving_g": 157.0,
+   "per_serving": {
+    "energy": 135.36,
+    "protein": 3.69,
+    "fat": 1.65,
+    "saturated_fat": 0.89,
+    "carbohydrates": 32.91,
+    "fiber": 5.71,
+    "sugars": 16.32,
+    "sodium": 15.87
+   },
+   "ingredients": [
+    {
+     "name": "banana",
+     "grams": 120.0,
+     "fdc_id": 173944,
+     "record": "Bananas, raw"
+    },
+    {
+     "name": "cocoa",
+     "grams": 7.0,
+     "fdc_id": 169593,
+     "record": "Cocoa, dry powder, unsweetened"
+    },
+    {
+     "name": "milk",
+     "grams": 30.0,
+     "fdc_id": 170872,
+     "record": "Milk, lowfat, fluid, 1% milkfat, with added vitamin A and vitamin D"
+    }
+   ],
+   "allergens": [
+    "milk"
+   ],
+   "diet": "vegetarian",
+   "added": {
+    "salt": 0,
+    "sugar": 0,
+    "oil": 0
+   },
+   "verification": "usda_reference"
+  },
+  {
+   "id": "frozen-yogurt",
+   "name": "Frozen fruit curd",
+   "group": "dessert",
+   "traits": [
+    "sweet",
+    "creamy",
+    "cold",
+    "dessert",
+    "frozen",
+    "strawberry",
+    "berry",
+    "curd"
+   ],
+   "prep_minutes": 10,
+   "method": "Freeze curd folded with fruit, then stir. Time excludes freezing.",
+   "article": "Frozen yogurt",
+   "also": [],
+   "serving_g": 180.0,
+   "per_serving": {
+    "energy": 84.6,
+    "protein": 10.74,
+    "fat": 0.63,
+    "saturated_fat": 0.13,
+    "trans_fat": 0.01,
+    "carbohydrates": 9.74,
+    "fiber": 1.6,
+    "sugars": 7.15,
+    "sodium": 36.8
+   },
+   "ingredients": [
+    {
+     "name": "strained curd",
+     "grams": 100.0,
+     "fdc_id": 170894,
+     "record": "Yogurt, Greek, plain, nonfat (Includes foods for USDA's Food Distribution Program)"
+    },
+    {
+     "name": "strawberries",
+     "grams": 80.0,
+     "fdc_id": 167762,
+     "record": "Strawberries, raw"
+    }
+   ],
+   "allergens": [
+    "milk"
+   ],
+   "diet": "vegetarian",
+   "added": {
+    "salt": 0,
+    "sugar": 0,
+    "oil": 0
+   },
+   "verification": "usda_reference"
+  },
+  {
+   "id": "watermelon-popsicle",
+   "name": "Watermelon ice pops",
+   "group": "dessert",
+   "traits": [
+    "sweet",
+    "juicy",
+    "cold",
+    "dessert",
+    "frozen",
+    "light"
+   ],
+   "prep_minutes": 10,
+   "method": "Blend and freeze. Time excludes freezing.",
+   "article": "Ice pop",
+   "also": [
+    "fruit kulfi"
+   ],
+   "serving_g": 185.0,
+   "per_serving": {
+    "energy": 55.1,
+    "protein": 1.12,
+    "fat": 0.28,
+    "saturated_fat": 0.03,
+    "trans_fat": 0.0,
+    "carbohydrates": 13.94,
+    "fiber": 0.73,
+    "sugars": 11.29,
+    "sodium": 1.85
+   },
+   "ingredients": [
+    {
+     "name": "watermelon",
+     "grams": 180.0,
+     "fdc_id": 167765,
+     "record": "Watermelon, raw"
+    },
+    {
+     "name": "lemon juice",
+     "grams": 5.0,
+     "fdc_id": 167747,
+     "record": "Lemon juice, raw"
+    }
+   ],
+   "allergens": [],
+   "diet": "vegan",
+   "added": {
+    "salt": 0,
+    "sugar": 0,
+    "oil": 0
+   },
+   "verification": "usda_reference"
+  },
+  {
+   "id": "baked-apple",
+   "name": "Baked cinnamon apple",
+   "group": "dessert",
+   "traits": [
+    "sweet",
+    "soft",
+    "warm",
+    "dessert",
+    "apple",
+    "cinnamon"
+   ],
+   "prep_minutes": 25,
+   "method": "Core, dust with cinnamon and bake with walnuts.",
+   "article": "Baked apple",
+   "also": [],
+   "serving_g": 190.0,
+   "per_serving": {
+    "energy": 150.86,
+    "protein": 1.76,
+    "fat": 5.55,
+    "saturated_fat": 0.55,
+    "carbohydrates": 27.55,
+    "fiber": 5.92,
+    "sugars": 18.97,
+    "sodium": 2.16
+   },
+   "ingredients": [
+    {
+     "name": "apple",
+     "grams": 180.0,
+     "fdc_id": 171688,
+     "record": "Apples, raw, with skin (Includes foods for USDA's Food Distribution Program)"
+    },
+    {
+     "name": "cinnamon",
+     "grams": 2.0,
+     "fdc_id": 171320,
+     "record": "Spices, cinnamon, ground"
+    },
+    {
+     "name": "walnuts",
+     "grams": 8.0,
+     "fdc_id": 170187,
+     "record": "Nuts, walnuts, english"
+    }
+   ],
+   "allergens": [
+    "nuts"
+   ],
+   "diet": "vegan",
+   "added": {
+    "salt": 0,
+    "sugar": 0,
+    "oil": 0
+   },
+   "verification": "usda_reference"
+  },
+  {
+   "id": "banana-peanut",
+   "name": "Banana with peanut butter",
+   "group": "dessert",
+   "traits": [
+    "sweet",
+    "creamy",
+    "soft",
+    "snack",
+    "postworkout",
+    "banana",
+    "nut",
+    "filling",
+    "chocolate"
+   ],
+   "prep_minutes": 3,
+   "method": "Sliced banana with unsalted peanut butter.",
+   "article": "Peanut butter",
+   "also": [],
+   "serving_g": 136.0,
+   "per_serving": {
+    "energy": 202.48,
+    "protein": 4.86,
+    "fat": 8.62,
+    "saturated_fat": 1.78,
+    "trans_fat": 0.01,
+    "carbohydrates": 30.93,
+    "fiber": 3.92,
+    "sugars": 16.32,
+    "sodium": 3.92
+   },
+   "ingredients": [
+    {
+     "name": "banana",
+     "grams": 120.0,
+     "fdc_id": 173944,
+     "record": "Bananas, raw"
+    },
+    {
+     "name": "peanut butter",
+     "grams": 16.0,
+     "fdc_id": 172470,
+     "record": "Peanut butter, smooth style, without salt"
+    }
+   ],
+   "allergens": [
+    "peanuts"
+   ],
+   "diet": "vegan",
+   "added": {
+    "salt": 0,
+    "sugar": 0,
+    "oil": 0
+   },
    "verification": "usda_reference"
   },
   {
    "id": "tofu",
    "name": "Firm tofu",
+   "group": "protein",
+   "traits": [
+    "neutral",
+    "savoury",
+    "soft",
+    "protein",
+    "lunch",
+    "dinner"
+   ],
+   "prep_minutes": 10,
+   "method": "Use where paneer would go.",
+   "article": "Tofu",
    "also": [
     "soya paneer"
    ],
-   "category": "Soy protein",
-   "type": "food",
-   "roles": [
-    "protein_dairy"
-   ],
-   "preparation": "Plain firm tofu; use where paneer would go.",
-   "serving_g": 100,
+   "serving_g": 100.0,
    "per_serving": {
     "energy": 144.0,
     "protein": 17.3,
@@ -872,190 +4366,462 @@
    },
    "ingredients": [
     {
+     "name": "tofu",
+     "grams": 100.0,
      "fdc_id": 172475,
-     "description": "Tofu, raw, firm, prepared with calcium sulfate",
-     "grams": 100
+     "record": "Tofu, raw, firm, prepared with calcium sulfate"
     }
    ],
    "allergens": [
     "soybeans"
    ],
-   "vegetarian": true,
-   "vegan": true,
+   "diet": "vegan",
+   "added": {
+    "salt": 0,
+    "sugar": 0,
+    "oil": 0
+   },
+   "verification": "usda_reference"
+  },
+  {
+   "id": "tofu-bhurji",
+   "name": "Tofu vegetable bhurji",
+   "group": "protein",
+   "traits": [
+    "savoury",
+    "warm",
+    "soft",
+    "protein",
+    "filling",
+    "breakfast",
+    "lunch",
+    "dinner",
+    "snack",
+    "masala"
+   ],
+   "prep_minutes": 15,
+   "method": "Crumbled tofu cooked with vegetables and spices.",
+   "article": "Tofu scramble",
+   "also": [],
+   "serving_g": 196.0,
+   "per_serving": {
+    "energy": 211.4,
+    "protein": 18.15,
+    "fat": 13.86,
+    "saturated_fat": 1.81,
+    "carbohydrates": 8.07,
+    "fiber": 3.63,
+    "sodium": 405.8
+   },
+   "ingredients": [
+    {
+     "name": "tofu",
+     "grams": 100.0,
+     "fdc_id": 172475,
+     "record": "Tofu, raw, firm, prepared with calcium sulfate"
+    },
+    {
+     "name": "onion",
+     "grams": 30.0,
+     "fdc_id": 170000,
+     "record": "Onions, raw"
+    },
+    {
+     "name": "tomato",
+     "grams": 40.0,
+     "fdc_id": 170457,
+     "record": "Tomatoes, red, ripe, raw, year round average"
+    },
+    {
+     "name": "capsicum",
+     "grams": 20.0,
+     "fdc_id": 170427,
+     "record": "Peppers, sweet, green, raw"
+    },
+    {
+     "name": "oil",
+     "grams": 5.0,
+     "fdc_id": 171025,
+     "record": "Oil, sunflower, linoleic, (approx. 65%)"
+    },
+    {
+     "name": "salt",
+     "grams": 1.0,
+     "fdc_id": 173468,
+     "record": "Salt, table"
+    }
+   ],
+   "allergens": [
+    "soybeans"
+   ],
+   "diet": "vegan",
+   "added": {
+    "salt": 1.0,
+    "sugar": 0,
+    "oil": 5.0
+   },
+   "verification": "usda_reference"
+  },
+  {
+   "id": "moong-bowl",
+   "name": "Boiled moong bowl",
+   "group": "protein",
+   "traits": [
+    "savoury",
+    "warm",
+    "soft",
+    "protein",
+    "filling",
+    "lunch",
+    "dinner",
+    "postworkout"
+   ],
+   "prep_minutes": 25,
+   "method": "Whole green gram, boiled and seasoned.",
+   "article": "Mung bean",
+   "also": [
+    "sabut moong"
+   ],
+   "serving_g": 220.6,
+   "per_serving": {
+    "energy": 175.8,
+    "protein": 11.17,
+    "fat": 0.69,
+    "saturated_fat": 0.2,
+    "trans_fat": 0.0,
+    "carbohydrates": 33.04,
+    "fiber": 12.32,
+    "sugars": 5.24,
+    "sodium": 238.85
+   },
+   "ingredients": [
+    {
+     "name": "moong, boiled",
+     "grams": 150.0,
+     "fdc_id": 174257,
+     "record": "Mung beans, mature seeds, cooked, boiled, without salt"
+    },
+    {
+     "name": "tomato",
+     "grams": 40.0,
+     "fdc_id": 170457,
+     "record": "Tomatoes, red, ripe, raw, year round average"
+    },
+    {
+     "name": "onion",
+     "grams": 25.0,
+     "fdc_id": 170000,
+     "record": "Onions, raw"
+    },
+    {
+     "name": "lemon juice",
+     "grams": 5.0,
+     "fdc_id": 167747,
+     "record": "Lemon juice, raw"
+    },
+    {
+     "name": "salt",
+     "grams": 0.6,
+     "fdc_id": 173468,
+     "record": "Salt, table"
+    }
+   ],
+   "allergens": [],
+   "diet": "vegan",
+   "added": {
+    "salt": 0.6,
+    "sugar": 0,
+    "oil": 0
+   },
    "verification": "usda_reference"
   },
   {
    "id": "hummus",
    "name": "Homemade hummus",
-   "also": [
-    "chickpea spread"
+   "group": "spread",
+   "traits": [
+    "dip",
+    "savoury",
+    "creamy"
    ],
-   "category": "Spread",
-   "type": "meal",
-   "roles": [
-    "mayonnaise"
-   ],
-   "preparation": "Chickpeas with sesame paste, lemon and oil, as recorded by USDA.",
-   "serving_g": 15,
+   "prep_minutes": 10,
+   "method": "Chickpeas blended with sesame, lemon and oil, as recorded by USDA.",
+   "article": "Hummus",
+   "also": [],
+   "serving_g": 30.0,
    "per_serving": {
-    "energy": 26.55,
-    "protein": 0.73,
-    "fat": 1.29,
-    "saturated_fat": 0.17,
-    "carbohydrates": 3.02,
-    "fiber": 0.6,
-    "sugars": 0.04,
-    "sodium": 36.3
+    "energy": 53.1,
+    "protein": 1.46,
+    "fat": 2.58,
+    "saturated_fat": 0.34,
+    "carbohydrates": 6.03,
+    "fiber": 1.2,
+    "sugars": 0.08,
+    "sodium": 72.6
    },
    "ingredients": [
     {
+     "name": "hummus",
+     "grams": 30.0,
      "fdc_id": 172454,
-     "description": "Hummus, home prepared",
-     "grams": 15
+     "record": "Hummus, home prepared"
     }
    ],
    "allergens": [
     "sesame"
    ],
-   "vegetarian": true,
-   "vegan": true,
-   "verification": "usda_reference"
-  },
-  {
-   "id": "low-fat-milk",
-   "name": "Low-fat milk",
-   "also": [
-    "toned or double toned is closest"
-   ],
-   "category": "Dairy",
-   "type": "drink",
-   "roles": [
-    "milk",
-    "milk_drink"
-   ],
-   "preparation": "1% fat milk.",
-   "serving_g": 200,
-   "per_serving": {
-    "energy": 84.0,
-    "protein": 6.74,
-    "fat": 1.94,
-    "saturated_fat": 1.27,
-    "carbohydrates": 9.98,
-    "fiber": 0.0,
-    "sugars": 10.4,
-    "sodium": 88.0
+   "diet": "vegan",
+   "added": {
+    "salt": 0,
+    "sugar": 0,
+    "oil": 0
    },
-   "ingredients": [
-    {
-     "fdc_id": 170872,
-     "description": "Milk, lowfat, fluid, 1% milkfat, with added vitamin A and vitamin D",
-     "grams": 200
-    }
-   ],
-   "allergens": [
-    "milk"
-   ],
-   "vegetarian": true,
-   "vegan": false,
    "verification": "usda_reference"
   },
   {
-   "id": "soy-milk",
-   "name": "Unsweetened soya milk",
+   "id": "curd-mint-dip",
+   "name": "Mint curd dip",
+   "group": "spread",
+   "traits": [
+    "dip",
+    "savoury",
+    "tangy",
+    "creamy",
+    "cold"
+   ],
+   "prep_minutes": 8,
+   "method": "Strained curd blended with mint.",
+   "article": "Raita",
    "also": [
-    "soy drink"
+    "pudina dahi"
    ],
-   "category": "Soy drink",
-   "type": "drink",
-   "roles": [
-    "milk",
-    "milk_drink"
-   ],
-   "preparation": "Unsweetened, fortified.",
-   "serving_g": 200,
+   "serving_g": 35.3,
    "per_serving": {
-    "energy": 66.0,
-    "protein": 5.72,
-    "fat": 3.22,
-    "saturated_fat": 0.41,
+    "energy": 19.9,
+    "protein": 3.22,
+    "fat": 0.15,
+    "saturated_fat": 0.04,
     "trans_fat": 0.0,
-    "carbohydrates": 3.48,
-    "fiber": 1.0,
-    "sugars": 0.82,
-    "sodium": 74.0
+    "carbohydrates": 1.5,
+    "fiber": 0.34,
+    "sodium": 128.7
    },
    "ingredients": [
     {
-     "fdc_id": 175215,
-     "description": "Soymilk (all flavors), unsweetened, with added calcium, vitamins A and D",
-     "grams": 200
-    }
-   ],
-   "allergens": [
-    "soybeans"
-   ],
-   "vegetarian": true,
-   "vegan": true,
-   "verification": "usda_reference"
-  },
-  {
-   "id": "chaas",
-   "name": "Plain chaas",
-   "also": [
-    "buttermilk",
-    "majjige",
-    "taak"
-   ],
-   "category": "Homemade drink",
-   "type": "drink",
-   "roles": [
-    "beverage",
-    "milk_drink"
-   ],
-   "preparation": "60 g low-fat curd whisked into 190 g water, no salt.",
-   "serving_g": 250,
-   "per_serving": {
-    "energy": 37.8,
-    "protein": 3.15,
-    "fat": 0.93,
-    "saturated_fat": 0.6,
-    "carbohydrates": 4.22,
-    "fiber": 0.0,
-    "sugars": 4.22,
-    "sodium": 45.8
-   },
-   "ingredients": [
-    {
-     "fdc_id": 170886,
-     "description": "Yogurt, plain, low fat",
-     "grams": 60
+     "name": "strained curd",
+     "grams": 30.0,
+     "fdc_id": 170894,
+     "record": "Yogurt, Greek, plain, nonfat (Includes foods for USDA's Food Distribution Program)"
     },
     {
-     "fdc_id": 174158,
-     "description": "Water, bottled, generic",
-     "grams": 190
+     "name": "mint",
+     "grams": 5.0,
+     "fdc_id": 173475,
+     "record": "Spearmint, fresh"
+    },
+    {
+     "name": "salt",
+     "grams": 0.3,
+     "fdc_id": 173468,
+     "record": "Salt, table"
     }
    ],
    "allergens": [
     "milk"
    ],
-   "vegetarian": true,
-   "vegan": false,
+   "diet": "vegetarian",
+   "added": {
+    "salt": 0.3,
+    "sugar": 0,
+    "oil": 0
+   },
+   "verification": "usda_reference"
+  },
+  {
+   "id": "peanut-chutney",
+   "name": "Fresh peanut chutney",
+   "group": "spread",
+   "traits": [
+    "dip",
+    "nutspread",
+    "savoury",
+    "nut"
+   ],
+   "prep_minutes": 10,
+   "method": "Roasted peanuts ground with chilli and lemon.",
+   "article": "Peanut sauce",
+   "also": [],
+   "serving_g": 20.3,
+   "per_serving": {
+    "energy": 89.15,
+    "protein": 3.68,
+    "fat": 7.47,
+    "saturated_fat": 1.16,
+    "trans_fat": 0.0,
+    "carbohydrates": 3.54,
+    "fiber": 1.27,
+    "sugars": 0.86,
+    "sodium": 117.35
+   },
+   "ingredients": [
+    {
+     "name": "peanuts",
+     "grams": 15.0,
+     "fdc_id": 173806,
+     "record": "Peanuts, all types, dry-roasted, without salt"
+    },
+    {
+     "name": "lemon juice",
+     "grams": 5.0,
+     "fdc_id": 167747,
+     "record": "Lemon juice, raw"
+    },
+    {
+     "name": "salt",
+     "grams": 0.3,
+     "fdc_id": 173468,
+     "record": "Salt, table"
+    }
+   ],
+   "allergens": [
+    "peanuts"
+   ],
+   "diet": "vegan",
+   "added": {
+    "salt": 0.3,
+    "sugar": 0,
+    "oil": 0
+   },
+   "verification": "usda_reference"
+  },
+  {
+   "id": "tomato-chutney",
+   "name": "Fresh tomato chutney",
+   "group": "spread",
+   "traits": [
+    "dip",
+    "savoury",
+    "tangy",
+    "tomato"
+   ],
+   "prep_minutes": 12,
+   "method": "Cooked down without sugar.",
+   "article": "Tomato chutney",
+   "also": [],
+   "serving_g": 51.3,
+   "per_serving": {
+    "energy": 20.04,
+    "protein": 0.46,
+    "fat": 1.09,
+    "saturated_fat": 0.12,
+    "carbohydrates": 2.49,
+    "fiber": 0.65,
+    "sugars": 1.48,
+    "sodium": 118.8
+   },
+   "ingredients": [
+    {
+     "name": "tomato",
+     "grams": 40.0,
+     "fdc_id": 170457,
+     "record": "Tomatoes, red, ripe, raw, year round average"
+    },
+    {
+     "name": "onion",
+     "grams": 10.0,
+     "fdc_id": 170000,
+     "record": "Onions, raw"
+    },
+    {
+     "name": "oil",
+     "grams": 1.0,
+     "fdc_id": 171025,
+     "record": "Oil, sunflower, linoleic, (approx. 65%)"
+    },
+    {
+     "name": "salt",
+     "grams": 0.3,
+     "fdc_id": 173468,
+     "record": "Salt, table"
+    }
+   ],
+   "allergens": [],
+   "diet": "vegan",
+   "added": {
+    "salt": 0.3,
+    "sugar": 0,
+    "oil": 1.0
+   },
+   "verification": "usda_reference"
+  },
+  {
+   "id": "mashed-fruit-spread",
+   "name": "Mashed fruit spread",
+   "group": "spread",
+   "traits": [
+    "fruitspread",
+    "sweet",
+    "soft",
+    "strawberry",
+    "mango"
+   ],
+   "prep_minutes": 8,
+   "method": "Mash berries with a little date and cook briefly. Keeps a few days chilled.",
+   "article": "Fruit preserves",
+   "also": [],
+   "serving_g": 25.0,
+   "per_serving": {
+    "energy": 20.5,
+    "protein": 0.26,
+    "fat": 0.08,
+    "saturated_fat": 0.0,
+    "trans_fat": 0.0,
+    "carbohydrates": 5.29,
+    "fiber": 0.8,
+    "sugars": 4.15,
+    "sodium": 0.3
+   },
+   "ingredients": [
+    {
+     "name": "strawberries",
+     "grams": 20.0,
+     "fdc_id": 167762,
+     "record": "Strawberries, raw"
+    },
+    {
+     "name": "dates",
+     "grams": 5.0,
+     "fdc_id": 171726,
+     "record": "Dates, deglet noor"
+    }
+   ],
+   "allergens": [],
+   "diet": "vegan",
+   "added": {
+    "salt": 0,
+    "sugar": 0,
+    "oil": 0
+   },
    "verification": "usda_reference"
   },
   {
    "id": "water",
    "name": "Plain water",
+   "group": "drink",
+   "traits": [
+    "drink",
+    "liquid",
+    "cold",
+    "neutral",
+    "light"
+   ],
+   "prep_minutes": 0,
+   "method": "Nothing added.",
+   "article": "Drinking water",
    "also": [
     "paani"
    ],
-   "category": "Drink",
-   "type": "drink",
-   "roles": [
-    "beverage"
-   ],
-   "preparation": "Nothing added.",
-   "serving_g": 250,
+   "serving_g": 250.0,
    "per_serving": {
     "energy": 0.0,
     "protein": 0.0,
@@ -1069,29 +4835,40 @@
    },
    "ingredients": [
     {
+     "name": "water",
+     "grams": 250.0,
      "fdc_id": 174158,
-     "description": "Water, bottled, generic",
-     "grams": 250
+     "record": "Water, bottled, generic"
     }
    ],
    "allergens": [],
-   "vegetarian": true,
-   "vegan": true,
+   "diet": "vegan",
+   "added": {
+    "salt": 0,
+    "sugar": 0,
+    "oil": 0
+   },
    "verification": "usda_reference"
   },
   {
    "id": "lemon-water",
    "name": "Unsweetened lemon water",
+   "group": "drink",
+   "traits": [
+    "drink",
+    "liquid",
+    "cold",
+    "tangy",
+    "lemon",
+    "light"
+   ],
+   "prep_minutes": 3,
+   "method": "No sugar or salt.",
+   "article": "Lemonade",
    "also": [
     "nimbu pani"
    ],
-   "category": "Homemade drink",
-   "type": "drink",
-   "roles": [
-    "beverage"
-   ],
-   "preparation": "240 g water and one tablespoon of lemon juice, no sugar or salt.",
-   "serving_g": 255,
+   "serving_g": 255.0,
    "per_serving": {
     "energy": 3.3,
     "protein": 0.05,
@@ -1105,35 +4882,341 @@
    },
    "ingredients": [
     {
+     "name": "water",
+     "grams": 240.0,
      "fdc_id": 174158,
-     "description": "Water, bottled, generic",
-     "grams": 240
+     "record": "Water, bottled, generic"
     },
     {
+     "name": "lemon juice",
+     "grams": 15.0,
      "fdc_id": 167747,
-     "description": "Lemon juice, raw",
-     "grams": 15
+     "record": "Lemon juice, raw"
     }
    ],
    "allergens": [],
-   "vegetarian": true,
-   "vegan": true,
+   "diet": "vegan",
+   "added": {
+    "salt": 0,
+    "sugar": 0,
+    "oil": 0
+   },
+   "verification": "usda_reference"
+  },
+  {
+   "id": "mint-water",
+   "name": "Cucumber mint water",
+   "group": "drink",
+   "traits": [
+    "drink",
+    "liquid",
+    "cold",
+    "light",
+    "lemon"
+   ],
+   "prep_minutes": 5,
+   "method": "Steep in chilled water.",
+   "article": "Infused water",
+   "also": [],
+   "serving_g": 270.0,
+   "per_serving": {
+    "energy": 7.8,
+    "protein": 0.38,
+    "fat": 0.08,
+    "saturated_fat": 0.02,
+    "trans_fat": 0.0,
+    "carbohydrates": 1.85,
+    "fiber": 0.51,
+    "sodium": 6.75
+   },
+   "ingredients": [
+    {
+     "name": "water",
+     "grams": 230.0,
+     "fdc_id": 174158,
+     "record": "Water, bottled, generic"
+    },
+    {
+     "name": "cucumber",
+     "grams": 30.0,
+     "fdc_id": 168409,
+     "record": "Cucumber, with peel, raw"
+    },
+    {
+     "name": "mint",
+     "grams": 5.0,
+     "fdc_id": 173475,
+     "record": "Spearmint, fresh"
+    },
+    {
+     "name": "lemon juice",
+     "grams": 5.0,
+     "fdc_id": 167747,
+     "record": "Lemon juice, raw"
+    }
+   ],
+   "allergens": [],
+   "diet": "vegan",
+   "added": {
+    "salt": 0,
+    "sugar": 0,
+    "oil": 0
+   },
+   "verification": "usda_reference"
+  },
+  {
+   "id": "iced-tea",
+   "name": "Unsweetened lemon iced tea",
+   "group": "drink",
+   "traits": [
+    "drink",
+    "liquid",
+    "cold",
+    "tea",
+    "lemon",
+    "light",
+    "cola"
+   ],
+   "prep_minutes": 10,
+   "method": "Brew, chill and add lemon. No sugar.",
+   "article": "Iced tea",
+   "also": [],
+   "serving_g": 250.0,
+   "per_serving": {
+    "energy": 4.6,
+    "protein": 0.04,
+    "fat": 0.02,
+    "saturated_fat": 0.01,
+    "trans_fat": 0.0,
+    "carbohydrates": 1.41,
+    "fiber": 0.03,
+    "sugars": 0.25,
+    "sodium": 7.3
+   },
+   "ingredients": [
+    {
+     "name": "tea",
+     "grams": 240.0,
+     "fdc_id": 173227,
+     "record": "Beverages, tea, black, brewed, prepared with tap water"
+    },
+    {
+     "name": "lemon juice",
+     "grams": 10.0,
+     "fdc_id": 167747,
+     "record": "Lemon juice, raw"
+    }
+   ],
+   "allergens": [],
+   "diet": "vegan",
+   "added": {
+    "salt": 0,
+    "sugar": 0,
+    "oil": 0
+   },
+   "verification": "usda_reference"
+  },
+  {
+   "id": "green-tea",
+   "name": "Plain green tea",
+   "group": "drink",
+   "traits": [
+    "drink",
+    "liquid",
+    "warm",
+    "cold",
+    "light",
+    "tea"
+   ],
+   "prep_minutes": 5,
+   "method": "Nothing added.",
+   "article": "Green tea",
+   "also": [],
+   "serving_g": 240.0,
+   "per_serving": {
+    "energy": 2.4,
+    "protein": 0.53,
+    "fat": 0.0,
+    "saturated_fat": 0.0,
+    "carbohydrates": 0.0,
+    "fiber": 0.0,
+    "sugars": 0.0,
+    "sodium": 2.4
+   },
+   "ingredients": [
+    {
+     "name": "green tea",
+     "grams": 240.0,
+     "fdc_id": 171917,
+     "record": "Beverages, tea, green, brewed, regular"
+    }
+   ],
+   "allergens": [],
+   "diet": "vegan",
+   "added": {
+    "salt": 0,
+    "sugar": 0,
+    "oil": 0
+   },
+   "verification": "usda_reference"
+  },
+  {
+   "id": "black-coffee",
+   "name": "Black coffee",
+   "group": "drink",
+   "traits": [
+    "drink",
+    "liquid",
+    "warm",
+    "cold",
+    "light",
+    "coffee"
+   ],
+   "prep_minutes": 5,
+   "method": "No sugar or milk. Contains caffeine.",
+   "article": "Coffee",
+   "also": [],
+   "serving_g": 240.0,
+   "per_serving": {
+    "energy": 2.4,
+    "protein": 0.29,
+    "fat": 0.05,
+    "saturated_fat": 0.0,
+    "trans_fat": 0.0,
+    "carbohydrates": 0.0,
+    "fiber": 0.0,
+    "sugars": 0.0,
+    "sodium": 4.8
+   },
+   "ingredients": [
+    {
+     "name": "coffee",
+     "grams": 240.0,
+     "fdc_id": 171890,
+     "record": "Beverages, coffee, brewed, prepared with tap water"
+    }
+   ],
+   "allergens": [],
+   "diet": "vegan",
+   "added": {
+    "salt": 0,
+    "sugar": 0,
+    "oil": 0
+   },
+   "verification": "usda_reference"
+  },
+  {
+   "id": "jeera-water",
+   "name": "Jeera water",
+   "group": "drink",
+   "traits": [
+    "drink",
+    "liquid",
+    "warm",
+    "cold",
+    "light",
+    "soda"
+   ],
+   "prep_minutes": 10,
+   "method": "Water steeped with roasted cumin.",
+   "article": "Jal-jeera",
+   "also": [
+    "jal jeera without sugar"
+   ],
+   "serving_g": null,
+   "per_serving": null,
+   "ingredients": null,
+   "allergens": [],
+   "diet": "vegan",
+   "added": {
+    "salt": 0,
+    "sugar": 0,
+    "oil": 0
+   },
+   "verification": "no_composition_data"
+  },
+  {
+   "id": "chaas",
+   "name": "Plain chaas",
+   "group": "drink",
+   "traits": [
+    "drink",
+    "liquid",
+    "cold",
+    "savoury",
+    "tangy",
+    "curd",
+    "milkdrink"
+   ],
+   "prep_minutes": 5,
+   "method": "Curd whisked into water with cumin.",
+   "article": "Chaas",
+   "also": [
+    "buttermilk",
+    "majjige",
+    "taak"
+   ],
+   "serving_g": 250.4,
+   "per_serving": {
+    "energy": 37.8,
+    "protein": 3.15,
+    "fat": 0.93,
+    "saturated_fat": 0.6,
+    "carbohydrates": 4.22,
+    "fiber": 0.0,
+    "sugars": 4.22,
+    "sodium": 201.0
+   },
+   "ingredients": [
+    {
+     "name": "curd",
+     "grams": 60.0,
+     "fdc_id": 170886,
+     "record": "Yogurt, plain, low fat"
+    },
+    {
+     "name": "water",
+     "grams": 190.0,
+     "fdc_id": 174158,
+     "record": "Water, bottled, generic"
+    },
+    {
+     "name": "salt",
+     "grams": 0.4,
+     "fdc_id": 173468,
+     "record": "Salt, table"
+    }
+   ],
+   "allergens": [
+    "milk"
+   ],
+   "diet": "vegetarian",
+   "added": {
+    "salt": 0.4,
+    "sugar": 0,
+    "oil": 0
+   },
    "verification": "usda_reference"
   },
   {
    "id": "coconut-water",
    "name": "Tender coconut water",
+   "group": "drink",
+   "traits": [
+    "drink",
+    "liquid",
+    "cold",
+    "sweet",
+    "coconut"
+   ],
+   "prep_minutes": 0,
+   "method": "Fresh, nothing added.",
+   "article": "Coconut water",
    "also": [
     "nariyal pani",
     "elaneer"
    ],
-   "category": "Drink",
-   "type": "drink",
-   "roles": [
-    "beverage"
-   ],
-   "preparation": "Fresh, nothing added.",
-   "serving_g": 240,
+   "serving_g": 240.0,
    "per_serving": {
     "energy": 45.6,
     "protein": 1.73,
@@ -1146,14 +5229,292 @@
    },
    "ingredients": [
     {
+     "name": "coconut water",
+     "grams": 240.0,
      "fdc_id": 170174,
-     "description": "Nuts, coconut water (liquid from coconuts)",
-     "grams": 240
+     "record": "Nuts, coconut water (liquid from coconuts)"
     }
    ],
    "allergens": [],
-   "vegetarian": true,
-   "vegan": true,
+   "diet": "vegan",
+   "added": {
+    "salt": 0,
+    "sugar": 0,
+    "oil": 0
+   },
+   "verification": "usda_reference"
+  },
+  {
+   "id": "low-fat-milk",
+   "name": "Low-fat milk",
+   "group": "drink",
+   "traits": [
+    "drink",
+    "liquid",
+    "creamy",
+    "cold",
+    "warm",
+    "milkdrink",
+    "milk",
+    "breakfast"
+   ],
+   "prep_minutes": 0,
+   "method": "1% fat milk.",
+   "article": "Milk",
+   "also": [],
+   "serving_g": 200.0,
+   "per_serving": {
+    "energy": 84.0,
+    "protein": 6.74,
+    "fat": 1.94,
+    "saturated_fat": 1.27,
+    "carbohydrates": 9.98,
+    "fiber": 0.0,
+    "sugars": 10.4,
+    "sodium": 88.0
+   },
+   "ingredients": [
+    {
+     "name": "milk",
+     "grams": 200.0,
+     "fdc_id": 170872,
+     "record": "Milk, lowfat, fluid, 1% milkfat, with added vitamin A and vitamin D"
+    }
+   ],
+   "allergens": [
+    "milk"
+   ],
+   "diet": "vegetarian",
+   "added": {
+    "salt": 0,
+    "sugar": 0,
+    "oil": 0
+   },
+   "verification": "usda_reference"
+  },
+  {
+   "id": "soy-milk",
+   "name": "Unsweetened soya milk",
+   "group": "drink",
+   "traits": [
+    "drink",
+    "liquid",
+    "creamy",
+    "cold",
+    "milkdrink",
+    "milk"
+   ],
+   "prep_minutes": 0,
+   "method": "Unsweetened, fortified.",
+   "article": "Soy milk",
+   "also": [
+    "soy drink"
+   ],
+   "serving_g": 200.0,
+   "per_serving": {
+    "energy": 66.0,
+    "protein": 5.72,
+    "fat": 3.22,
+    "saturated_fat": 0.41,
+    "trans_fat": 0.0,
+    "carbohydrates": 3.48,
+    "fiber": 1.0,
+    "sugars": 0.82,
+    "sodium": 74.0
+   },
+   "ingredients": [
+    {
+     "name": "soya milk",
+     "grams": 200.0,
+     "fdc_id": 175215,
+     "record": "Soymilk (all flavors), unsweetened, with added calcium, vitamins A and D"
+    }
+   ],
+   "allergens": [
+    "soybeans"
+   ],
+   "diet": "vegan",
+   "added": {
+    "salt": 0,
+    "sugar": 0,
+    "oil": 0
+   },
+   "verification": "usda_reference"
+  },
+  {
+   "id": "banana-milk",
+   "name": "Banana smoothie without sugar",
+   "group": "drink",
+   "traits": [
+    "drink",
+    "liquid",
+    "creamy",
+    "cold",
+    "sweet",
+    "milkdrink",
+    "banana",
+    "breakfast",
+    "postworkout",
+    "filling"
+   ],
+   "prep_minutes": 5,
+   "method": "Blend milk with banana.",
+   "article": "Smoothie",
+   "also": [],
+   "serving_g": 230.0,
+   "per_serving": {
+    "energy": 134.2,
+    "protein": 5.93,
+    "fat": 1.72,
+    "saturated_fat": 1.04,
+    "carbohydrates": 25.72,
+    "fiber": 2.08,
+    "sugars": 17.56,
+    "sodium": 66.8
+   },
+   "ingredients": [
+    {
+     "name": "milk",
+     "grams": 150.0,
+     "fdc_id": 170872,
+     "record": "Milk, lowfat, fluid, 1% milkfat, with added vitamin A and vitamin D"
+    },
+    {
+     "name": "banana",
+     "grams": 80.0,
+     "fdc_id": 173944,
+     "record": "Bananas, raw"
+    }
+   ],
+   "allergens": [
+    "milk"
+   ],
+   "diet": "vegetarian",
+   "added": {
+    "salt": 0,
+    "sugar": 0,
+    "oil": 0
+   },
+   "verification": "usda_reference"
+  },
+  {
+   "id": "cocoa-milk",
+   "name": "Unsweetened cocoa milk with date",
+   "group": "drink",
+   "traits": [
+    "drink",
+    "liquid",
+    "creamy",
+    "cold",
+    "warm",
+    "sweet",
+    "milkdrink",
+    "chocolate"
+   ],
+   "prep_minutes": 5,
+   "method": "Blend cocoa and one date into milk.",
+   "article": "Hot chocolate",
+   "also": [],
+   "serving_g": 197.0,
+   "per_serving": {
+    "energy": 120.84,
+    "protein": 7.34,
+    "fat": 2.48,
+    "saturated_fat": 1.55,
+    "carbohydrates": 20.88,
+    "fiber": 2.81,
+    "sugars": 17.06,
+    "sodium": 80.49
+   },
+   "ingredients": [
+    {
+     "name": "milk",
+     "grams": 180.0,
+     "fdc_id": 170872,
+     "record": "Milk, lowfat, fluid, 1% milkfat, with added vitamin A and vitamin D"
+    },
+    {
+     "name": "cocoa",
+     "grams": 5.0,
+     "fdc_id": 169593,
+     "record": "Cocoa, dry powder, unsweetened"
+    },
+    {
+     "name": "dates",
+     "grams": 12.0,
+     "fdc_id": 171726,
+     "record": "Dates, deglet noor"
+    }
+   ],
+   "allergens": [
+    "milk"
+   ],
+   "diet": "vegetarian",
+   "added": {
+    "salt": 0,
+    "sugar": 0,
+    "oil": 0
+   },
+   "verification": "usda_reference"
+  },
+  {
+   "id": "fruit-lassi",
+   "name": "Mango lassi without sugar",
+   "group": "drink",
+   "traits": [
+    "drink",
+    "liquid",
+    "creamy",
+    "cold",
+    "sweet",
+    "milkdrink",
+    "mango",
+    "curd"
+   ],
+   "prep_minutes": 5,
+   "method": "Blend curd with fresh mango.",
+   "article": "Lassi",
+   "also": [],
+   "serving_g": 230.0,
+   "per_serving": {
+    "energy": 105.0,
+    "protein": 5.82,
+    "fat": 1.82,
+    "saturated_fat": 1.06,
+    "carbohydrates": 17.54,
+    "fiber": 1.12,
+    "sugars": 16.63,
+    "sodium": 71.9
+   },
+   "ingredients": [
+    {
+     "name": "curd",
+     "grams": 100.0,
+     "fdc_id": 170886,
+     "record": "Yogurt, plain, low fat"
+    },
+    {
+     "name": "mango",
+     "grams": 70.0,
+     "fdc_id": 169910,
+     "record": "Mangos, raw"
+    },
+    {
+     "name": "water",
+     "grams": 60.0,
+     "fdc_id": 174158,
+     "record": "Water, bottled, generic"
+    }
+   ],
+   "allergens": [
+    "milk"
+   ],
+   "diet": "vegetarian",
+   "added": {
+    "salt": 0,
+    "sugar": 0,
+    "oil": 0
+   },
    "verification": "usda_reference"
   }
  ]

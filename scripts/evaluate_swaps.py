@@ -1,6 +1,6 @@
 """Run "Better food choices" over the whole bundled catalogue and check every card shown.
 
-Exits with status 1 if any card breaks a rule.
+Also reports how often the same suggestion repeats. Exits with status 1 if any card breaks a rule.
     python scripts/evaluate_swaps.py [--examples]
 """
 
@@ -16,10 +16,11 @@ sys.stdout.reconfigure(encoding="utf-8")
 from parakh_api.bundled_catalogue import load_bundled_catalogue  # noqa: E402
 from parakh_api.swaps import classify, find_swaps  # noqa: E402
 
-BUCKETS = ("better", "options", "homemade")
+def cards(result: dict) -> list[dict]:
+    return [card for group in result["groups"] for card in group["cards"]]
 
 
-def problems(product, bucket: str, card: dict) -> list[str]:
+def problems(product, card: dict) -> list[str]:
     """Rules every shown card must satisfy, checked independently of how it was built."""
     found = []
     rows = {row["nutrient"]: row for row in card["comparisons"]}
@@ -29,7 +30,7 @@ def problems(product, bucket: str, card: dict) -> list[str]:
         found.append("no advantage")
     if card["badge"] == "idea" and rows:
         found.append("idea with numbers")
-    if bucket == "better" and any(rows.get(name, {}).get("verdict") == "worse" for name in ("sodium", "sugars", "saturated_fat")):
+    if card["badge"] == "better" and any(rows.get(name, {}).get("verdict") == "worse" for name in ("sodium", "sugars", "saturated_fat")):
         found.append("better fit with a trade-off in a limit nutrient")
     if "free" in card["allergens"].casefold().replace("fat-free", ""):
         found.append("allergen wording")
@@ -41,7 +42,7 @@ def problems(product, bucket: str, card: dict) -> list[str]:
             found.append("the product itself")
         if (other.brand or "").casefold() == (product.brand or "x").casefold():
             found.append("same brand")
-        if card["category"] == classify(product)[0] and classify(product)[1] not in ("paneer", "cheese", "milk", "curd", "bread", "nuts", "tofu", "ketchup", "mayonnaise", "jam", "pickle", "peanut_butter"):
+        if card["category"] == classify(product)[0] and classify(product)[1] not in ("paneer", "cheese", "milk", "curd", "bread", "nuts", "tofu", "ketchup", "mayonnaise", "jam", "peanut_butter"):
             found.append("another of the same food")
     return found
 
@@ -49,36 +50,43 @@ def problems(product, bucket: str, card: dict) -> list[str]:
 def show(product, result: dict) -> None:
     print(f"\n## {product.name} ({product.barcode}) - {result['role']}: {result['status']}; concerns: "
           + ", ".join(f"{item['level']} {item['label']}" for item in result["concerns"]))
-    for bucket in BUCKETS:
-        for card in result[bucket]:
-            print(f"  {bucket}: {card['name']} | + {', '.join(card['advantages']) or '-'} | - {', '.join(card['tradeoffs']) or '-'}")
+    for group in result["groups"]:
+        for card in group["cards"]:
+            print(f"  {group['title']}: {card['name']} | + {', '.join(card['advantages']) or '-'} | - {', '.join(card['tradeoffs']) or '-'}")
 
 
 def main() -> int:
     catalogue = load_bundled_catalogue()
-    statuses, pairs, shown, violations = Counter(), Counter(), Counter(), Counter()
+    statuses, pairs, shown, violations, names = Counter(), Counter(), Counter(), Counter(), Counter()
     roles: dict[str, Counter] = {}
+    covered = 0
+    shortlists: dict[str, set] = {}
     for product in catalogue.products:
         result = find_swaps(catalogue, product, stats=pairs)
         statuses[result["status"]] += 1
-        if result["role"]:
-            count = roles.setdefault(result["role"], Counter())
-            count["products"] += 1
-            for bucket in BUCKETS:
-                count[bucket] += bool(result[bucket])
-        for bucket in BUCKETS:
-            for card in result[bucket]:
-                shown[bucket] += 1
-                violations.update(problems(product, bucket, card))
+        covered += bool(cards(result))
+        if result["status"] != "found":
+            continue
+        count = roles.setdefault(result["role"], Counter())
+        count["__products"] += 1
+        shortlists.setdefault(result["role"], set()).add(frozenset(card["id"] for card in cards(result)))
+        for card in cards(result):
+            shown[card["kind"]] += 1
+            count[card["name"]] += 1
+            names[card["name"]] += 1
+            violations.update(problems(product, card))
 
     print(f"Products: {len(catalogue.products)}")
     for status, count in statuses.most_common():
         print(f"  {status}: {count}")
+    print(f"Products with suggestions or ideas: {covered}")
     print(f"Packaged candidate pairs: {dict(pairs)}")
-    print(f"Cards shown: {dict(shown)}")
-    print("By role: products | with better fit | with options | with homemade")
-    for name, count in sorted(roles.items(), key=lambda entry: -entry[1]["products"]):
-        print(f"  {name}: {count['products']} | {count['better']} | {count['options']} | {count['homemade']}")
+    print(f"Cards shown: {dict(shown)}; distinct suggestions: {len(names)}")
+    print("By role: products | distinct shortlists | distinct suggestions | most repeated")
+    for role, count in sorted(roles.items(), key=lambda entry: -entry[1]["__products"]):
+        total = count.pop("__products")
+        top = ", ".join(f"{name} {value * 100 // total}%" for name, value in count.most_common(3))
+        print(f"  {role}: {total} | {len(shortlists[role])} | {len(count)} | {top}")
     print(f"Rule violations: {dict(violations) or 'none'}")
 
     if "--examples" in sys.argv:
